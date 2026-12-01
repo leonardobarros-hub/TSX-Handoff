@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projetos TSX Advisors</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@300&family=Plus+Jakarta+Sans:wght@400;600&display=swap">
+<style>
+/* Section "Projetos de Advisors" (TSX Advisors). Figma 11846:130031 (5 frames, um por aba) */
+:root{
+  --accent:#0096DC;                          /* accent (Advisors) */
+  --accent-alt:#27414E;                      /* accent alt: fundo do card */
+  --inverse:#121E28;                         /* bg-inverse */
+  --on-inv:#FFFFFF;                          /* text-heading inverse */
+  --on-inv-2:rgba(247,247,247,.9);           /* text-paragraph inverse */
+  --rule-inv:#515F6B;                        /* divider-inverse: linha das abas e borda do card */
+  --surface:#FFFFFF;                         /* text-button: fundo do Button Light */
+  --ink:#2F2D28;                             /* text-heading: rótulo do Button Light */
+  --f-head:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-ui:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+
+  /* Motion (regras: < 300 ms, sem stagger, só o 1º hover do grupo anima) */
+  --ease:cubic-bezier(.2,0,0,1);
+  --t-hover:150ms;                           /* cor do título da aba */
+  --t-bar:250ms;                             /* linha azul: entra da esquerda p/ direita e sai da direita p/ esquerda */
+  --tb-dur:250ms;                            /* Button TSX */
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--inverse);-webkit-font-smoothing:antialiased}
+
+.prj{
+  background:var(--inverse);
+  color:var(--on-inv);
+  padding:112px max(16px,calc((100% - 1312px)/2));
+  overflow-x:clip;                           /* o deslize lateral do conteúdo nunca cria rolagem horizontal */
+}
+.prj h2,.prj p,.prj ul{margin:0}
+
+/* Cabeçalho: H2 (Archivo Light 48/130%) + Button TSX Light */
+.prj__head{
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  margin-bottom:48px;
+}
+.prj__head h2{
+  max-width:458px;
+  font:300 clamp(32px,3.34vw,48px)/1.3 var(--f-head);
+  color:var(--on-inv);
+}
+
+/* Button TSX · Light (igual ao stylesheet: a barra accent de 4 px cresce até virar o fundo) */
+.tb{
+  position:relative;isolation:isolate;flex:none;
+  display:inline-flex;align-items:center;gap:8px;
+  height:45px;padding:0 16px 0 20px;border-radius:2px;overflow:hidden;
+  font:400 18px/1 var(--f-ui);white-space:nowrap;text-decoration:none;
+  background:var(--surface);color:var(--ink);
+  transition:color var(--tb-dur) var(--ease);
+}
+.tb::before{
+  content:"";position:absolute;inset:0;z-index:-1;background:var(--accent);
+  clip-path:inset(0 calc(100% - 4px) 0 0);
+  transition:clip-path var(--tb-dur) var(--ease);
+}
+.tb:is(:hover,:focus-visible){color:#fff}
+.tb:is(:hover,:focus-visible)::before{clip-path:inset(0)}
+.tb:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.tb svg{display:block;flex:none;overflow:visible}
+
+/* Abas */
+.prj__tabs{
+  display:flex;gap:32px;
+  border-bottom:1px solid var(--rule-inv);
+  overflow-x:auto;scrollbar-width:none;      /* no celular as abas rolam na horizontal */
+}
+.prj__tabs::-webkit-scrollbar{display:none}
+.prj__tab{
+  position:relative;flex:none;
+  padding:12px 16px;
+  border:0;background:none;cursor:pointer;
+  font:600 14px/1.5 var(--f-ui);
+  color:var(--on-inv-2);
+  transition:color var(--t-hover) var(--ease);
+}
+/* hover e aba ativa: text-heading inverse */
+.prj__tab:hover,.prj__tab[aria-selected="true"]{color:var(--on-inv)}
+.prj__tab:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+/* Linha azul de 4 px, presa à esquerda da aba: cresce da esquerda p/ direita ao selecionar
+   e recolhe da direita p/ esquerda na aba anterior, as duas ao mesmo tempo */
+.prj__tab::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:4px;
+  background:var(--accent);
+  transform:scaleX(0);transform-origin:left center;
+  transition:transform var(--t-bar) var(--ease);
+}
+.prj__tab[aria-selected="true"]::after{transform:scaleX(1)}
+/* Grupo aquecido: só o 1º hover anima; ao passar para a aba vizinha, a cor troca na hora */
+.prj__tabs.is-warm:has(.prj__tab:hover) .prj__tab{transition-duration:0s}
+
+/* Painéis empilhados na mesma célula: a seção fica com a altura do painel mais alto e não pula ao trocar */
+.prj__panels{display:grid;padding-top:24px}
+.prj__panel{
+  grid-area:1/1;
+  visibility:hidden;
+}
+.prj__panel.is-active,.prj__panel.is-leaving{visibility:visible}
+.prj__panel.is-leaving{pointer-events:none}
+
+/* Cards: grade de 3 colunas, 12 px */
+.prj__grid{
+  list-style:none;padding:0;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
+  align-content:start;
+}
+.prj__card{
+  display:flex;align-items:center;gap:12px;
+  min-height:71px;
+  padding:8px 16px 8px 8px;
+  background:var(--accent-alt);
+  border:1px solid var(--rule-inv);
+  border-radius:4px;
+  font:400 14px/1.5 var(--f-ui);
+  color:var(--on-inv);
+}
+.prj__logo{
+  flex:none;width:93px;height:53px;
+  display:flex;align-items:center;justify-content:center;
+}
+.prj__logo img{display:block;max-width:100%;height:auto}
+.prj__logo--text{font-weight:600;text-align:center;color:var(--on-inv-2)}
+.prj__name{flex:1;min-width:0}
+.prj__year{flex:none;font-variant-numeric:tabular-nums}
+
+@media (max-width:1100px){
+  .prj__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:720px){
+  .prj{padding-block:72px}
+  .prj__head{flex-direction:column;align-items:flex-start;margin-bottom:40px}
+  .prj__tabs{gap:8px;margin-inline:-16px;padding-inline:16px}
+  .prj__grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  .prj__tab,.prj__tab::after,.tb,.tb::before{transition:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 11.3 11.3"><path d="M0 5.657H11.303M11.303 5.657L5.647 11.314M11.303 5.657L5.647 0" fill="none" stroke="currentColor" stroke-width="1"/></symbol>
+</svg>
+
+<section class="prj" aria-labelledby="prj-title">
+  <div class="prj__head">
+    <h2 id="prj-title">+140 projetos em diferentes frentes</h2>
+    <!-- Troque o href pela página de projetos da TSX Advisors -->
+    <a class="tb" href="#">Veja todos os projetos<svg width="11.3" height="11.3" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </div>
+
+  <div class="prj__tabs" role="tablist" aria-label="Setores"></div>
+  <div class="prj__panels"></div>
+</section>
+
+<script>
+(() => {
+  /* Conteúdo dos 5 frames do Figma. logo = arquivo em projetos-advisors/, text = logo em texto (sem vetor) */
+  const L = 'projetos-advisors/';
+  const SETORES = [
+    { nome: 'Mineração', itens: [
+      { logo: 'viridis', alt: 'Viridis', nome: 'Projeto Colossus', ano: '2025' },
+      { logo: 'sigma', alt: 'Sigma Lithium', nome: 'Grota do Cirilo', ano: '2021' },
+      { logo: 'erg', alt: 'ERG', nome: 'Projeto Kashar', ano: '2020' },
+      { logo: 'valeverde', alt: 'Mineração Vale Verde', nome: 'Serrote', ano: '2019' },
+      { logo: 'bamin', alt: 'Bamin', nome: 'Pedra de Ferro', ano: '2019' },
+      { logo: 'vale', alt: 'Vale', nome: '41 projetos', ano: '2010–2019' },
+      { logo: 'gerdau', alt: 'Gerdau', nome: 'Projeto Itabiritos', ano: '2017' },
+      { logo: 'anglo', alt: 'Anglo American', nome: 'Mineração Catalão', ano: '2013' },
+      { logo: 'usiminas', alt: 'Usiminas', nome: 'Expansão Itatiaiuçu', ano: '2012' },
+    ]},
+    { nome: 'Siderurgica', itens: [
+      { logo: 'cipalam', alt: 'Cipalam', nome: 'Projeto Aciaria - Santana do Paraíso', ano: '2021' },
+      { logo: 'danieli', alt: 'Danieli', nome: 'Forno Reaquecimento', ano: '2019' },
+      { logo: 'belgo', alt: 'Belgo', nome: 'Projeto Mammoth', ano: '2018' },
+      { logo: 'arcelor', alt: 'ArcelorMittal', nome: '3 projetos', ano: '2012–2022' },
+      { logo: 'paranapanema', alt: 'Paranapanema', nome: '3 projetos', ano: '2013–2015' },
+      { logo: 'aperam', alt: 'Aperam', nome: 'Operação', ano: '2012' },
+      { logo: 'usiminas', alt: 'Usiminas', nome: '25 projetos', ano: '2011–2012' },
+      { text: 'Siderúrgica Barra Mansa', nome: '5 projetos', ano: '2007–2010' },
+      { logo: 'csn', alt: 'CSN', nome: '2 projetos', ano: '2009–2010' },
+    ]},
+    { nome: 'Cimento e Infraestrutura', itens: [
+      { logo: 'bhairport', alt: 'BH Airport', nome: 'Aeroporto Indústria', ano: '2020' },
+      { logo: 'logum', alt: 'Logum', nome: 'Ductovia Guararema a SCS - Terminal Guarulhos', ano: '2018' },
+      { logo: 'votcim', alt: 'Votorantim Cimentos', nome: '5 projetos', ano: '2009–2011' },
+      { logo: 'holcim', alt: 'Holcim', nome: '3 projetos', ano: '2012–2013' },
+      { logo: 'itambe', alt: 'Cimento Itambé', nome: '2 projetos', ano: '2009–2014' },
+    ]},
+    { nome: 'Porto, Indústria e Petroquímica', itens: [
+      { logo: 'cargill', alt: 'Cargill', nome: '2 projetos', ano: '2018–2019' },
+      { logo: 'portosudeste', alt: 'Porto Sudeste', nome: '2 projetos', ano: '2012–2016' },
+      { logo: 'braspine', alt: 'Braspine', nome: 'Fábrica de Pellets', ano: '2022' },
+      { logo: 'wtorre', alt: 'WTorre', nome: 'TPSL WTorre', ano: '2017' },
+      { logo: 'tenova', alt: 'Tenova', nome: 'Pecém', ano: '2015' },
+      { logo: 'vli', alt: 'VLI', nome: 'TIPLAN', ano: '2013' },
+      { logo: 'kerui', alt: 'Kerui', nome: 'Projeto UPGN / Projeto Caraguatatuba', ano: '2019' },
+      { logo: 'uvtronic', alt: 'UVTronic', nome: 'UV - Cura Polímeros', ano: '2019' },
+      { logo: 'bre', alt: 'BRE', nome: 'Monte Alto, Sulista e Planta de Hidrometalurgia', ano: '2026' },
+    ]},
+    { nome: 'Coque, Refratários, Metais e Metal Mecânica', itens: [
+      { logo: 'votmetais', alt: 'Votorantim Metais', nome: '3 projetos', ano: '2007–2011' },
+      { text: 'Alloys', nome: 'Projeto Planta Alumínio', ano: '2018' },
+      { text: 'Coquepar', nome: 'Forno Calcinador', ano: '2013' },
+      { logo: 'great', alt: 'Great Holdings', nome: 'Drillings Ring', ano: '2019' },
+      { logo: 'weiresco', alt: 'Weir ESCO', nome: '3 projetos', ano: '2019–2022' },
+    ]},
+  ];
+
+  const tablist = document.querySelector('.prj__tabs');
+  const panelsWrap = document.querySelector('.prj__panels');
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  SETORES.forEach((s, i) => {
+    const on = i === 0;
+    tablist.insertAdjacentHTML('beforeend',
+      `<button class="prj__tab" role="tab" id="prj-tab-${i}" aria-controls="prj-panel-${i}"
+        aria-selected="${on}" tabindex="${on ? 0 : -1}">${esc(s.nome)}</button>`);
+    const cards = s.itens.map(it => `
+      <li class="prj__card">
+        ${it.text
+          ? `<span class="prj__logo prj__logo--text">${esc(it.text)}</span>`
+          : `<span class="prj__logo"><img src="${L}${it.logo}.svg" alt="${esc(it.alt)}" loading="lazy"></span>`}
+        <span class="prj__name">${esc(it.nome)}</span>
+        <span class="prj__year">${esc(it.ano)}</span>
+      </li>`).join('');
+    panelsWrap.insertAdjacentHTML('beforeend',
+      `<div class="prj__panel${on ? ' is-active' : ''}" role="tabpanel" id="prj-panel-${i}"
+        aria-labelledby="prj-tab-${i}"${on ? '' : ' inert'}><ul class="prj__grid">${cards}</ul></div>`);
+  });
+
+  const tabs = [...tablist.children];
+  const panels = [...panelsWrap.children];
+  let current = 0;
+
+  /* Troca de conteúdo: o deslize segue a direção da aba.
+     Aba à direita da atual → o conteúdo antigo sai para a esquerda em fade out e o novo entra vindo da direita.
+     Aba à esquerda → o inverso. Saída e entrada começam no mesmo quadro. */
+  /* Deslocamento de 160 px (até 20% da tela no celular). A saída apaga nos primeiros 60% do percurso e
+     a entrada só fica opaca depois de 40% do dela: no meio da troca os dois grupos estão longe um do outro
+     e o olho lê o movimento lateral, não um cruzamento no mesmo lugar. */
+  const shift = () => Math.min(160, innerWidth * 0.2);            // px
+  const OUT = { duration: 240, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'forwards' };
+  const IN  = { duration: 280, easing: 'cubic-bezier(.2,0,0,1)', fill: 'forwards' };   // desacelera ao chegar
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* estado visível agora (para cliques rápidos: a nova animação parte de onde a anterior parou) */
+  const snapshot = el => {
+    const cs = getComputedStyle(el);
+    return { opacity: cs.opacity, transform: cs.transform === 'none' ? 'translateX(0)' : cs.transform };
+  };
+
+  function select(next, { focus = false } = {}) {
+    if (next === current) return;
+    const dir = next > current ? 1 : -1;
+    const prev = current;
+    current = next;
+
+    tabs.forEach((t, i) => {
+      t.setAttribute('aria-selected', i === next);
+      t.tabIndex = i === next ? 0 : -1;
+    });
+    if (focus) tabs[next].focus();
+    tabs[next].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduce.matches ? 'auto' : 'smooth' });
+
+    const out = panels[prev], inn = panels[next];
+    const fromOut = snapshot(out), fromIn = inn.classList.contains('is-leaving') ? snapshot(inn) : null;
+
+    panels.forEach(p => {
+      p.getAnimations().forEach(a => a.cancel());
+      p.classList.remove('is-active', 'is-leaving');
+      p.inert = true;
+    });
+    inn.classList.add('is-active');
+    inn.inert = false;
+
+    if (reduce.matches) return;
+
+    const d = shift();
+    out.classList.add('is-leaving');
+    const aOut = out.animate([
+      { ...fromOut, offset: 0 },
+      { opacity: 0, offset: .6 },
+      { opacity: 0, transform: `translateX(${-dir * d}px)`, offset: 1 },
+    ], OUT);
+    aOut.onfinish = () => { out.classList.remove('is-leaving'); aOut.cancel(); };
+
+    const aIn = inn.animate(fromIn
+      ? [fromIn, { opacity: 1, transform: 'translateX(0)' }]
+      : [
+          { opacity: 0, transform: `translateX(${dir * d}px)`, offset: 0 },
+          { opacity: .35, offset: .4 },
+          { opacity: 1, transform: 'translateX(0)', offset: 1 },
+        ], IN);
+    aIn.onfinish = () => aIn.cancel();
+  }
+
+  tablist.addEventListener('click', e => {
+    const t = e.target.closest('.prj__tab');
+    if (t) select(tabs.indexOf(t));
+  });
+
+  /* Teclado: setas, Home e End (seleção automática, padrão de abas WAI-ARIA) */
+  tablist.addEventListener('keydown', e => {
+    const k = e.key;
+    let i = current;
+    if (k === 'ArrowRight') i = (current + 1) % tabs.length;
+    else if (k === 'ArrowLeft') i = (current - 1 + tabs.length) % tabs.length;
+    else if (k === 'Home') i = 0;
+    else if (k === 'End') i = tabs.length - 1;
+    else return;
+    e.preventDefault();
+    select(i, { focus: true });
+  });
+
+  /* Grupo aquecido: is-warm entra dois quadros depois do 1º hover (a transição dele já começou e segue até o fim).
+     Daí em diante, passar para a aba vizinha troca a cor na hora. Ao sair das abas, a última volta em 150 ms. */
+  let raf = 0;
+  tablist.addEventListener('pointerover', e => {
+    if (!e.target.closest('.prj__tab') || raf || tablist.classList.contains('is-warm')) return;
+    raf = requestAnimationFrame(() => { raf = requestAnimationFrame(() => { raf = 0; tablist.classList.add('is-warm'); }); });
+  });
+  tablist.addEventListener('pointerleave', () => {
+    cancelAnimationFrame(raf); raf = 0;
+    tablist.classList.remove('is-warm');
+  });
+})();
+</script>
+</body>
+</html>
