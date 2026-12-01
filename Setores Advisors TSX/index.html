@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onde atuamos · Setores TSX Advisors</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400&family=Plus+Jakarta+Sans:wght@400;500&display=swap">
+<style>
+/* Seção "02 · Mosaico" da página Projetos - TSX Advisors.
+   Figma: 11818:113351 (aba Mineração) + um frame por setor em Section 1 (11846:130641), página Ready For Dev */
+:root{
+  --bg:#F2F2F2;                              /* bg */
+  --card:#FFFFFF;                            /* postcard bg */
+  --ink:#2F2D28;                             /* text-heading */
+  --ink-2:rgba(89,87,83,.8);                 /* text-paragraph (80%) */
+  --on-photo:#FFFFFF;                        /* text-heading inverse */
+  --blue:#005073;                            /* global-blue: número do card e camada sobre a foto */
+  --accent:#0096DC;                          /* accent (Advisors): barra do eyebrow e foco */
+  --rule:#D7DDE0;                            /* divider */
+  --f-head:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-ui:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+
+  /* Motion (regras do projeto: < 300 ms, sem stagger) */
+  /* Hover dos cards, versão suave (pedido de 27/11): começa devagar e pousa devagar, 290 ms.
+     A curva antiga (.2,0,0,1 em 200 ms) jogava quase toda a foto na tela nos primeiros quadros. */
+  --ease-hover:cubic-bezier(.45,0,.3,1);
+  --t-hover:290ms;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+h2,h3,h4,p,ul{margin:0}
+ul{list-style:none;padding:0}
+
+.sx{
+  padding:96px max(24px,calc((100% - 1312px)/2)) 112px;
+  overflow-x:clip;
+}
+
+/* Cabeçalho: Eyebrow + H2 à esquerda (680 px), parágrafo à direita (460 px), alinhados pela base */
+.sx__head{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:24px 64px;
+  margin-bottom:48px;
+}
+.sx__head > div{max-width:680px}
+.eyebrow{
+  display:flex;align-items:center;gap:4px;margin-bottom:8px;
+  font:500 14px/1.5 var(--f-ui);color:var(--ink);
+}
+.eyebrow::before{content:"";width:3px;height:14px;background:var(--accent)}
+.sx__head h2{font:300 clamp(34px,3.34vw,48px)/1.3 var(--f-head)}           /* H2 */
+.sx__lead{max-width:460px;font:400 18px/1.5 var(--f-head);color:var(--ink-2)} /* Paragraph */
+
+/* ── Abas = cards dos setores (Card · Setor, 322 × 227, grade 4 × 2 com 8 px) ── */
+.sx__tabs{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;
+  margin-bottom:40px;
+}
+.sx-tab{
+  position:relative;isolation:isolate;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:space-between;gap:12px;
+  min-height:227px;padding:20px;
+  border:0;border-radius:4px;background:var(--card);
+  text-align:left;cursor:pointer;color:var(--ink);
+  font:inherit;
+}
+.sx-tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* "Hover · fundo": foto + camada global-blue a 62%; no Default fica com opacidade 0 */
+.sx-tab__bg{
+  position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(rgba(0,80,115,.62),rgba(0,80,115,.62)),var(--photo) center/cover no-repeat;
+  opacity:0;
+  transition:opacity var(--t-hover) var(--ease-hover);
+}
+.sx-tab__txt{display:flex;flex-direction:column;gap:4px}
+.sx-tab__title{font:300 28px/1.4 var(--f-head);color:var(--ink);transition:color var(--t-hover) var(--ease-hover)}          /* H4 */
+.sx-tab__detail{font:500 14px/1.5 var(--f-ui);color:var(--ink-2);transition:color var(--t-hover) var(--ease-hover)}         /* Caption/Default */
+.sx-tab__num{font:500 40px/1.3 var(--f-ui);color:var(--blue);transition:color var(--t-hover) var(--ease-hover)}             /* Numbers/M */
+
+/* Hover/Active: foto aparece e os textos ficam brancos */
+.sx-tab:is(:hover,:focus-visible,[aria-selected="true"]) .sx-tab__bg{opacity:1}
+.sx-tab:is(:hover,:focus-visible,[aria-selected="true"]) :is(.sx-tab__title,.sx-tab__detail,.sx-tab__num){color:var(--on-photo)}
+/* Sem grupo aquecido aqui: ao passar de um card para o vizinho, os dois fazem a transição suave
+   (o novo acende e o anterior apaga em 290 ms), em vez de trocar na hora. */
+
+/* ── Resultado do setor (tudo o que troca junto) ── */
+.sx__result{position:relative}
+.sx__content{will-change:opacity,transform}
+
+.sx-res__head{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;
+  padding-top:24px;margin-bottom:24px;
+}
+.sx-res__head h3{font:300 clamp(30px,2.78vw,40px)/1.3 var(--f-head)}       /* H3 */
+.sx-res__head p{font:400 18px/1.5 var(--f-head);color:var(--ink-2)}       /* Paragraph */
+.sx-res__more{margin-top:40px}
+.sx-res__more h4{font:300 28px/1.4 var(--f-head);margin-bottom:24px}      /* H4 */
+
+.sx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+
+/* Logo cinza/colorida: 93 × 53, exportado do componente "Logo colorida / …" */
+.sx-logo{flex:none;width:93px;height:53px}
+.sx-logo img{display:block;width:93px;height:53px}
+
+/* Empresa principal: logo + total, lista de até 5 projetos com divisor no topo */
+.sx-co{background:var(--card);border-radius:4px;padding:8px 16px;display:flex;flex-direction:column;gap:8px}
+.sx-co__top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.sx-co__total{font:500 16px/1.5 var(--f-ui);color:var(--ink-2)}            /* Menu context/title */
+.sx-co__row{
+  display:flex;gap:16px;padding:12px 0;border-top:1px solid var(--rule);
+  font:500 16px/1.5 var(--f-ui);color:var(--ink);
+}
+.sx-co__row span:first-child{flex:1;min-width:0}
+.sx-co__row--more{justify-content:center}
+
+/* Empresa com um projeto (e as linhas de Energia/Indústria): card de linha única */
+.sx-one{
+  display:flex;align-items:center;gap:12px;min-height:69px;
+  padding:8px 16px 8px 8px;background:var(--card);border-radius:4px;
+  font:400 14px/1.5 var(--f-ui);color:var(--ink);                          /* Menu context/paragraph */
+}
+.sx-one__name{flex:1;min-width:0}
+
+/* Mais 9 setores: um card por setor, linhas com logo */
+.sx-grp{background:var(--card);border-radius:4px;padding:8px 16px;display:flex;flex-direction:column;gap:8px}
+.sx-grp__top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 0}
+.sx-grp__top h4{font:400 20px/1.35 var(--f-head)}                         /* H5/Default */
+.sx-grp__row{
+  display:flex;align-items:center;gap:16px;padding:4px 0;border-top:1px solid var(--rule);
+  font:500 16px/1.5 var(--f-ui);color:var(--ink);
+}
+.sx-grp__row .sx-one__name{flex:1;min-width:0}
+
+.sx-year{flex:none;font-variant-numeric:tabular-nums}
+
+@media (max-width:1024px){
+  .sx__tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .sx{padding-block:56px 72px}
+  .sx__head{flex-direction:column;align-items:flex-start}
+  .sx-tab{min-height:160px;padding:16px}
+  .sx-tab__title{font-size:22px}
+  .sx-tab__num{font-size:32px}
+  .sx-grid{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+
+<section class="sx" aria-labelledby="sx-title">
+  <header class="sx__head">
+    <div>
+      <p class="eyebrow">Onde atuamos</p>
+      <h2 id="sx-title">Experiência profunda nos setores de capital intensivo</h2>
+    </div>
+    <p class="sx__lead">Quase duas décadas viabilizando os maiores investimentos industriais do país em múltiplos setores.</p>
+  </header>
+
+  <div class="sx__tabs" role="tablist" aria-label="Setores"></div>
+
+  <div class="sx__result" id="sx-panel" role="tabpanel" tabindex="0">
+    <div class="sx__content"></div>
+  </div>
+</section>
+
+<script>
+(() => {
+  /* ── Conteúdo dos 8 frames do Figma (um por aba) ──
+     logo = arquivo em setores-advisors/logos/<logo>.svg; alt = nome da empresa */
+  const L = 'setores-advisors/logos/';
+  const P = 'setores-advisors/';
+  const co = (logo, alt, total, projetos, mais) => ({ logo, alt, total, projetos, mais });
+  const one = (logo, alt, nome, ano) => ({ logo, alt, nome, ano });
+
+  const SETORES = [
+    { key: 'mineracao', nome: 'Mineração', num: '61', foto: 'setor-mineracao.jpg',
+      resumo: '61 projetos para 16 empresas',
+      principais: [
+        co('vale', 'Vale', '41 projetos', [['Projetos Vários - Salobo','2019'],['Projeto Onça Puma - Estudos','2017'],['CTV - Rosário do Catete','2016'],['Rosário do Catete CTV','2016'],['Projeto 3 - Conceição','2015']], '+ 36 projetos'),
+        co('amg', 'AMG', '5 projetos', [['Planta Química','2024'],['TG Lithium Carbonate','2023'],['Projeto LHM TG6','2022'],['Planta de Moagem','2022'],['Concentradores','2022']]),
+        co('mmx', 'MMX', '2 projetos', [['Serra Azul','2013'],['Serra Azul','2012']]),
+      ],
+      maisTitulo: 'Mais 13 empresas',
+      outras: [
+        one('bre', 'BRE Borborema', 'Monte Alto, Sulista e Planta de Hidrometalurgia', '2026'),
+        one('meteoric', 'Meteoric', 'Planta Caldeira', '2025'),
+        one('viridis', 'Viridis', 'Projeto Colossus', '2025'),
+        one('sigma', 'Sigma Lithium', 'Grota do Cirilo', '2021'),
+        one('erg', 'ERG', 'Projeto Kashar', '2020'),
+        one('bamin', 'Bamin', 'Pedra de Ferro', '2019'),
+        one('valeverde', 'Mineração Vale Verde', 'Serrote', '2019'),
+        one('nexa', 'Nexa', 'Aripuanã', '2018'),
+        one('serraverde', 'Serra Verde', 'Projeto MSV', '2018'),
+        one('gerdau', 'Gerdau', 'Projeto Itabiritos', '2017'),
+        one('anglo', 'Anglo American', 'Mineração Catalão', '2013'),
+        one('votmetais', 'Votorantim Metais', 'Alumina Rondon', '2013'),
+        one('usiminas', 'Usiminas', 'Expansão Itatiaiuçu', '2012'),
+      ] },
+
+    { key: 'siderurgia', nome: 'Siderurgia', num: '48', foto: 'setor-siderurgia.jpg',
+      resumo: '48 projetos para 14 empresas',
+      principais: [
+        co('usiminas', 'Usiminas', '25 projetos', [['Pacote G-704','2012'],['Pacote G-704','2012'],['Reforma da Coqueria II - AG-91','2012'],['Reforma da Coqueria II - AG-93','2012'],['Panelização','2012']], '+ 20 projetos'),
+        co('siderurgica-barra-mansa', 'Siderúrgica Barra Mansa', '5 projetos', [['LIP','2010'],['Fábrica de Telas','2010'],['Planta de Trefilação','2010'],['Mini Mill','2008'],['Laminador Desbastador','2007']]),
+        co('arcelor', 'ArcelorMittal', '3 projetos', [['Projeto Juiz de Fora & João Monlevade','2022'],['Huatian','2012'],['Expansão João Monlevade','2011']]),
+        co('paranapanema', 'Paranapanema', '3 projetos', [['Projeto Utinga','2015'],['Projeto San Mateus','2014'],['Espanha / Polônia','2013']]),
+        co('gv-do-brasil-simec', 'GV do Brasil', '2 projetos', [['Pindamonhangaba','2013'],['Planta Pindamonhangaba','2013']]),
+        co('csn', 'CSN', '2 projetos', [['Aços Longos','2010'],['TRT','2009']]),
+      ],
+      maisTitulo: 'Mais 8 empresas',
+      outras: [
+        one('cipalam', 'Cipalam', 'Projeto Aciaria - Santana do Paraíso', '2021'),
+        one('danieli', 'Danieli', 'Forno Reaquecimento', '2019'),
+        one('belgo', 'Belgo Bekaert', 'Projeto Mammoth', '2018'),
+        one('aperam', 'Aperam', 'Operação', '2012'),
+        one('votorantim', 'Votorantim', 'Melhorias - Barra Mansa', '2012'),
+        one('sinobras', 'Sinobras', 'Planta de Gases', '2011'),
+        one('sitrel', 'Sitrel', 'Sitrel', '2011'),
+        one('gusa-nordeste', 'Gusa Nordeste', 'Planta Açailândia', '2010'),
+      ] },
+
+    { key: 'cimento', nome: 'Cimento', num: '10', foto: 'setor-cimento.jpg',
+      resumo: '10 projetos para 3 empresas',
+      principais: [
+        co('votcim', 'Votorantim Cimentos', '5 projetos', [['Rio de Janeiro','2011'],['Projeto VCNA (USA)','2010'],['Planta Nobres','2009'],['Porto Velho','2009'],['Xambioá','2009']]),
+        co('holcim', 'Holcim', '3 projetos', [['Cantagalo','2013'],['Phoenix','2012'],['Duplicação Planta Barroso','2012']]),
+        co('itambe', 'Cimento Itambé', '2 projetos', [['Moagem N5','2014'],['Balsa Nova','2009']]),
+      ] },
+
+    { key: 'porto', nome: 'Porto', num: '7', foto: 'setor-porto.jpg',
+      resumo: '7 projetos para 5 empresas',
+      principais: [
+        co('cargill', 'Cargill', '2 projetos', [['Miritituba','2019'],['TES - Terminal Exportador Santos','2018']]),
+        co('portosudeste', 'Porto Sudeste', '2 projetos', [['Terminal Porto Sudeste','2016'],['Pátio de Minério','2012']]),
+      ],
+      maisTitulo: 'Mais 3 empresas',
+      outras: [
+        one('wtorre', 'WTorre', 'TPSL WTorre', '2017'),
+        one('tenova', 'Tenova', 'Pecém', '2015'),
+        one('vli', 'VLI', 'TIPLAN', '2013'),
+      ] },
+
+    { key: 'energia', nome: 'Energia', num: '3', foto: 'setor-energia.jpg',
+      resumo: '3 projetos para 3 empresas',
+      outras: [
+        one('uisa', 'UISA', 'Projeto Itamarati', '2019'),
+        one('cobra', 'Grupo Cobra', 'Projeto Paranaíba', '2018'),
+        one('vale', 'Vale', 'Biodiesel', '2013'),
+      ] },
+
+    { key: 'industria', nome: 'Indústria', num: '4', foto: 'setor-industria.jpg',
+      resumo: '4 projetos para 4 empresas',
+      outras: [
+        one('braspine', 'Braspine', 'Fábrica de Pellets', '2022'),
+        one('uvtronic', 'UVTronic', 'UV - Cura Polímeros', '2019'),
+        one('six', 'Six Semicondutores', 'Six Semicondutores', '2014'),
+        one('sex-free', 'Sex Free', 'Planta Industrial Juiz de Fora', '2009'),
+      ] },
+
+    { key: 'metais', nome: 'Metais', num: '4', foto: 'setor-metais.jpg',
+      resumo: '4 projetos para 2 empresas',
+      principais: [
+        co('votmetais', 'Votorantim Metais', '3 projetos', [['Três Marias','2011'],['Polimetálicos - Juiz de Fora','2009'],['FENI','2007']]),
+      ],
+      maisTitulo: 'Mais 1 empresa',
+      outras: [
+        one('alloys', 'Alloys', 'Projeto Planta Alumínio', '2018'),
+      ] },
+
+    { key: 'mais', nome: 'Mais 9 setores', num: '11', foto: 'setor-mais-setores.jpg',
+      detalhe: 'Metal Mecânica, Infraestrutura, Alimentos, Coque, Máquinas, Óleo & Gás, Petroquímico e Refratários',
+      resumo: '14 projetos para 12 empresas',
+      grupos: [
+        { setor: 'Metal Mecânica', total: '3 projetos', itens: [one('weiresco','ESCO','Motion Metric','2022'), one('weiresco','ESCO','NCM','2020'), one('weiresco','ESCO','Britador - Rolos','2019')] },
+        { setor: 'Infraestrutura', total: '2 projetos', itens: [one('bhairport','BH Airport','Aeroporto Indústria','2020'), one('logum','Logum','Ductovia Guararema a SCS - Terminal Guarulhos - Estação Guararema','2018')] },
+        { setor: 'Refratários', total: '1 projeto', itens: [one('rhi','RHI Magnesita','RHI - Planta Queimados','2011')] },
+        { setor: 'Alimentos', total: '1 projeto', itens: [one('aryzta','Aryzta','Projeto BR5','2019')] },
+        { setor: 'Coque', total: '1 projeto', itens: [one('coquepar','Coquepar','Forno Calcinador','2013')] },
+        { setor: 'Máquinas', total: '1 projeto', itens: [one('asap-maquinas','ASAP Máquinas','Michigan','2023')] },
+        { setor: 'Óleo & Gás', total: '1 projeto', itens: [one('great','Great Holdings','Drillings Ring','2019')] },
+        { setor: 'Petroquímico', total: '1 projeto', itens: [one('kerui','Kerui','Projeto UPGN / Projeto Caraguatatuba','2019')] },
+      ] },
+  ];
+
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const logo = (k, alt) => `<span class="sx-logo"><img src="${L}${k}.svg" alt="${esc(alt)}" width="93" height="53"></span>`;
+
+  /* ── Abas ── */
+  const tablist = document.querySelector('.sx__tabs');
+  const panel = document.getElementById('sx-panel');
+  const content = panel.querySelector('.sx__content');
+
+  tablist.innerHTML = SETORES.map((s, i) => `
+    <button class="sx-tab" role="tab" id="sx-tab-${s.key}" aria-controls="sx-panel"
+      aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" style="--photo:url('${P}${s.foto}')">
+      <span class="sx-tab__bg" aria-hidden="true"></span>
+      <span class="sx-tab__txt">
+        <span class="sx-tab__title">${esc(s.nome)}</span>
+        ${s.detalhe ? `<span class="sx-tab__detail">${esc(s.detalhe)}</span>` : ''}
+      </span>
+      <span class="sx-tab__num">${s.num}</span>
+    </button>`).join('');
+  const tabs = [...tablist.children];
+
+  /* ── Conteúdo de um setor ── */
+  const rowOne = it => `
+    <li class="sx-one">${logo(it.logo, it.alt)}<span class="sx-one__name">${esc(it.nome)}</span><span class="sx-year">${esc(it.ano)}</span></li>`;
+
+  function render(s) {
+    let h = `<div class="sx-res__head"><h3>${esc(s.nome)}</h3><p>${esc(s.resumo)}</p></div>`;
+    if (s.principais) {
+      h += `<ul class="sx-grid">${s.principais.map(c => `
+        <li class="sx-co">
+          <div class="sx-co__top">${logo(c.logo, c.alt)}<span class="sx-co__total">${esc(c.total)}</span></div>
+          <ul>
+            ${c.projetos.map(([n, a]) => `<li class="sx-co__row"><span>${esc(n)}</span><span class="sx-year">${esc(a)}</span></li>`).join('')}
+            ${c.mais ? `<li class="sx-co__row sx-co__row--more">${esc(c.mais)}</li>` : ''}
+          </ul>
+        </li>`).join('')}</ul>`;
+    }
+    if (s.grupos) {
+      h += `<ul class="sx-grid">${s.grupos.map(g => `
+        <li class="sx-grp">
+          <div class="sx-grp__top"><h4>${esc(g.setor)}</h4><span class="sx-co__total">${esc(g.total)}</span></div>
+          <ul>${g.itens.map(it => `<li class="sx-grp__row">${logo(it.logo, it.alt)}<span class="sx-one__name">${esc(it.nome)}</span><span class="sx-year">${esc(it.ano)}</span></li>`).join('')}</ul>
+        </li>`).join('')}</ul>`;
+    }
+    if (s.outras) {
+      const list = `<ul class="sx-grid">${s.outras.map(rowOne).join('')}</ul>`;
+      h += s.maisTitulo ? `<div class="sx-res__more"><h4>${esc(s.maisTitulo)}</h4>${list}</div>` : list;
+    }
+    content.innerHTML = h;
+    panel.setAttribute('aria-labelledby', `sx-tab-${s.key}`);
+  }
+
+  /* Pré-carrega os logos de todas as abas: o conteúdo novo entra já com as imagens prontas */
+  new Set(SETORES.flatMap(s => [
+    ...(s.principais || []).map(c => c.logo), ...(s.outras || []).map(o => o.logo),
+    ...(s.grupos || []).flatMap(g => g.itens.map(i => i.logo)),
+  ])).forEach(k => { const im = new Image(); im.src = `${L}${k}.svg`; });
+
+  /* ── Troca de conteúdo ──
+     1. Saída: tudo abaixo das abas desce 16 px e some (110 ms, acelerando).
+     2. O conteúdo é trocado enquanto está invisível.
+     3. Entrada: o conteúdo novo sobe de +16 px até o lugar e aparece (160 ms, desacelerando).
+        Ao mesmo tempo a altura da área acompanha a do conteúdo novo, então a página abaixo não pula.
+     Total: 270 ms (abaixo do limite de 300 ms). Clique durante a troca: a saída parte do ponto em que a animação estava. */
+  const SHIFT = 16;                                      // px
+  const OUT_MS = 110, IN_MS = 160;
+  const EASE_OUT = 'cubic-bezier(.4,0,1,1)';             // sai acelerando
+  const EASE_IN = 'cubic-bezier(0,0,.2,1)';              // chega desacelerando
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+  let shown = SETORES[0], target = SETORES[0];
+  let phase = 'idle', anim = null, hAnim = null;
+
+  function startOut() {
+    const cs = getComputedStyle(content);
+    const op = parseFloat(cs.opacity);
+    const from = { opacity: op, transform: cs.transform === 'none' ? 'translateY(0px)' : cs.transform };
+    const h = panel.getBoundingClientRect().height;       // trava a altura atual durante a saída
+    if (hAnim) { hAnim.cancel(); hAnim = null; }
+    panel.style.height = h + 'px';
+    if (anim) { anim.onfinish = null; anim.cancel(); }
+    phase = 'out';
+    anim = content.animate([from, { opacity: 0, transform: `translateY(${SHIFT}px)` }],
+      { duration: Math.max(40, OUT_MS * op), easing: EASE_OUT, fill: 'forwards' });
+    anim.onfinish = startIn;
+  }
+
+  function startIn() {
+    shown = target;
+    render(shown);
+    const h0 = parseFloat(panel.style.height);
+    const h1 = content.offsetHeight;
+    panel.style.height = '';
+    phase = 'in';
+    anim = content.animate([{ opacity: 0, transform: `translateY(${SHIFT}px)` }, { opacity: 1, transform: 'translateY(0px)' }],
+      { duration: IN_MS, easing: EASE_IN, fill: 'forwards' });
+    hAnim = panel.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: IN_MS, easing: EASE_IN });
+    anim.onfinish = () => { anim.cancel(); anim = null; hAnim = null; phase = 'idle'; };
+  }
+
+  function select(i, { focus = false } = {}) {
+    const s = SETORES[i];
+    if (s === target) return;
+    target = s;
+
+    tabs.forEach((t, j) => { t.setAttribute('aria-selected', j === i); t.tabIndex = j === i ? 0 : -1; });
+    if (focus) tabs[i].focus();
+
+    if (reduce.matches) {                                 // sem movimento: troca direta
+      if (anim) { anim.onfinish = null; anim.cancel(); anim = null; }
+      if (hAnim) { hAnim.cancel(); hAnim = null; }
+      panel.style.height = ''; phase = 'idle';
+      shown = target; render(shown);
+      return;
+    }
+    if (phase === 'out') return;                          // a saída em curso já vai mostrar o setor novo
+    startOut();
+  }
+
+  tablist.addEventListener('click', e => {
+    const t = e.target.closest('.sx-tab');
+    if (t) select(tabs.indexOf(t));
+  });
+  /* Teclado: setas e Home/End percorrem os cards (4 por linha) e selecionam */
+  tablist.addEventListener('keydown', e => {
+    const i = tabs.indexOf(document.activeElement);
+    if (i < 0) return;
+    const cols = getComputedStyle(tablist).gridTemplateColumns.split(' ').length;
+    const n = tabs.length;
+    const map = { ArrowRight: i + 1, ArrowLeft: i - 1, ArrowDown: i + cols, ArrowUp: i - cols, Home: 0, End: n - 1 };
+    if (!(e.key in map)) return;
+    e.preventDefault();
+    select(Math.min(n - 1, Math.max(0, map[e.key])), { focus: true });
+  });
+
+  render(shown);
+})();
+</script>
+</body>
+</html>
