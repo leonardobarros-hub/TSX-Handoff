@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serviços TSX Advisors</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400&family=Plus+Jakarta+Sans:wght@600&display=swap">
+<style>
+/* Section "03 · Lista de serviços" (TSX Advisors). Figma 11801:73298 */
+:root{
+  --accent:#0096DC;                          /* accent (Advisors) */
+  --inverse:#121E28;                         /* bg-inverse */
+  --on-inv:#FFFFFF;                          /* text-heading inverse */
+  --on-inv-2:rgba(247,247,247,.9);           /* text-paragraph inverse */
+  --rule-inv:#515F6B;                        /* divider-inverse */
+  --icon:#FFFFFF;                            /* text-button (seta Arrow Right) */
+  --highlight:rgba(224,237,244,.2);          /* list-active (Advisors) a 20% */
+  --f-head:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-ui:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --t-hover:150ms;                           /* linha: fundo, barra, recuo do nome e altura (handoff "Setores atendidos") */
+  --t-enter:290ms;                           /* fade de entrada do parágrafo */
+  --ease:cubic-bezier(.2,0,0,1);
+  --ease-gentle:cubic-bezier(.35,.1,.25,1);  /* parágrafo: parte devagar e desacelera aos poucos */
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--inverse);-webkit-font-smoothing:antialiased}
+
+.srv{
+  --name:clamp(28px,2.78vw,40px);            /* H3: 40 px em 1440 */
+  --stroke:6px;
+  --indent:22px;                             /* stroke 6 + padding 16 */
+  background:var(--inverse);
+  color:var(--on-inv);
+  padding:120px max(24px,calc((100% - 1312px)/2));
+  font-family:var(--f-head);
+}
+.srv h2,.srv h3,.srv p,.srv ul{margin:0}
+
+/* Cabeçalho */
+.srv__head{
+  display:grid;
+  grid-template-columns:minmax(0,503fr) minmax(0,809fr);
+  align-items:start;
+  margin-bottom:99px;
+}
+.srv__eyebrow{display:flex;align-items:center;gap:4px;font:600 14px/1.5 var(--f-ui)}
+.srv__eyebrow::before{content:"";width:3px;height:14px;background:var(--accent)}
+.srv h2{font-weight:300;font-size:clamp(30px,3.34vw,48px);line-height:1.3}
+
+/* Lista */
+.srv__list{list-style:none;padding:0}
+.srv__item + .srv__item{border-top:1px solid var(--rule-inv)}
+
+.srv__link{
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 515px;
+  align-items:center;
+  column-gap:24px;
+  padding:24px 16px 24px var(--indent);
+  color:inherit;
+  text-decoration:none;
+  outline:0;
+  background-color:transparent;
+  box-shadow:inset 0 0 0 var(--accent);      /* stroke esquerdo: cresce de 0 a 6 px junto com o fundo */
+  transition:background-color var(--t-hover) var(--ease),box-shadow var(--t-hover) var(--ease);
+}
+.srv__name{
+  font-weight:300;
+  font-size:var(--name);
+  line-height:1.3;
+  transition:transform var(--t-hover) var(--ease);
+}
+.srv__desc{                                  /* 0fr → 1fr abre a altura da linha */
+  display:grid;
+  grid-template-rows:minmax(0,1fr);
+}
+.srv__desc > div{min-height:0;display:flex;flex-direction:column;justify-content:center}
+.srv__desc p{flex:none;font-size:18px;line-height:1.5;color:var(--on-inv-2)}
+.srv__arrow{display:none}                    /* só existe no layout com hover, onde o parágrafo fica escondido */
+
+/* Com mouse, em telas largas: o texto só aparece no hover ou no foco do teclado */
+@media (hover:hover) and (min-width:1024px){
+  .srv__list{
+    /* reserva a altura da linha mais alta aberta, para a página não pular */
+    --row:calc(var(--name)*1.3 + 48px);
+    min-height:calc(var(--row)*7 + var(--name)*1.3*var(--extra-lines) + 6px + var(--max-desc) + 48px - var(--row));
+    --max-desc:108px;                        /* 4 linhas de 27 px */
+    --extra-lines:1;                         /* nomes que ocupam 2 linhas */
+  }
+  .srv__name{transform:translateX(calc(var(--indent)*-1))}
+  /* o texto já nasce no lugar final: preso ao topo da linha e centrado na altura do título */
+  .srv__desc{align-self:start}
+  .srv__desc > div{justify-content:flex-start}
+  .srv__desc p{min-height:calc(var(--name)*1.3*var(--lines,1));align-content:center}
+  .srv__desc{grid-template-rows:0fr;transition:grid-template-rows var(--t-hover) var(--ease)}  /* abre antes do fade, para o texto não vazar */
+  .srv__desc p{opacity:0;pointer-events:none;transition:opacity var(--t-hover) var(--ease)}
+  /* Seta Arrow Right 20 px: no repouso, à direita e centrada na linha (acompanha o nome quando a linha cresce).
+     Faz o caminho inverso do parágrafo: some em fade enquanto ele aparece e volta quando ele apaga */
+  .srv__arrow{
+    display:block;
+    position:absolute;
+    top:50%;right:16px;
+    width:20px;height:20px;margin-top:-10px;
+    overflow:visible;
+    fill:none;stroke:var(--icon);stroke-width:1;   /* 1 no viewBox de 12 = 1,67 px, como no Figma */
+    pointer-events:none;
+    transition:opacity var(--t-hover) var(--ease);
+  }
+
+  /* Como a lista do handoff "Setores atendidos": fundo, stroke e recuo do nome entram juntos,
+     150 ms em cubic-bezier(.2,0,0,1), e a linha anterior volta ao repouso no mesmo tempo */
+  .srv__link:is(:hover,:focus-visible){
+    background-color:var(--highlight);
+    box-shadow:inset var(--stroke) 0 0 var(--accent);
+  }
+  .srv__link:is(:hover,:focus-visible) .srv__name{transform:none}
+  .srv__link:is(:hover,:focus-visible) .srv__arrow{opacity:0}   /* sai em 150 ms, mais rápida que a entrada do parágrafo (290 ms) */
+  .srv__link:is(:hover,:focus-visible) .srv__desc{grid-template-rows:1fr}
+  .srv__link:is(:hover,:focus-visible) .srv__desc p{
+    opacity:1;
+    transition:opacity var(--t-enter) var(--ease-gentle);
+  }
+  /* Grupo aquecido: só o 1º hover anima. Ao passar direto para a linha vizinha, fundo, stroke, recuo e altura
+     trocam na hora e a anterior apaga na hora (com a seta dela de volta na hora); na nova linha o parágrafo
+     continua entrando em fade e a seta continua saindo em fade */
+  .srv__list.is-warm:has(.srv__link:is(:hover,:focus-visible)) :is(.srv__link,.srv__name,.srv__desc),
+  .srv__list.is-warm:has(.srv__link:is(:hover,:focus-visible)) .srv__link:not(:hover,:focus-visible) :is(.srv__desc p,.srv__arrow){transition-duration:0s}
+}
+
+@media (hover:hover) and (min-width:1024px) and (max-width:1279.98px){
+  .srv__list{--extra-lines:2}
+  .srv__link--long{--lines:2}
+}
+
+/* Telas menores e toque: descrição sempre visível, abaixo do nome */
+@media (hover:none),(max-width:1023.98px){
+  .srv__head{grid-template-columns:minmax(0,1fr);row-gap:8px;margin-bottom:40px}
+  .srv__link{grid-template-columns:minmax(0,1fr);row-gap:12px;padding:24px 0}
+  .srv__link:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+  .srv__desc p{max-width:68ch}
+  .srv__name br{display:none}
+}
+@media (max-width:640px){
+  .srv{padding-block:56px}
+}
+@media (prefers-reduced-motion:reduce){
+  .srv :is(.srv__link,.srv__name,.srv__desc){transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<section class="srv" aria-labelledby="srv-titulo">
+  <header class="srv__head">
+    <span class="srv__eyebrow">Nossos serviços</span>
+    <h2 id="srv-titulo">Atuamos em uma ampla gama de necessidades para transformar nossa expertise nos melhores resultados</h2>
+  </header>
+
+  <!-- Troque cada href pelo endereço da página do serviço -->
+  <ul class="srv__list">
+    <li class="srv__item">
+      <a class="srv__link" href="#">
+        <h3 class="srv__name">Planejamento tributário</h3>
+        <div class="srv__desc"><div><p>Especialistas em planejamento tributário para projetos em qualquer nível de maturidade: qualificação definição do Capex/<wbr>Opex e gerenciamento dos custos, da viabilidade à implantação.</p></div></div>
+        <svg class="srv__arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M0 6H12M12 6 6 12M12 6 6 0"/></svg>
+      </a>
+    </li>
+    <li class="srv__item">
+      <a class="srv__link" href="#">
+        <h3 class="srv__name">Benefícios e regimes especiais</h3>
+        <div class="srv__desc"><div><p>Identificação e habilitação em incentivos fiscais e regimes especiais, como REIDI, Repetro, Ex-tarifário e Drawback: menos carga tributária no projeto, da análise de elegibilidade à manutenção do benefício.</p></div></div>
+        <svg class="srv__arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M0 6H12M12 6 6 12M12 6 6 0"/></svg>
+      </a>
+    </li>
+    <li class="srv__item">
+      <a class="srv__link" href="#">
+        <h3 class="srv__name">Importação de ativos</h3>
+        <div class="srv__desc"><div><p>Estruturação completa da gestão de importação de ativos (máquinas e equipamentos) do projeto: classificação fiscal, licenciamento e nacionalização com eficiência em custo e prazo, da origem à entrega.</p></div></div>
+        <svg class="srv__arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M0 6H12M12 6 6 12M12 6 6 0"/></svg>
+      </a>
+    </li>
+    <li class="srv__item">
+      <a class="srv__link" href="#">
+        <h3 class="srv__name">Suprimentos e equalização</h3>
+        <div class="srv__desc"><div><p>Estruturação de Pacotes, suporte a equalização técnico-comercial de propostas sob aspectos fiscais, logísticos, riscos, Comex e operacionais.</p></div></div>
+        <svg class="srv__arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M0 6H12M12 6 6 12M12 6 6 0"/></svg>
+      </a>
+    </li>
+    <li class="srv__item">
+      <a class="srv__link" href="#" style="--lines:2">
+        <h3 class="srv__name">Gestão logística nacional <br>e internacional</h3>
+        <div class="srv__desc"><div><p>Planejamento e coordenação do transporte de cargas, inclusive pesadas e de projeto: modais, rotas, seguros e documentação, da fábrica ao canteiro.</p></div></div>
+        <svg class="srv__arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M0 6H12M12 6 6 12M12 6 6 0"/></svg>
+      </a>
+    </li>
+    <li class="srv__item">
+      <a class="srv__link srv__link--long" href="#">
+        <h3 class="srv__name">Policy Advocacy fiscal e regulatório</h3>
+        <div class="srv__desc"><div><p>Atuação técnica junto a órgãos públicos e entidades setoriais: propostas normativas, pareceres e interlocução institucional por um ambiente fiscal e regulatório favorável ao investimento.</p></div></div>
+        <svg class="srv__arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M0 6H12M12 6 6 12M12 6 6 0"/></svg>
+      </a>
+    </li>
+    <li class="srv__item">
+      <a class="srv__link" href="#">
+        <h3 class="srv__name">Gestão de riscos e seguros</h3>
+        <div class="srv__desc"><div><p>Mapeamento e mitigação dos riscos do projeto: programa de seguros, garantias contratuais e gestão de sinistros, da concepção à operação.</p></div></div>
+        <svg class="srv__arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M0 6H12M12 6 6 12M12 6 6 0"/></svg>
+      </a>
+    </li>
+  </ul>
+</section>
+
+<script>
+/* Grupo aquecido, como no handoff "Setores atendidos": o 1º hover ou foco anima; passar direto para a linha
+   vizinha troca na hora. Aqui o estado é o :hover do CSS, que o navegador aplica antes do pointerover, então o
+   is-warm entra dois quadros depois do 1º hover (a animação dele já começou e segue até o fim).
+   No CSS o is-warm só vale enquanto alguma linha está em hover ou foco: ao sair da lista, a linha volta ao
+   repouso em 150 ms. Sem este script, toda troca anima em 150 ms. */
+document.querySelectorAll('.srv__list').forEach(list => {
+  let raf = 0;
+  const cool = () => { cancelAnimationFrame(raf); raf = 0; list.classList.remove('is-warm'); };
+  const enter = e => {
+    if (!e.target.closest('.srv__item')) { cool(); return; }   // área reservada abaixo dos itens conta como fora
+    if (raf || list.classList.contains('is-warm')) return;
+    raf = requestAnimationFrame(() => { raf = requestAnimationFrame(() => { raf = 0; list.classList.add('is-warm'); }); });
+  };
+  list.addEventListener('pointerover', enter);
+  list.addEventListener('focusin', enter);
+  list.addEventListener('pointerleave', cool);
+  list.addEventListener('focusout', e => { if (!list.contains(e.relatedTarget)) cool(); });
+  list.addEventListener('click', e => { if (e.target.closest('a[href="#"]')) e.preventDefault(); });
+});
+</script>
+</body>
+</html>
