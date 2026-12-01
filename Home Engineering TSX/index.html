@@ -1,0 +1,2414 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TSX Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+<style>
+  :root {
+    /* Collection · mode Engineering (Figma) */
+    --bg: #F2F2F2;                          /* bg */
+    --inverse: #121E28;                     /* bg-inverse */
+    --card-navy: #0B1823;                   /* project card */
+    --card: #E5DCCB;                        /* list-active (Engineering) */
+    --card-blue: rgba(210, 230, 238, .7);   /* list-active (blue mode) at 70% */
+    --ink: #2F2D28;                         /* text-heading, bg-button-default */
+    --ink-2: rgba(79, 78, 76, .8);          /* text-paragraph */
+    --ink-muted: #BBB8B3;                   /* title words before the scroll reveal */
+    --lead: rgba(247, 247, 247, .9);        /* text-paragraph inverse */
+    --accent: #BA965C;                      /* accent */
+    --accent-alt: #4F432F;                  /* accent alt */
+    --check: #CEAE80;
+    --blue: #005073;                        /* global-blue */
+    --blue-num: #005981;                    /* sector numbers */
+    --divider: #D7DDE0;
+    --divider-inverse: #515F6B;
+    --line: #525A60;
+    --gold: #AC8C58;
+    --font-2: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+    /* Section rhythm: 112/64 desktop, 80/40 tablet, 56/24 phone */
+    --sec-y: 112px;
+    --sec-x: 64px;
+    --head-gap: 48px;                       /* section header to content */
+
+    /* Motion: everything stays under 300ms and eases out */
+    --ease-std: cubic-bezier(.2, 0, 0, 1);
+    --t-hover: 150ms;                       /* first hover of a group */
+    --t-btn: 250ms;                         /* Button TSX bar */
+    --t-photo: 200ms;                       /* photo swap */
+  }
+  @media (max-width: 1023px) { :root { --sec-y: 80px; --sec-x: 40px; } }
+  @media (max-width: 599px) { :root { --sec-y: 56px; --sec-x: 24px; --head-gap: 24px; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+
+  /* ---------- Text styles (Figma) ---------- */
+  .h2 {                             /* H2 · 48/130 Light */
+    margin: 0;
+    font: 300 clamp(28px, 3.334vw, 48px)/1.3 var(--font-2);
+    color: var(--ink);
+    text-wrap: pretty;
+  }
+  .h3 {                             /* H3 · 40/130 Light */
+    margin: 0;
+    font: 300 clamp(28px, 2.78vw, 40px)/1.3 var(--font-2);
+    color: var(--ink);
+  }
+  .h4 {                             /* H4 · 28/140 Light */
+    margin: 0;
+    font: 300 clamp(24px, 1.945vw, 28px)/1.4 var(--font-2);
+    color: var(--ink);
+  }
+  .para {                           /* Paragraph · 18/150 */
+    margin: 0;
+    font: 400 18px/1.5 var(--font-2);
+    color: var(--ink-2);
+  }
+  .eyebrow {                        /* Caption/Default with the 2px accent bar */
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    font: 600 14px/1.5 var(--font);
+    color: var(--ink);
+  }
+  .eyebrow::before {
+    content: "";
+    flex: none;
+    width: 2px;
+    height: 14px;
+    background: var(--accent);
+  }
+  .on-dark, .on-dark.h2, .on-dark.h3, .on-dark.h4 { color: #FFFFFF; }
+  .on-dark.para { color: var(--lead); }
+
+  /* ---------- Button TSX ---------- */
+  .btn {                            /* Default and Light: the 4px accent bar grows into the background on hover */
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex: none;
+    height: 45px;
+    padding: 0 16px 0 20px;
+    border-radius: 2px;
+    overflow: hidden;
+    background: var(--ink);
+    color: #FFFFFF;
+    font: 400 18px/13px var(--font);
+    white-space: nowrap;
+    text-decoration: none;
+    transition: color var(--t-btn) var(--ease-std);
+  }
+  .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--accent);
+    clip-path: inset(0 calc(100% - 4px) 0 0);
+    transition: clip-path var(--t-btn) var(--ease-std);
+  }
+  .btn:hover::before, .btn:focus-visible::before { clip-path: inset(0); }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .btn svg { display: block; width: 11.3px; height: 11.3px; flex: none; overflow: visible; }
+  .btn--light { background: #FFFFFF; color: var(--ink); }
+  .btn--light:hover, .btn--light:focus-visible { color: #FFFFFF; }
+  .btn--ghost, .btn--ghost-light {
+    height: auto;
+    padding: 8px 0;
+    background: none;
+    border-radius: 0;
+    overflow: visible;
+    color: var(--ink);
+    transition: color var(--t-hover) var(--ease-std);
+  }
+  .btn--ghost-light { color: #FFFFFF; }
+  .btn--ghost::before, .btn--ghost-light::before { content: none; }
+  .btn--ghost:hover, .btn--ghost:focus-visible, .btn--ghost-light:hover, .btn--ghost-light:focus-visible { color: var(--accent); }
+  .icon-btn {                       /* Icon Only */
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--ink);
+    border-radius: 2px;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background-color var(--t-hover) var(--ease-std), color var(--t-hover) var(--ease-std);
+  }
+  .icon-btn svg { width: 12px; height: 12px; overflow: visible; }
+  .icon-btn:hover, .icon-btn:focus-visible { background: var(--ink); color: #FFFFFF; }
+  .icon-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    .btn, .btn::before, .icon-btn { transition: none; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    isolation: isolate;
+    background: var(--inverse) url("assets/hero-engineering.jpg") center / cover no-repeat;
+    padding: calc(var(--nav-bottom) + 64px) var(--sec-x) 64px;
+    color: #FFFFFF;
+    overflow: hidden;
+  }
+  /* Background video. The JPG above already has the tint baked in and shows until a video plays;
+     the video and its two overlays then fade in on top of it. */
+  .hero__media {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    isolation: isolate;             /* the blend only mixes with the video */
+    opacity: 0;
+    transition: opacity .8s ease;
+  }
+  .hero__media.is-playing { opacity: 1; }
+  .hero__video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: url(#hero-burn);        /* #C89E5B 35% linear burn, for browsers without the blend mode */
+  }
+  .hero__tint, .hero__shade { position: absolute; inset: 0; }
+  .hero__tint { display: none; background: rgba(200, 158, 91, .35); mix-blend-mode: plus-darker; }
+  .hero__shade { background: rgba(0, 0, 0, .5); }
+  @supports (mix-blend-mode: plus-darker) {   /* Safari: the real Figma layer */
+    .hero__video { filter: none; }
+    .hero__tint { display: block; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero__media { display: none; }  /* keeps the still image */
+  }
+  .hero__inner {
+    max-width: 1312px;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .hero__title {                    /* H1 · 64/125 Light */
+    margin: 0 0 32px;
+    max-width: 987px;
+    font: 300 clamp(34px, 4.45vw, 64px)/1.25 var(--font-2);
+    color: #FFFFFF;
+  }
+  .hero__title em { font-style: normal; color: var(--accent); }
+
+  /* ---------- Brand strip ---------- */
+  .brands {
+    background: var(--bg);
+    padding: 40px var(--sec-x);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+  .brands__label { gap: 3px; }
+  .brands__viewport {
+    position: relative;
+    width: 100%;
+    max-width: 1312px;
+    overflow: hidden;
+    /* Figma "Rectangle 66": edges fade into the strip */
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+  }
+  .brands__track { display: flex; width: max-content; }
+  .brands__set {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    min-height: 55.14px;
+    list-style: none;
+    margin: 0;
+    padding: 0 40px 0 0;
+  }
+  .brands__set li { flex: none; }
+  .brands__set img { display: block; max-width: none; }
+  /* Continuous loop to the left (Brandstrip component); JS sets --shift (one set's width) and --dur (constant speed) */
+  .brands__track { animation: brands-loop var(--dur, 60s) linear infinite; will-change: transform; }
+  @keyframes brands-loop {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(calc(-1 * var(--shift, 0px)), 0, 0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .brands__track { animation: none; }
+    .brands__viewport { overflow-x: auto; }
+  }
+  @media (max-width: 599px) {
+    .brands { align-items: flex-start; }
+  }
+
+  /* ---------- Quem somos ---------- */
+  .about { background: var(--bg); padding: var(--sec-y) var(--sec-x); }
+  .about__inner {
+    max-width: 1312px;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .about__body { display: flex; flex-direction: column; gap: 64px; }
+  .about__title { max-width: 1272px; }
+  .about__title .w { color: var(--ink-muted); }
+  .about__title .w:first-child { color: var(--ink); }
+
+  .stats {
+    --h: 411px;        /* full card height */
+    --step: 25.76px;   /* height difference between neighbours before scroll */
+    --p: 0;            /* scroll progress 0 → 1 (set by JS) */
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    height: var(--h);
+    align-items: end;
+  }
+  .stat {
+    --i: 0;
+    --cut-x: 65px;
+    --cut-y: 58.5px;
+    position: relative;
+    height: calc(var(--h) - var(--step) * var(--i) * (1 - var(--p)));
+    background: var(--blue);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut-y)), calc(100% - var(--cut-x)) 100%, 0 100%);
+    padding: 24px 41px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    will-change: height;
+  }
+  .stat::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 8px;
+    background: var(--accent);
+  }
+  .stat:nth-child(2) { --i: 1; }
+  .stat:nth-child(3) { --i: 2; }
+  .stat:nth-child(4) { --i: 3; }
+  .stat__value {                    /* Numbers/M */
+    margin: 0;
+    font: 500 clamp(28px, 2.78vw, 40px)/1.3 var(--font);
+    color: #FFFFFF;
+  }
+  .stat__value span { display: block; }
+  .stat__desc { color: var(--lead); }
+  @media (min-width: 600px) { .stat__desc .nb { white-space: nowrap; } }   /* line breaks from the Figma */
+
+  /* Tablet: 2 × 2, stagger within each row */
+  @media (max-width: 1023px) {
+    .about__body { gap: 48px; }
+    .stats {
+      --h: 340px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-rows: var(--h);
+      height: auto;
+    }
+    .stat:nth-child(odd) { --i: 0; }
+    .stat:nth-child(even) { --i: 1; }
+  }
+  /* Phone (Figma mobile): 2 × 2 compact cards, no stagger */
+  @media (max-width: 599px) {
+    .about__body { gap: 32px; }
+    .stats { --h: 232px; gap: 16px; }
+    .stat { --i: 0 !important; --cut-x: 35px; --cut-y: 31px; padding: 24px 16px 16px; }
+    .stat__value span:first-child { font-size: 40px; }
+    .stat__value span:last-child { font: 400 20px/1.35 var(--font-2); }
+    .stat__desc { font: 400 14px/1.5 var(--font); }
+  }
+  @media (max-width: 359px) {
+    .stats { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- Setores atendidos ---------- */
+  .sectors { background: var(--bg); padding: var(--sec-y) var(--sec-x); }
+  .sectors__inner {
+    max-width: 1312px;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--head-gap);
+  }
+  .sectors__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px 32px;
+  }
+  .sectors__intro { flex: 0 1 685px; display: flex; flex-direction: column; gap: 8px; }
+  .sectors__lead { flex: 0 1 420px; }
+  .sectors__body {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: clamp(32px, 5.56vw, 80px);
+  }
+  .sectors__list {
+    flex: 1 1 697px;
+    max-width: 697px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .sectors__list li { position: relative; display: flex; flex: 1; }
+  .sectors__list li + li::before {  /* 1px line on the row boundary, taking no height */
+    content: "";
+    position: absolute;
+    inset: -.5px 0 auto;
+    height: 1px;
+    background: var(--line);
+  }
+  .sector {
+    width: 100%;
+    min-height: 84px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 12px 0;
+    border: 0;
+    border-radius: 0;
+    background: rgba(229, 220, 203, 0);
+    box-shadow: inset 0 0 0 var(--blue);
+    font: inherit;
+    text-align: left;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background-color var(--t-hover) var(--ease-std), padding var(--t-hover) var(--ease-std), box-shadow var(--t-hover) var(--ease-std);
+  }
+  /* Warm group: the first hover animates; moving straight to a neighbour row is instant */
+  .sectors__list.is-warm .sector { transition: none; }
+  .sector__num {
+    font: 500 clamp(24px, 2.223vw, 32px)/1.5 var(--font);
+    color: var(--blue-num);
+    font-variant-numeric: tabular-nums;
+  }
+  .sector__name {
+    font: 400 clamp(26px, 2.78vw, 40px)/1.5 var(--font-2);
+    color: var(--ink);
+  }
+  .sector[aria-selected="true"] {
+    background: rgba(229, 220, 203, .6);
+    padding: 12px 16px 12px 22px;   /* 6px bar + 16px */
+    box-shadow: inset 6px 0 0 var(--blue);
+  }
+  .sector:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+  .sectors__media {
+    position: relative;
+    flex: 0 1 535px;
+    aspect-ratio: 535 / 504;
+    border-radius: 4px;
+    background: #B8C8D4;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 67px), calc(100% - 74px) 100%, 0 100%);   /* Figma corner cut */
+    overflow: hidden;
+    max-width: 100%;
+    align-self: flex-start;
+    isolation: isolate;
+  }
+  /* Swap: the new photo fades in over the old one, which stays until the fade ends */
+  .sectors__media img {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0s linear var(--t-photo);
+  }
+  .sectors__media img.is-active { z-index: 1; opacity: 1; transition: opacity var(--t-photo) ease-out; }
+  .sectors__media::after {          /* Figma: #AC8C58 at 40%, overlay */
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: rgba(172, 140, 88, .4);
+    mix-blend-mode: overlay;
+    pointer-events: none;
+  }
+
+  @media (max-width: 1023px) {
+    .sectors__head { flex-direction: column; align-items: flex-start; }
+    .sectors__intro, .sectors__lead { flex: none; max-width: 685px; }
+    .sector { min-height: 72px; }
+  }
+  @media (max-width: 799px) {
+    .sectors__body { flex-direction: column; gap: 24px; }
+    .sectors__list { flex: none; max-width: none; }
+    .sector { min-height: 63px; justify-content: flex-start; gap: 16px; }
+    .sector__num { min-width: 23px; line-height: 1.3; }
+    .sector__name { font-size: 28px; font-weight: 300; line-height: 1.4; }
+    .sectors__media { flex: none; width: 100%; max-width: 535px; aspect-ratio: 342 / 244; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 43px), calc(100% - 47px) 100%, 0 100%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sector, .sectors__media img, .sectors__media img.is-active { transition: none; }
+  }
+
+  /* ---------- Serviços ---------- */
+  .services { background: var(--bg); padding: var(--sec-y) var(--sec-x); }
+  .services__inner {
+    max-width: 1312px;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--head-gap);
+  }
+  .services__head { display: flex; flex-direction: column; gap: 8px; }
+  .services__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px 8px;
+  }
+  .services__title { max-width: 664px; }
+  .services__side { flex: 0 1 421px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+  .services__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .service {
+    display: flex;
+    flex-direction: column;
+    padding: 24px 24px 32px;
+    border-radius: 4px;
+    background: var(--card-blue);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 43.6px), calc(100% - 48.8px) 100%, 0 100%);
+  }
+  .service__num {                   /* Numbers/P */
+    margin: 0 0 48px;
+    font: 500 24px/1.3 var(--font);
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+  .service__name { margin-bottom: 16px; }
+  .service__items { list-style: none; margin: 0; padding: 0; }
+  .service__items li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 2px 0;
+    font: 400 18px/1.5 var(--font-2);
+    color: rgba(49, 49, 49, .6);
+  }
+  .service__items svg { width: 16px; height: 16px; margin-top: 5.5px; flex: none; fill: var(--check); }
+
+  @media (max-width: 1023px) {
+    .services__row { flex-direction: column; align-items: flex-start; }
+    .services__side { flex: none; }
+    .services__list { grid-template-columns: 1fr; }
+    .service__num { margin-bottom: 24px; }
+  }
+
+  /* ---------- Projetos realizados ---------- */
+  .projects {
+    container-type: inline-size;
+    background: var(--bg);
+    padding: var(--sec-y) var(--sec-x);
+    overflow: hidden;
+  }
+  .projects__inner {
+    max-width: 1312px;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--head-gap);
+  }
+  .projects__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px 64px;
+  }
+  .projects__intro-col { flex: 0 1 646px; }
+  .projects__title { margin-top: 8px; }
+  .projects__intro { max-width: 430px; }
+
+  /* Track runs edge to edge; the active card lines up with the column and the next one peeks out
+     on the right. JS clones the slides on each side to make it loop. */
+  .projects__track {
+    --gutter: calc((100cqw - 100%) / 2 + var(--sec-x));   /* cqw = section content box */
+    --gap: 24px;
+    position: relative;             /* offsetLeft of the cards is measured from here */
+    list-style: none;
+    margin: 0 calc(-1 * var(--gutter));
+    padding: 0;
+    display: flex;
+    gap: var(--gap);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .projects__track::-webkit-scrollbar { display: none; }
+  .projects__track:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+
+  .project {
+    flex: none;
+    width: min(1196px, 100cqw - 116px);
+    min-height: 477px;
+    padding: 24px;
+    display: grid;
+    grid-template-columns: minmax(0, 386fr) minmax(0, 658fr);
+    column-gap: clamp(24px, 7.2vw, 104px);
+    border-radius: 4px;
+    background: var(--card-navy);
+    color: #FFFFFF;
+    scroll-snap-align: none;        /* JS sets the resting position on the column */
+    transition: opacity 200ms ease-out;
+  }
+  .project.is-past { opacity: 0; }  /* cards already passed don't linger in the left margin */
+  .projects__track.is-jumping .project { transition: none; }
+  .project__body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    padding: 24px 32px;
+  }
+  .project__logo { display: block; width: 111px; height: 43px; }
+  .project__logo--brand {         /* partner logos from the brand strip, turned white for the navy card */
+    width: auto;
+    height: 43px;
+    max-width: 150px;
+    object-fit: contain;
+    object-position: left center;
+    filter: brightness(0) invert(1);
+  }
+  .project__info { width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+  .project__name { margin-right: -66px; color: #FFFFFF; }
+  .project__stats {
+    margin: 0;
+    width: 100%;
+    max-width: 322px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+  }
+  .project__stats div { display: flex; flex-direction: column-reverse; }
+  .project__stats div + div { position: relative; }
+  .project__stats div + div::before {   /* Vector 137: 68px rule halfway between the figures */
+    content: "";
+    position: absolute;
+    left: -50.5px;
+    top: 5.5px;
+    width: 1px;
+    height: 68px;
+    background: var(--line);
+  }
+  .project__stats dt { font: 400 18px/1.5 var(--font-2); color: var(--lead); white-space: nowrap; }
+  .project__stats dd { margin: 0; font: 500 clamp(32px, 2.78vw, 40px)/1.3 var(--font); }
+  .project__info .btn { margin-top: 28px; }   /* 12 + 28 = the 40px of the Figma frame */
+  .project__media {
+    position: relative;
+    min-height: 100%;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 84.5px), calc(100% - 92px) 100%, 0 100%);
+  }
+  .project__media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .projects__actions {
+    flex: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+  }
+  .projects__nav { display: flex; gap: 8px; }
+
+  @media (max-width: 1023px) {
+    .project { width: min(720px, 100cqw - 64px); grid-template-columns: 1fr; min-height: 0; padding: 16px; row-gap: 8px; }
+    .project__media { order: -1; aspect-ratio: 16 / 9; min-height: 0; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 56px), calc(100% - 61px) 100%, 0 100%); }
+    .project__body { padding: 24px 16px 16px; }
+    .project__name { margin-right: 0; }
+  }
+  @media (max-width: 599px) {
+    .projects__track { --gap: 16px; }
+    .project { width: calc(100cqw - 24px); padding: 8px; }
+    .project__media { aspect-ratio: 326 / 196; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 44.6px), calc(100% - 48px) 100%, 0 100%); }
+    .project__body { gap: 24px; padding: 16px 16px 16px; }
+    .project__stats { justify-content: flex-start; gap: 48px; }
+    .project__stats div + div::before { left: -24px; }
+    .project__stats dt { font-size: 16px; }
+    .projects__actions { flex-direction: column-reverse; align-items: flex-start; }
+  }
+
+  /* ---------- Notícias ---------- */
+  .news { background: var(--inverse); padding: var(--sec-y) var(--sec-x); }
+  .news__inner {
+    max-width: 1312px;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--head-gap);
+  }
+  .news__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px 8px;
+  }
+  .news__intro { flex: 0 1 707px; display: flex; flex-direction: column; gap: 8px; }
+  .news__title { max-width: 400px; }
+  .news__side { flex: 0 1 424px; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+  .news__list { display: flex; flex-direction: column; gap: 24px; }
+  .news__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .news__grid li { display: flex; }
+
+  /* Post item: the "Ler matéria" link stretches over the whole card */
+  .news-card {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    border-radius: 4px;
+    background: #FFFFFF;
+    color: var(--ink);
+  }
+  .news-card__media {
+    position: relative;
+    margin: 8px 8px 8px;
+    aspect-ratio: 294 / 196;
+    border-radius: 4px;
+    overflow: hidden;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 44.6px), calc(100% - 48px) 100%, 0 100%);
+  }
+  .news-card__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 250ms var(--ease-std);
+  }
+  .chip {                           /* Chip · Engineering */
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5.7px;
+    padding: 7.6px 9.5px;
+    border-radius: 3.8px;
+    background: rgba(11, 24, 35, .85);
+    color: #FFFFFF;
+    font: 400 11.38px/8px var(--font);
+  }
+  .chip::before { content: ""; width: 7.6px; height: 7.6px; border-radius: 50%; background: var(--accent); }
+  .news-card__body {
+    flex: 1;
+    min-height: 231px;
+    padding: 16px 16px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 44px;
+  }
+  .news-card__title {               /* H5/Default */
+    margin: 0;
+    font: 400 20px/1.35 var(--font-2);
+    color: var(--ink);
+  }
+  .news-card__foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .news-date { font: 400 18px/13px var(--font); color: var(--ink-2); }
+  .news-card .btn--ghost { position: static; }
+  .news-card .btn--ghost::after { content: ""; position: absolute; inset: 0; border-radius: 4px; }
+  .news-card .btn--ghost:focus-visible { outline: none; }
+  .news-card:has(.btn--ghost:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .news-card:hover .btn--ghost { color: var(--accent); }
+  .news-card:hover .news-card__media img { transform: scale(1.04); }
+
+  /* Destaque: photo left, text right */
+  .news-card--featured {
+    display: grid;
+    grid-template-columns: minmax(0, 708fr) minmax(0, 602fr);
+    min-height: 413.5px;
+  }
+  .news-card--featured .news-card__media {
+    aspect-ratio: auto;             /* fills the card height */
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 60px), calc(100% - 65px) 100%, 0 100%);
+  }
+  .news-card--featured .news-card__media img { position: absolute; inset: 0; }
+  .news-card--featured .news-card__body { min-height: 0; padding: 24px; gap: 47px; }
+  .news-card__text { display: flex; flex-direction: column; gap: 24px; }
+
+  @media (max-width: 1023px) {
+    .news__head { flex-direction: column; align-items: flex-start; }
+    .news__intro, .news__side { flex: none; }
+    .news__title { max-width: none; }
+    .news__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 799px) {
+    .news-card--featured { grid-template-columns: 1fr; min-height: 0; }
+    .news-card--featured .news-card__media { aspect-ratio: 692 / 397.5; }
+    .news-card--featured .news-card__body { padding: 16px 16px 24px; }
+  }
+  @media (max-width: 599px) {
+    .news__grid { grid-template-columns: 1fr; }
+    .news-card--featured .news-card__media { aspect-ratio: 326 / 196; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 44.6px), calc(100% - 48px) 100%, 0 100%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .news-card__media img, .project { transition: none; }
+  }
+
+  /* ---------- Regiões que atuamos ---------- */
+  .regions {
+    /* Two tempos: the automatic loop follows the Lottie; hover and focus stay under 300ms */
+    --t-uf: .45s cubic-bezier(.22, 1, .36, 1);        /* state colour */
+    --t-pin: .5s cubic-bezier(.34, 1.56, .64, 1);     /* pin */
+    --t-sub: .64s cubic-bezier(.5, 0, 0, 1);          /* subcard */
+    --uf: #484B4E;                  /* states with projects */
+    --uf-active: var(--blue);
+    background: var(--inverse);
+    overflow: hidden;
+  }
+  .regions__inner {
+    position: relative;
+    max-width: 1440px;
+    min-height: 740px;
+    margin-inline: auto;
+    aspect-ratio: 1440 / 906;
+  }
+  /* Map: 911 × 906 slice of the 1440 frame, starting at x 440 */
+  .regions__map {
+    position: absolute;
+    top: 0;
+    left: 30.556%;
+    width: 63.264%;
+    height: 100%;
+    overflow: visible;
+  }
+  .regions__bg path { fill: none; }
+  .regions__bg .f, .regions__bg .fs { fill: #FFFFFF; fill-opacity: .1; }
+  .regions__bg .s, .regions__bg .fs {
+    stroke: #000000;
+    stroke-width: 1.5;
+    stroke-miterlimit: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .regions__states path { fill: var(--inverse); stroke: #666666; stroke-width: 2.22; stroke-linejoin: round; }
+  .regions__states .nf { stroke: none; }
+  .regions__states .ns { fill: none; }
+  .regions__states .regions__uf, .regions__uf .nf { fill: var(--uf); cursor: pointer; transition: fill var(--t-uf); }
+  .regions__states .regions__uf.is-active, .regions__uf.is-active .nf { fill: var(--uf-active); }
+  .regions__pin { cursor: pointer; outline: none; }
+  .regions__pin-shape {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    transition: transform var(--t-pin);
+  }
+  .regions__pin.is-active .regions__pin-shape { transform: translateY(-14px) scale(1.12); }
+  /* Hover/focus: first state 150ms, straight to a neighbour 0ms (warm group); the card swaps its content while open */
+  .regions.is-manual {
+    --t-uf: var(--t-hover) var(--ease-std);
+    --t-pin: 200ms var(--ease-std);
+    --t-sub: 250ms var(--ease-std);
+  }
+  .regions.is-manual.is-warm { --t-uf: 0s linear; }
+  .regions__pin-body { fill: #C89E5B; fill-rule: evenodd; }
+  .regions__pin-dot { fill: #FFFFFF; }
+  .regions__pin:focus-visible .regions__pin-body { stroke: #FFFFFF; stroke-width: 2; }
+
+  .regions__card {
+    position: absolute;
+    z-index: 1;
+    top: 112px;
+    left: 64px;
+    width: 535px;
+    padding: 24px;
+    border-radius: 4px;
+    background: var(--bg);
+  }
+  .regions__title { margin-top: 8px; max-width: 409px; }
+  /* Subcard motion, taken from the Lottie export (animacao card estados engineering.json):
+     enter = top-down reveal + content zooming 120% → 100%; exit = clip collapsing upward
+     + subcard zooming 100% → 120%. 0.64s each, cubic-bezier(.5, 0, 0, 1), no fade.
+     JS animates the height between 0 and the subcard's height. */
+  .regions__detail {
+    height: 0;
+    margin-top: 0;
+    overflow: hidden;
+    border-radius: 4px;
+    background: var(--card);        /* same colour as the subcard: covers the height while it adjusts to another state */
+    transition: height var(--t-sub), margin-top var(--t-sub);
+  }
+  .regions.is-open .regions__detail { margin-top: 24px; }
+  .regions__sub {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    border-radius: 4px;
+    background: var(--card);
+    transform: scale(1.2);
+    transition: transform var(--t-sub);
+  }
+  .regions.is-open .regions__sub { transform: none; }
+  /* Frame 223 → 222: name, then the cities (one column, or two spaced across the row) */
+  .regions__sub-head { display: flex; flex-direction: column; gap: 16px; padding-right: 64px; }
+  .regions__uf-name {
+    margin: 0;
+    font: 400 20px/1.35 var(--font-2);   /* H5/All caps */
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .regions__cities { display: flex; justify-content: space-between; gap: 24px; }
+  .regions__cities ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font: 400 18px/1.5 var(--font-2);
+    color: var(--ink-2);
+  }
+  .regions__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 455 / 173;
+    object-fit: cover;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 33.7px), calc(100% - 35px) 100%, 0 100%);   /* Figma corner cut */
+  }
+  @media (max-width: 1279px) {
+    .regions__map { left: auto; right: 0; }
+    .regions__card { left: 40px; width: 457px; }
+  }
+  @media (max-width: 900px) {
+    /* the card slot reserves the tallest subcard so the page below never jumps */
+    .regions__inner { min-height: 0; aspect-ratio: auto; padding: var(--sec-y) var(--sec-x); display: grid; grid-template-rows: auto minmax(620px, auto); align-items: start; }
+    .regions__card { position: relative; top: auto; left: auto; width: auto; max-width: 535px; }
+    .regions__map { position: relative; left: auto; right: auto; width: 100%; height: auto; aspect-ratio: 911 / 906; }
+  }
+  @media (max-width: 480px) {
+    .regions__card { padding: 16px; }
+    .regions__sub-head { padding-right: 0; }
+    .regions__cities { gap: 16px; }
+    .regions__cities ul { font-size: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .regions__uf, .regions__uf .nf, .regions__pin-shape, .regions__detail, .regions__sub { transition: none; }
+  }
+
+  /* ---------- Trabalhe conosco ---------- */
+  .careers { background: var(--bg); padding: var(--sec-y) var(--sec-x); }
+  .careers__inner {
+    max-width: 1312px;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+  .careers__title { max-width: 851px; }
+  .career-card {
+    display: grid;
+    grid-template-columns: minmax(0, 517fr) minmax(0, 640fr);
+    column-gap: clamp(24px, 7.4vw, 107px);
+    align-items: center;
+    padding: 24px;
+    border-radius: 4px;
+    background: var(--inverse);
+  }
+  .career-card__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 63px;                      /* Figma frame is 317 tall: 209 of text + 45 of button */
+    padding-left: 40px;
+  }
+  .career-card__text { display: flex; flex-direction: column; gap: 24px; max-width: 477px; }
+  .career-card__title em { font-style: normal; color: var(--accent); }
+  .career-card__media {
+    position: relative;
+    aspect-ratio: 640 / 429;
+    border-radius: 4px;
+    overflow: hidden;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 59px), calc(100% - 64px) 100%, 0 100%);
+  }
+  .career-card__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  @media (max-width: 1023px) {
+    .career-card__body { padding-left: 16px; gap: 40px; }
+  }
+  @media (max-width: 799px) {
+    .career-card { grid-template-columns: 1fr; row-gap: 24px; padding: 16px; }
+    .career-card__body { padding: 0 8px; gap: 24px; }
+    .career-card__text { gap: 16px; }
+    .career-card__media { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 40px), calc(100% - 44px) 100%, 0 100%); }
+  }
+
+  /* ---------- Chamada comercial ---------- */
+  .cta {
+    position: relative;
+    isolation: isolate;
+    background: var(--accent-alt);
+    padding: 120px 80px;
+    overflow: hidden;
+  }
+  .cta::before {                    /* pattern: 1727 × 1543 at -144, -495 on the 1440 frame */
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -495px;
+    left: 50%;
+    width: max(1727px, 120vw);
+    aspect-ratio: 1727 / 1543;
+    transform: translateX(-50%);
+    background: url("assets/cta-pattern.svg") center / 100% 100% no-repeat;
+  }
+  .cta__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+  }
+  .cta__title { max-width: 926px; text-align: center; text-wrap: balance; }
+  @media (max-width: 1023px) { .cta { padding: 80px 40px; } }
+  @media (max-width: 599px) { .cta { padding: 56px 24px; } }
+
+  /* ---------- Footer · V3 ---------- */
+  .footer {
+    background: var(--inverse);
+    color: #FFFFFF;
+    padding: 64px var(--sec-x) 32px;
+  }
+  .footer__inner {
+    max-width: 1312px;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+  .footer__top {
+    display: flex;
+    align-items: stretch;
+    gap: clamp(32px, 4.45vw, 64px);
+  }
+  .footer__brand { flex: none; width: 237px; display: flex; flex-direction: column; gap: 72px; }
+  .footer__mark { display: flex; flex-direction: column; align-items: flex-start; gap: 32px; }
+  .footer__logo { display: block; width: 186.8px; height: auto; }
+  .footer__tagline em { font-style: normal; color: var(--accent); }
+  .footer__social { list-style: none; margin: 0; padding: 0; display: flex; gap: 10.3px; opacity: .8; }
+  .footer__social a {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 2.7px;
+    color: #F2F2F2;
+    transition: color var(--t-hover) var(--ease-std);
+  }
+  .footer__social a:hover { color: var(--accent); }
+  .footer__social svg { display: block; width: 26.06px; height: 26.06px; }
+  .footer__divider { flex: none; width: 2px; background: var(--divider-inverse); }
+  .footer__nav {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 32px;
+  }
+  .footer__col { display: flex; flex-direction: column; gap: 16px; }
+  .footer__col--group { flex: none; width: 228px; }
+  .footer__heading {                /* Caption/All Caps */
+    margin: 0;
+    font: 600 14px/1.5 var(--font);
+    text-transform: uppercase;
+    color: var(--lead);
+  }
+  .footer__links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .footer__links a, .footer__unit-name {
+    color: #FFFFFF;
+    font: 400 18px/1.5 var(--font-2);
+    text-decoration: none;
+    transition: color var(--t-hover) var(--ease-std);
+  }
+  .footer__links a:hover, .footer__unit:hover .footer__unit-name { color: var(--accent); }
+  .footer__units { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 24px; }
+  .footer__unit {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 16px;
+    border-top: 1px solid var(--divider);
+    text-decoration: none;
+  }
+  .footer__unit-name { display: flex; align-items: center; gap: 8px; }
+  .footer__unit-name::before { content: ""; width: 4px; height: 14px; background: var(--unit); }
+  .footer__unit-name svg { flex: none; width: 12px; height: 12px; overflow: visible; color: var(--lead); }
+  .footer__unit-desc, .footer__bottom { font: 600 14px/1.5 var(--font); color: var(--lead); }
+  .footer__rule { width: 100%; margin: 0; border: 0; border-top: 1px solid var(--divider-inverse); }
+  .footer__bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px 24px;
+  }
+  .footer__bottom p { margin: 0; }
+  .footer__legal { display: flex; gap: 24px; }
+  .footer__legal a { color: inherit; text-underline-offset: 2px; transition: color var(--t-hover) var(--ease-std); }
+  .footer__legal a:hover { color: var(--accent); }
+  .footer a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  @media (max-width: 1279px) {
+    .footer__top { flex-direction: column; gap: 48px; }
+    .footer__brand { width: 100%; flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 24px; }
+    .footer__divider { display: none; }
+    .footer__nav { flex-wrap: wrap; gap: 48px 32px; }
+    .footer__col--group { width: 100%; }
+    .footer__units { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (max-width: 1023px) {
+    .footer__units { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 799px) {
+    .footer__bottom { flex-direction: column; align-items: flex-start; }
+    .footer__bottom .footer__copy { order: 3; }
+  }
+  @media (max-width: 599px) {
+    .footer { padding-top: 40px; }
+    .footer__mark { gap: 32px; width: 100%; }
+    .footer__logo { width: 120px; }
+    .footer__brand { position: relative; }
+    .footer__social { position: absolute; right: -11px; top: 0; gap: 0; }
+    .footer__social svg { width: 22px; height: 22px; }
+    .footer__nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; }
+    .footer__col--services, .footer__col--group { grid-column: 1 / -1; width: auto; }
+    .footer__col--contents { grid-row: 1; grid-column: 2; }
+    .footer__units { grid-template-columns: 1fr; gap: 14px; }
+  }
+
+  /* ---------- Navbar ---------- */
+  :root {
+    --nav-top: 32px;
+    --nav-h: 80px;                  /* Header "Active": 16 + 48px logo + 16 */
+    --nav-bottom: calc(var(--nav-top) + var(--nav-h));
+    --nav-pad: 16px;
+  }
+  @media (max-width: 599px) {
+    :root { --nav-top: 32px; --nav-h: 64px; --nav-pad: 8px; }   /* bar: 8 + 48px + 8 */
+  }
+  html { scroll-padding-top: calc(var(--nav-bottom) + 16px); }   /* anchor jumps land below the fixed bar */
+  /* Every page of every front uses only the Header in its "Active" state: one white bar, dark logo and links */
+  .nav {
+    --side: var(--sec-x);           /* 1312px bar, aligned with the section column */
+    position: fixed;
+    top: var(--nav-top);
+    left: 0;
+    right: 0;
+    z-index: 30;
+    width: min(1312px, 100% - 2 * var(--side));
+    margin-inline: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: var(--nav-pad);
+    border-radius: 4px;
+    background: rgba(255, 255, 255, .9);
+    box-shadow: 0 8px 24px rgba(11, 24, 35, .08);
+  }
+  .nav::before {                    /* blur on its own layer, so the dropdowns inside keep theirs */
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 4px;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+  .nav__logo { display: block; flex: none; }
+  .nav__logo img { display: block; width: 127px; height: auto; }
+  .nav__logo:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+  .nav__panel {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .nav__menu { display: flex; align-items: center; gap: 20px; list-style: none; margin: 0; padding: 0; }
+  .nav__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 45px;
+    padding: 0 10px;                /* Menu Item: the pill grows around the label, which never moves */
+    margin: 0 -10px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--ink);
+    font: 400 18px/13px var(--font);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color var(--t-hover) var(--ease-std);
+  }
+  .nav__link:hover, .nav__link[aria-expanded="true"] { background: var(--card); }
+  /* Warm group: after the first hover, the neighbour lights up instantly */
+  .is-warm .nav__link, .is-warm .nav__chev, .is-warm .nav-mega__link { transition: none; }
+  .nav__link:focus-visible, .nav-mega__link:focus-visible, .nav-mega__title a:focus-visible, .nav__toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+  .nav__chev { width: 12px; height: 12px; flex: none; transition: transform var(--t-hover) var(--ease-std); }
+  .nav__link[aria-expanded="true"] .nav__chev { transform: rotate(180deg); }
+  .nav__lang .nav__link { gap: 4px; }
+  .nav__globe { width: 24px; height: 24px; flex: none; }
+
+  /* Dropdowns: white panel just under the bar, right-aligned with it.
+     Title (H5 all caps) · divider · items (Menu context/title), hover in list-active */
+  .nav__sub {
+    position: absolute;
+    top: calc(100% + var(--nav-pad) + 8px);
+    right: calc(-1 * var(--nav-pad));
+    width: max-content;
+    min-width: calc(100% + var(--nav-pad));
+    max-width: calc(100vw - 2 * var(--side));
+    display: flex;
+    align-items: flex-start;
+    gap: 48px;
+    padding: 24px;
+    border-radius: 4px;
+    background: #FFFFFF;
+    box-shadow: 0 12px 32px rgba(11, 24, 35, .16);
+  }
+  .nav__sub[hidden] { display: none; }
+  .nav__sub::before {               /* invisible bridge so the pointer can travel from the link to the panel */
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    height: calc(var(--nav-pad) + 24px);
+  }
+  .nav-mega__title {
+    flex: none;
+    margin: 0;
+    font: 500 20px/1.35 var(--font-2);
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  /* Serviços is also a page of its own (beyond each service's detail page): its title is a link, underlined */
+  .nav-mega__title a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: color var(--t-hover) var(--ease-std);
+  }
+  .nav-mega__title a:hover { color: var(--accent); }
+  .nav-mega__list {
+    --cols: 2;
+    --col: 305px;
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, var(--col)));
+    gap: 24px 32px;
+    margin: 0;
+    padding: 0 0 0 48px;
+    list-style: none;
+    border-left: 1px solid #C6CED2;
+  }
+  .nav-mega__list--desc { --col: 263px; }
+  .nav-mega__list--3 { --cols: 3; --col: 183px; }
+  .nav-mega__link {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: calc(100% + 32px);
+    margin: -8px -16px;             /* hover pill grows around the text without moving it */
+    padding: 8px 16px;
+    border-radius: 4px;
+    color: var(--ink);
+    text-decoration: none;
+    transition: background-color var(--t-hover) var(--ease-std);
+  }
+  .nav-mega__link:hover { background: #E5DCCB; }
+  .nav-mega__name { font: 500 16px/1.5 var(--font-2); }
+  .nav-mega__desc {
+    font: 400 14px/1.5 var(--font);
+    color: var(--ink-2);
+  }
+
+  .nav__menu-cta { display: none; }
+
+  .nav__toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 2px;
+    background: var(--ink);
+    color: #FFFFFF;
+    cursor: pointer;
+  }
+  .nav__toggle svg { display: block; width: 24px; height: 24px; margin: auto; }
+  .nav__toggle .nav__close { display: none; }
+  .nav__toggle[aria-expanded="true"] .nav__open { display: none; }
+  .nav__toggle[aria-expanded="true"] .nav__close { display: block; }
+
+  /* Below 1280 the links don't fit next to the logo: they move into a white sheet under the bar */
+  @media (max-width: 1279px) {
+    .nav__toggle { display: block; }
+    .nav__menu {
+      position: absolute;
+      top: calc(100% + var(--nav-pad) + 8px);
+      right: calc(-1 * var(--nav-pad));
+      width: min(360px, 100vw - 2 * var(--side));
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      padding: 8px;
+      border-radius: 4px;
+      background: #FFFFFF;
+      box-shadow: 0 12px 32px rgba(11, 24, 35, .16);
+      max-height: calc(100vh - 140px);
+      overflow-y: auto;
+    }
+    .nav__menu:not(.is-open) { display: none; }
+    .nav__menu > .nav__item > .nav__link { width: 100%; margin: 0; justify-content: space-between; padding: 12px; }
+    /* inside the sheet the dropdowns open inline as a simple list; only the Serviços title stays, as its page link */
+    .nav__menu .nav__sub { position: static; flex-direction: column; gap: 20px; width: auto; min-width: 0; max-width: none; padding: 4px 12px 16px 28px; background: none; box-shadow: none; }
+    .nav__menu .nav__sub::before, .nav__menu .nav-mega__title:not(:has(a)) { display: none; }
+    .nav__menu .nav-mega__title { font-size: 16px; }
+    .nav__menu .nav-mega__list { --cols: 1; --col: 1fr; gap: 20px; padding-left: 0; border-left: 0; }
+    /* the language dropdown stays under the bar, narrower than the bar */
+    .nav__lang .nav__sub { width: min(420px, 100vw - 2 * var(--side)); min-width: 0; flex-direction: column; gap: 16px; }
+    .nav__lang .nav-mega__list { --cols: 1; --col: 1fr; gap: 20px; padding-left: 0; border-left: 0; }
+  }
+  @media (max-width: 1023px) {
+    .nav { --side: var(--sec-x); }
+  }
+  @media (max-width: 599px) {
+    .nav__logo img { width: 127px; }
+    .nav__panel { gap: 12px; }
+    .nav__panel > .nav__cta { display: none; }
+    .nav__menu-cta { display: block; padding: 8px 4px 4px; }
+    .nav__menu-cta .btn { width: 100%; justify-content: space-between; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nav__link, .nav__chev, .nav-mega__link { transition: none; }
+  }
+
+  /* ---------- Smooth scroll (Lenis) ---------- */
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-stopped { overflow: clip; }
+  .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+</style>
+
+<header class="nav" id="nav">
+  <a class="nav__logo" href="#hero-title" aria-label="TSX Engineering, voltar ao início">
+    <img src="assets/tsx-logo-engineering-blue.svg" alt="" width="127" height="48">
+  </a>
+  <nav class="nav__panel" aria-label="Principal">
+    <ul class="nav__menu" id="nav-menu">
+      <li class="nav__item"><a class="nav__link" href="#about-title">Sobre nós</a></li>
+      <li class="nav__item">
+        <button type="button" class="nav__link" aria-expanded="false" aria-controls="nav-servicos">
+          Serviços
+          <svg class="nav__chev" viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M6 11.08 0 5.07 1.06 4 6 8.95 10.94 4 12 5.07z"/></svg>
+        </button>
+        <div class="nav__sub" id="nav-servicos" hidden>
+          <p class="nav-mega__title"><a href="#services-title">Serviços</a></p>
+          <ul class="nav-mega__list" aria-label="Serviços">
+            <li><a class="nav-mega__link" href="#services-title"><span class="nav-mega__name">Custos</span></a></li>
+            <li><a class="nav-mega__link" href="#services-title"><span class="nav-mega__name">Planejamento</span></a></li>
+            <li><a class="nav-mega__link" href="#services-title"><span class="nav-mega__name">Suprimentos</span></a></li>
+            <li><a class="nav-mega__link" href="#services-title"><span class="nav-mega__name">Gerenciamento</span></a></li>
+            <li><a class="nav-mega__link" href="#services-title"><span class="nav-mega__name">Prevenção e Defesa de Pleitos</span></a></li>
+            <li><a class="nav-mega__link" href="#services-title"><span class="nav-mega__name">Business Intelligence</span></a></li>
+            <li><a class="nav-mega__link" href="#services-title"><span class="nav-mega__name">Coordenação de BIM</span></a></li>
+            <li><a class="nav-mega__link" href="#services-title"><span class="nav-mega__name">Análise de Riscos</span></a></li>
+            <li><a class="nav-mega__link" href="#services-title"><span class="nav-mega__name">Avaliação de Maturidade</span></a></li>
+          </ul>
+        </div>
+      </li>
+      <li class="nav__item"><a class="nav__link" href="#projects-title">Projetos</a></li>
+      <li class="nav__item">
+        <button type="button" class="nav__link" aria-expanded="false" aria-controls="nav-conteudos">
+          Conteúdos
+          <svg class="nav__chev" viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M6 11.08 0 5.07 1.06 4 6 8.95 10.94 4 12 5.07z"/></svg>
+        </button>
+        <div class="nav__sub" id="nav-conteudos" hidden>
+          <p class="nav-mega__title" aria-hidden="true">Conteúdos</p>
+          <ul class="nav-mega__list nav-mega__list--desc" aria-label="Conteúdos">
+            <li><a class="nav-mega__link" href="#news-title"><span class="nav-mega__name">Notícias</span><span class="nav-mega__desc">Conheça as novidades de atuação da TSX Engineering.</span></a></li>
+            <li><a class="nav-mega__link" href="#"><span class="nav-mega__name">Blog</span><span class="nav-mega__desc">Fique por dentro do mercado de engenharia, nossos estudos e visão.</span></a></li>
+          </ul>
+        </div>
+      </li>
+      <li class="nav__item"><a class="nav__link" href="#carreira">Trabalhe conosco</a></li>
+      <li class="nav__menu-cta">
+        <a class="btn" href="#contato">
+          Fale conosco
+          <svg viewBox="0 0 11.3 11.3" fill="none" aria-hidden="true"><path d="M0 5.65h11.3M5.65 0l5.65 5.65-5.65 5.65" stroke="currentColor"/></svg>
+        </a>
+      </li>
+    </ul>
+    <div class="nav__item nav__lang">
+      <button type="button" class="nav__link" aria-expanded="false" aria-controls="nav-idioma" aria-label="Idioma: Português">
+        <svg class="nav__globe" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.93 6h-2.95a15.6 15.6 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.93 8ZM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96ZM4.26 14a8.2 8.2 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4H4.26Zm.81 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.99 7.99 0 0 1 5.07 16Zm2.95-8H5.07a7.99 7.99 0 0 1 4.33-3.56A15.6 15.6 0 0 0 8.02 8ZM12 19.96A14.1 14.1 0 0 1 10.09 16h3.82A14.1 14.1 0 0 1 12 19.96ZM14.34 14H9.66a14.7 14.7 0 0 1 0-4h4.68a14.7 14.7 0 0 1 0 4Zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56ZM16.36 14a16.5 16.5 0 0 0 0-4h3.38a8.2 8.2 0 0 1 0 4h-3.38Z"/></svg>
+        <span aria-hidden="true">PT</span>
+        <svg class="nav__chev" viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M6 11.08 0 5.07 1.06 4 6 8.95 10.94 4 12 5.07z"/></svg>
+      </button>
+      <div class="nav__sub" id="nav-idioma" hidden>
+        <p class="nav-mega__title" aria-hidden="true">Idioma</p>
+        <ul class="nav-mega__list nav-mega__list--3" aria-label="Idioma">
+          <li><a class="nav-mega__link" href="#" hreflang="en"><span class="nav-mega__name">Inglês</span></a></li>
+          <li><a class="nav-mega__link" href="#" aria-current="true"><span class="nav-mega__name">Português</span></a></li>
+          <li><a class="nav-mega__link" href="#" hreflang="es"><span class="nav-mega__name">Espanhol</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <a class="btn nav__cta" href="#contato">
+      Fale conosco
+      <svg viewBox="0 0 11.3 11.3" fill="none" aria-hidden="true"><path d="M0 5.65h11.3M5.65 0l5.65 5.65-5.65 5.65" stroke="currentColor"/></svg>
+    </a>
+    <button type="button" class="nav__toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu">
+      <svg class="nav__open" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 6h18v1.5H3zm0 5.25h18v1.5H3zm0 5.25h18V18H3z"/></svg>
+      <svg class="nav__close" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m5.64 4.58 13.78 13.78-1.06 1.06L4.58 5.64zm12.72 0 1.06 1.06L5.64 19.42l-1.06-1.06z"/></svg>
+    </button>
+  </nav>
+</header>
+
+<section class="hero" aria-labelledby="hero-title">
+  <!-- The Figma hero uses a video (open-pit mine). Drop the file at assets/hero-engineering.mp4 and set it as the
+       src of #hero-video: it fades in over the still image with the two Figma layers on top. -->
+  <div class="hero__media" aria-hidden="true">
+    <video class="hero__video" id="hero-video" muted loop playsinline preload="auto"></video>
+    <div class="hero__tint"></div>
+    <div class="hero__shade"></div>
+  </div>
+  <!-- Figma "linear burn" of #C89E5B at 35%: 0.65·video + 0.35·max(0, video + colour − 1) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="hero-burn" color-interpolation-filters="sRGB">
+      <feComponentTransfer in="SourceGraphic" result="burn">
+        <feFuncR type="linear" slope="1" intercept="-0.2157"/>
+        <feFuncG type="linear" slope="1" intercept="-0.3804"/>
+        <feFuncB type="linear" slope="1" intercept="-0.6431"/>
+      </feComponentTransfer>
+      <feComposite in="burn" in2="SourceGraphic" operator="arithmetic" k1="0" k2="0.35" k3="0.65" k4="0"/>
+    </filter>
+  </svg>
+  <div class="hero__inner">
+    <p class="eyebrow on-dark">Planejar para transformar</p>
+    <h1 class="hero__title" id="hero-title">Gestão integrada de projetos, do desenvolvimento à implantação, <em>garantindo previsibilidade</em> de custo e prazo</h1>
+    <a class="btn btn--light" href="#regioes">
+      Veja onde atuamos
+      <svg viewBox="0 0 11.3 11.3" fill="none" aria-hidden="true"><path d="M0 5.65h11.3M5.65 0l5.65 5.65-5.65 5.65" stroke="currentColor"/></svg>
+    </a>
+  </div>
+</section>
+
+<section class="brands" aria-labelledby="brands-title">
+  <p class="eyebrow brands__label" id="brands-title">Nossos clientes</p>
+  <div class="brands__viewport">
+    <div class="brands__track">
+      <ul class="brands__set">
+        <li><img src="assets/brands/01-allied-graphite.png" alt="Allied Graphite" width="143" height="45" style="width:143px;height:45px"></li>
+        <li><img src="assets/brands/02-atlas-lithium.svg" alt="Atlas Lithium" width="101.03" height="52.95" style="width:101.03px;height:52.95px"></li>
+        <li><img src="assets/brands/03-amg.svg" alt="AMG" width="101.03" height="49" style="width:101.03px;height:49px"></li>
+        <li><img src="assets/brands/04-appian-capital.svg" alt="Appian Capital Advisory" width="101.03" height="39.74" style="width:101.03px;height:39.74px"></li>
+        <li><img src="assets/brands/05-ero-copper.svg" alt="Ero Copper" width="101.03" height="29.68" style="width:101.03px;height:29.68px"></li>
+        <li><img src="assets/brands/06-bamin.svg" alt="Bamin" width="146.29" height="27.27" style="width:146.29px;height:27.27px"></li>
+        <li><img src="assets/brands/07-vale.svg" alt="Vale" width="101.03" height="38.68" style="width:101.03px;height:38.68px"></li>
+        <li><img src="assets/brands/08-sigma-lithium.svg" alt="Sigma Lithium" width="101.03" height="55.14" style="width:101.03px;height:55.14px"></li>
+        <li><img src="assets/brands/09-itaminas.svg" alt="Itaminas" width="175.04" height="49.82" style="width:175.04px;height:49.82px"></li>
+        <li><img src="assets/brands/10-mineracao-vale-verde.svg" alt="Mineração Vale Verde" width="143" height="55" style="width:143px;height:55px"></li>
+        <li><img src="assets/brands/11-oz-minerals.svg" alt="OZ Minerals" width="132" height="55" style="width:132px;height:55px"></li>
+        <li><img src="assets/brands/12-ultracargo.svg" alt="Ultracargo" width="199" height="55" style="width:199px;height:55px"></li>
+        <li><img src="assets/brands/13-fundacao-renova-marca-rgb-1.svg" alt="Fundação Renova" width="180" height="54" style="width:180px;height:54px"></li>
+        <li><img src="assets/brands/14-frame.svg" alt="Lundin Mining" width="240" height="31" style="width:240px;height:31px"></li>
+        <li><img src="assets/brands/15-image.svg" alt="Grupo AVG" width="121" height="55" style="width:121px;height:55px"></li>
+        <li><img src="assets/brands/16-image.svg" alt="Ligga" width="201" height="55" style="width:201px;height:55px"></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="about" aria-labelledby="about-title">
+  <div class="about__inner">
+    <p class="eyebrow">Quem somos</p>
+    <div class="about__body">
+      <h2 class="h2 about__title" id="about-title">Especialistas em CapEx, Planejamento e Controle, Análise de Riscos, Gestão Contratual, Análise de Maturidade e Gerenciamento da Implantação de Projetos.</h2>
+      <ul class="stats" id="stats">
+        <li class="stat">
+          <p class="stat__value"><span>+100</span><span>Bilhões</span></p>
+          <p class="para stat__desc">Em Capex total de <span class="nb">projetos trabalhados</span></p>
+        </li>
+        <li class="stat">
+          <p class="stat__value"><span>+2,5</span><span>Milhões</span></p>
+          <p class="para stat__desc">Homens-hora de trabalhos realizados sem acidentes</p>
+        </li>
+        <li class="stat">
+          <p class="stat__value"><span>+200</span><span>Profissionais</span></p>
+          <p class="para stat__desc">Compõe nosso quadro <span class="nb">técnico permanente</span></p>
+        </li>
+        <li class="stat">
+          <p class="stat__value"><span>+40</span><span>Projetos</span></p>
+          <p class="para stat__desc">Realizados em 7 anos em 23 clientes diferentes</p>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sectors" aria-labelledby="sectors-title">
+  <div class="sectors__inner">
+    <div class="sectors__head">
+      <div class="sectors__intro">
+        <p class="eyebrow">Setores atendidos</p>
+        <h2 class="h2 sectors__title" id="sectors-title">Soluções em diferentes frentes</h2>
+      </div>
+      <p class="para sectors__lead">Atuamos em projetos de diferentes portes e setores, unindo técnica, planejamento e gestão para criar soluções sob medida para cada empreendimento.</p>
+    </div>
+    <div class="sectors__body">
+      <ul class="sectors__list" role="tablist" aria-label="Setores" aria-orientation="vertical">
+        <li role="presentation"><button type="button" class="sector" id="sector-1" role="tab" aria-selected="true" aria-controls="sectors-media" data-img="img-mineracao"><span class="sector__num">1.</span><span class="sector__name">Mineração</span></button></li>
+        <li role="presentation"><button type="button" class="sector" id="sector-2" role="tab" aria-selected="false" aria-controls="sectors-media" data-img="img-energia"><span class="sector__num">2.</span><span class="sector__name">Energia</span></button></li>
+        <li role="presentation"><button type="button" class="sector" id="sector-3" role="tab" aria-selected="false" aria-controls="sectors-media" data-img="img-barragens"><span class="sector__num">3.</span><span class="sector__name">Barragens</span></button></li>
+        <li role="presentation"><button type="button" class="sector" id="sector-4" role="tab" aria-selected="false" aria-controls="sectors-media" data-img="img-infraestrutura"><span class="sector__num">4.</span><span class="sector__name">Infraestrutura</span></button></li>
+        <li role="presentation"><button type="button" class="sector" id="sector-5" role="tab" aria-selected="false" aria-controls="sectors-media" data-img="img-edificacoes"><span class="sector__num">5.</span><span class="sector__name">Edificações</span></button></li>
+        <li role="presentation"><button type="button" class="sector" id="sector-6" role="tab" aria-selected="false" aria-controls="sectors-media" data-img="img-saneamento"><span class="sector__num">6.</span><span class="sector__name">Saneamento</span></button></li>
+      </ul>
+      <div class="sectors__media" id="sectors-media" role="tabpanel" aria-labelledby="sector-1">
+        <img id="img-mineracao" class="is-active" src="assets/setor-mineracao.jpg" alt="Vista aérea de uma mina a céu aberto com estruturas de apoio e estradas de acesso entre áreas de mata" width="999" height="942">
+        <img id="img-energia" src="assets/setor-energia.jpg" alt="Fileiras de painéis solares de uma usina fotovoltaica em implantação" width="1070" height="1008" loading="lazy">
+        <img id="img-barragens" src="assets/setor-barragens.jpg" alt="Vista aérea do talude de uma barragem ao lado do reservatório" width="1070" height="1008" loading="lazy">
+        <img id="img-infraestrutura" src="assets/setor-infraestrutura.jpg" alt="Guindaste içando uma viga metálica sobre os pilares de um viaduto em obra" width="1070" height="1008" loading="lazy">
+        <img id="img-edificacoes" src="assets/setor-edificacoes.jpg" alt="Vista aérea de um edifício em construção com gruas" width="998" height="941" loading="lazy">
+        <img id="img-saneamento" src="assets/setor-saneamento.jpg" alt="Técnicos instalando uma tubulação azul ao lado de um tanque de tratamento de água" width="1070" height="1008" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" aria-labelledby="services-title">
+  <div class="services__inner">
+    <div class="services__head">
+      <p class="eyebrow">Serviços</p>
+      <div class="services__row">
+        <h2 class="h2 services__title" id="services-title">Planejamos para transformar em todas as etapas do projeto</h2>
+        <div class="services__side">
+          <p class="para">Experiência e qualificação técnica para uma atuação integrada do início ao fim.</p>
+          <a class="btn" href="#servicos">
+            Conheça todos os serviços
+            <svg viewBox="0 0 11.3 11.3" fill="none" aria-hidden="true"><path d="M0 5.65h11.3M5.65 0l5.65 5.65-5.65 5.65" stroke="currentColor"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <ol class="services__list">
+      <li class="service">
+        <p class="service__num" aria-hidden="true">01</p>
+        <h3 class="h3 service__name">Pré-Implantação</h3>
+        <ul class="service__items">
+          <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 16a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.531-9.469-4 4a.75.75 0 0 1-1.059 0l-2-2a.75.75 0 1 1 1.06-1.06L7 8.94l3.469-3.471a.75.75 0 0 1 1.062 1.062Z"/></svg>Elaboração de CapEx</li>
+          <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 16a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.531-9.469-4 4a.75.75 0 0 1-1.059 0l-2-2a.75.75 0 1 1 1.06-1.06L7 8.94l3.469-3.471a.75.75 0 0 1 1.062 1.062Z"/></svg>Planejamento e Controle</li>
+          <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 16a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.531-9.469-4 4a.75.75 0 0 1-1.059 0l-2-2a.75.75 0 1 1 1.06-1.06L7 8.94l3.469-3.471a.75.75 0 0 1 1.062 1.062Z"/></svg>Gerenciamento da Engenharia</li>
+          <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 16a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.531-9.469-4 4a.75.75 0 0 1-1.059 0l-2-2a.75.75 0 1 1 1.06-1.06L7 8.94l3.469-3.471a.75.75 0 0 1 1.062 1.062Z"/></svg>Gestão da Viabilidade de Mina</li>
+          <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 16a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.531-9.469-4 4a.75.75 0 0 1-1.059 0l-2-2a.75.75 0 1 1 1.06-1.06L7 8.94l3.469-3.471a.75.75 0 0 1 1.062 1.062Z"/></svg>Gestão Econômica</li>
+          <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 16a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.531-9.469-4 4a.75.75 0 0 1-1.059 0l-2-2a.75.75 0 1 1 1.06-1.06L7 8.94l3.469-3.471a.75.75 0 0 1 1.062 1.062Z"/></svg>Plano de Execução de Projetos</li>
+          <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 16a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.531-9.469-4 4a.75.75 0 0 1-1.059 0l-2-2a.75.75 0 1 1 1.06-1.06L7 8.94l3.469-3.471a.75.75 0 0 1 1.062 1.062Z"/></svg>Análise e Gestão de Riscos e Hazop</li>
+          <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 16a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.531-9.469-4 4a.75.75 0 0 1-1.059 0l-2-2a.75.75 0 1 1 1.06-1.06L7 8.94l3.469-3.471a.75.75 0 0 1 1.062 1.062Z"/></svg>Apoio a Suprimentos</li>
+          <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 16a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.531-9.469-4 4a.75.75 0 0 1-1.059 0l-2-2a.75.75 0 1 1 1.06-1.06L7 8.94l3.469-3.471a.75.75 0 0 1 1.062 1.062Z"/></svg>Implantação de Metodologia BIM</li>
+        </ul>
+      </li>
+      <li class="service">
+        <p class="service__num" aria-hidden="true">02</p>
+        <h3 class="h3 service__name">Implantação</h3>
+        <ul class="service__items">
+          <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 16a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.531-9.469-4 4a.75.75 0 0 1-1.059 0l-2-2a.75.75 0 1 1 1.06-1.06L7 8.94l3.469-3.471a.75.75 0 0 1 1.062 1.062Z"/></svg>Gerenciamento da Implantação</li>
+          <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 16a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.531-9.469-4 4a.75.75 0 0 1-1.059 0l-2-2a.75.75 0 1 1 1.06-1.06L7 8.94l3.469-3.471a.75.75 0 0 1 1.062 1.062Z"/></svg>Planejamento e Controle Físico</li>
+          <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 16a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.531-9.469-4 4a.75.75 0 0 1-1.059 0l-2-2a.75.75 0 1 1 1.06-1.06L7 8.94l3.469-3.471a.75.75 0 0 1 1.062 1.062Z"/></svg>Gestão Econômica</li>
+          <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 16a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.531-9.469-4 4a.75.75 0 0 1-1.059 0l-2-2a.75.75 0 1 1 1.06-1.06L7 8.94l3.469-3.471a.75.75 0 0 1 1.062 1.062Z"/></svg>Gestão Contratual e Anti-pleitos</li>
+          <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 16a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.531-9.469-4 4a.75.75 0 0 1-1.059 0l-2-2a.75.75 0 1 1 1.06-1.06L7 8.94l3.469-3.471a.75.75 0 0 1 1.062 1.062Z"/></svg>Reorçamentação</li>
+          <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 16a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.531-9.469-4 4a.75.75 0 0 1-1.059 0l-2-2a.75.75 0 1 1 1.06-1.06L7 8.94l3.469-3.471a.75.75 0 0 1 1.062 1.062Z"/></svg>Replanejamento</li>
+          <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 16a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.531-9.469-4 4a.75.75 0 0 1-1.059 0l-2-2a.75.75 0 1 1 1.06-1.06L7 8.94l3.469-3.471a.75.75 0 0 1 1.062 1.062Z"/></svg>Controle de Riscos e Hazop</li>
+          <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 16a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.531-9.469-4 4a.75.75 0 0 1-1.059 0l-2-2a.75.75 0 1 1 1.06-1.06L7 8.94l3.469-3.471a.75.75 0 0 1 1.062 1.062Z"/></svg>Integração</li>
+        </ul>
+      </li>
+      <li class="service">
+        <p class="service__num" aria-hidden="true">03</p>
+        <h3 class="h3 service__name">Pós-Implantação</h3>
+        <ul class="service__items">
+          <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 16a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.531-9.469-4 4a.75.75 0 0 1-1.059 0l-2-2a.75.75 0 1 1 1.06-1.06L7 8.94l3.469-3.471a.75.75 0 0 1 1.062 1.062Z"/></svg>Aceites Provisórios e Finais</li>
+          <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 16a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.531-9.469-4 4a.75.75 0 0 1-1.059 0l-2-2a.75.75 0 1 1 1.06-1.06L7 8.94l3.469-3.471a.75.75 0 0 1 1.062 1.062Z"/></svg>Databook</li>
+          <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 16a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.531-9.469-4 4a.75.75 0 0 1-1.059 0l-2-2a.75.75 0 1 1 1.06-1.06L7 8.94l3.469-3.471a.75.75 0 0 1 1.062 1.062Z"/></svg>Pleitos</li>
+          <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 16a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.531-9.469-4 4a.75.75 0 0 1-1.059 0l-2-2a.75.75 0 1 1 1.06-1.06L7 8.94l3.469-3.471a.75.75 0 0 1 1.062 1.062Z"/></svg>Encerramento</li>
+        </ul>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="projects" aria-labelledby="projects-title" aria-roledescription="carrossel">
+  <div class="projects__inner">
+    <div class="projects__head">
+      <div class="projects__intro-col">
+        <p class="eyebrow">Nossa atuação</p>
+        <h2 class="h2 projects__title" id="projects-title">Projetos realizados</h2>
+        <p class="para projects__intro">Conheça alguns dos trabalhos que traduzem nossa experiência em resultados.</p>
+      </div>
+      <div class="projects__actions">
+        <div class="projects__nav">
+          <button type="button" class="icon-btn" id="projects-prev" aria-controls="projects-track" aria-label="Projeto anterior">
+            <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M12 6H0M6 0 0 6l6 6" stroke="currentColor"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="projects-next" aria-controls="projects-track" aria-label="Próximo projeto">
+            <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M0 6h12M6 0l6 6-6 6" stroke="currentColor"/></svg>
+          </button>
+        </div>
+        <a class="btn" href="#projetos">
+          Veja todos os projetos
+          <svg viewBox="0 0 11.3 11.3" fill="none" aria-hidden="true"><path d="M0 5.65h11.3M5.65 0l5.65 5.65-5.65 5.65" stroke="currentColor"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Only slide 1 is a real project (the Figma repeats it). Slides 2–5 are placeholders: project names and
+         figures are invented and paired with brand-strip logos just to fill the layout. -->
+    <ul class="projects__track" id="projects-track" tabindex="0" aria-label="Projetos">
+      <li class="project" aria-roledescription="slide" aria-label="1 de 5">
+        <div class="project__body">
+          <img class="project__logo" src="assets/mineracao-vale-verde.svg" alt="Mineração Vale Verde" width="111" height="43">
+          <div class="project__info">
+            <h3 class="h4 project__name">Alteamento de Barragem Serrote Fase 2A</h3>
+            <dl class="project__stats">
+              <div><dt>Capex</dt><dd>71M</dd></div>
+              <div><dt>Período em meses</dt><dd>12</dd></div>
+            </dl>
+            <a class="btn btn--ghost-light" href="#projetos" aria-label="Ver projeto Alteamento de Barragem Serrote Fase 2A">
+              Ver projeto
+              <svg viewBox="0 0 11.3 11.3" fill="none" aria-hidden="true"><path d="M0 5.65h11.3M5.65 0l5.65 5.65-5.65 5.65" stroke="currentColor"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="project__media"><img src="assets/projeto-serrote-2.jpg" alt="Vertedouro da barragem Serrote liberando água enquanto técnicos trabalham na estrutura" width="658" height="429" loading="lazy"></div>
+      </li>
+      <li class="project" aria-roledescription="slide" aria-label="2 de 5">
+        <div class="project__body">
+          <img class="project__logo project__logo--brand" src="assets/sigma-lithium.svg" alt="Sigma Lithium" width="102" height="56">
+          <div class="project__info">
+            <h3 class="h4 project__name">Planta de Beneficiamento de Lítio Fase 1</h3>
+            <dl class="project__stats">
+              <div><dt>Capex</dt><dd>240M</dd></div>
+              <div><dt>Período em meses</dt><dd>22</dd></div>
+            </dl>
+            <a class="btn btn--ghost-light" href="#projetos" aria-label="Ver projeto Planta de Beneficiamento de Lítio Fase 1">
+              Ver projeto
+              <svg viewBox="0 0 11.3 11.3" fill="none" aria-hidden="true"><path d="M0 5.65h11.3M5.65 0l5.65 5.65-5.65 5.65" stroke="currentColor"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="project__media"><img src="assets/segmento-mineracao.jpg" alt="Vista aérea de uma planta de beneficiamento mineral em construção" width="658" height="429" loading="lazy"></div>
+      </li>
+      <li class="project" aria-roledescription="slide" aria-label="3 de 5">
+        <div class="project__body">
+          <img class="project__logo project__logo--brand" src="assets/ero-copper.svg" alt="Ero Copper" width="102" height="30">
+          <div class="project__info">
+            <h3 class="h4 project__name">Usina Fotovoltaica Sertão Solar I</h3>
+            <dl class="project__stats">
+              <div><dt>Capex</dt><dd>186M</dd></div>
+              <div><dt>Período em meses</dt><dd>18</dd></div>
+            </dl>
+            <a class="btn btn--ghost-light" href="#projetos" aria-label="Ver projeto Usina Fotovoltaica Sertão Solar I">
+              Ver projeto
+              <svg viewBox="0 0 11.3 11.3" fill="none" aria-hidden="true"><path d="M0 5.65h11.3M5.65 0l5.65 5.65-5.65 5.65" stroke="currentColor"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="project__media"><img src="assets/segmento-energia.jpg" alt="Vista aérea de uma usina solar em implantação, com fileiras de painéis e materiais no canteiro" width="658" height="429" loading="lazy"></div>
+      </li>
+      <li class="project" aria-roledescription="slide" aria-label="4 de 5">
+        <div class="project__body">
+          <img class="project__logo project__logo--brand" src="assets/bamin.svg" alt="Bamin" width="147" height="28">
+          <div class="project__info">
+            <h3 class="h4 project__name">Aterro e Acesso Rodoviário Rio Pardo</h3>
+            <dl class="project__stats">
+              <div><dt>Capex</dt><dd>48M</dd></div>
+              <div><dt>Período em meses</dt><dd>10</dd></div>
+            </dl>
+            <a class="btn btn--ghost-light" href="#projetos" aria-label="Ver projeto Aterro e Acesso Rodoviário Rio Pardo">
+              Ver projeto
+              <svg viewBox="0 0 11.3 11.3" fill="none" aria-hidden="true"><path d="M0 5.65h11.3M5.65 0l5.65 5.65-5.65 5.65" stroke="currentColor"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="project__media"><img src="assets/segmento-infraestrutura.jpg" alt="Guindaste e caminhões trabalhando sobre um aterro cercado por água" width="658" height="429" loading="lazy"></div>
+      </li>
+      <li class="project" aria-roledescription="slide" aria-label="5 de 5">
+        <div class="project__body">
+          <img class="project__logo project__logo--brand" src="assets/vale.svg" alt="Vale" width="102" height="39">
+          <div class="project__info">
+            <h3 class="h4 project__name">Hospital Bela Vista – Torre B</h3>
+            <dl class="project__stats">
+              <div><dt>Capex</dt><dd>95M</dd></div>
+              <div><dt>Período em meses</dt><dd>20</dd></div>
+            </dl>
+            <a class="btn btn--ghost-light" href="#projetos" aria-label="Ver projeto Hospital Bela Vista – Torre B">
+              Ver projeto
+              <svg viewBox="0 0 11.3 11.3" fill="none" aria-hidden="true"><path d="M0 5.65h11.3M5.65 0l5.65 5.65-5.65 5.65" stroke="currentColor"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="project__media"><img src="assets/segmento-edificacoes.jpg" alt="Vista aérea de edifícios em construção com gruas" width="658" height="429" loading="lazy"></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="regions" id="regioes" aria-labelledby="regions-title">
+  <div class="regions__inner">
+    <svg class="regions__map" viewBox="0 0 911 906" role="group" aria-label="Mapa do Brasil com os estados onde a TSX tem projetos">
+      <g class="regions__bg" opacity=".56"><path class="fs" d="M284.7 148L281 150.1L277.2 138.4L271.7 132.1L265.4 138.8L227.2 138.4L227.6 150.5L238.9 152.6L238.1 160.2L234.3 158.1L223.4 161.5V175.8L232.2 182.9L235.2 194.2L234.7 202.7L225.9 256.4L216.3 245.9L210.4 245.5L223 225.3L207.9 216.1L196.1 217.8L188.9 214.4L178 219.5L163.3 216.9L152 196.3L142.8 191.3L136.4 182.1L123.4 172.8L118.4 174.5L110 169.9L100.3 163.6L94.9 166.5L78.5 164L73.9 155.6L70.1 156L50.3 144.7L47.8 138.8L54.9 137.5L54.1 127.9L58.7 120.7L68.4 119.4L76.8 107.3L84.4 97.2L77.2 92.6L81 81.2L76.8 63.1L81 58.1L78.1 41.3L70.1 30.8L72.6 21.1L78.9 22.4L82.7 16.5L78.1 4.7L80.6 1.8L90.7 2.2L105.4 -11.7L113.3 -13.8L113.8 -20.5L117.5 -37.3L128.9 -46.5L141.1 -47L142.8 -51.2L158.3 -49.5L173.8 -59.6L181.4 -64.2L190.6 -73.9L197.3 -72.6L202.4 -67.6L198.6 -60.8L186 -57.5L181 -47.4L173.4 -41.9L167.5 -34.4L165 -20.1L159.5 -8.7L169.6 -7.5L172.1 1.8L176.3 6L178 14L175.5 21.1L176.3 25.3L181.4 27L186 33.7L211.2 31.6L222.6 34.1L236.4 51L244.4 48.8L258.7 50.1L270 48L277.2 51.4L273.8 61.9L269.6 68.6L267.9 82.5L271.7 95.5L277.2 101.4L277.6 106L267.9 115.7L275.1 119.9L280.1 126.6L284.7 148Z"/><path class="fs" d="M405.5 69L408 74.4L400.9 82L379 89.1L364.7 92.1L359.3 96.7L343.7 91.7L329 89.1L325.2 90.8L334.1 95.9L333.2 108.9L336.2 121.1L352.6 122.8L353.8 127L339.9 132.4L337.8 140.8L329.9 144.2L315.2 148.8L311.4 154.7L296.3 156L285.4 145.5L279.5 126.1L274.4 119.4L267.3 115.2L276.9 105.5L276.5 100.9L271.1 95L267.3 82L269 68.1L273.2 61.4L276.5 50.9L269.4 47.5L258 49.6L243.8 48.4L235.8 50.5L221.9 33.7L210.6 31.2L185.4 33.3L180.7 26.5L175.7 24.9L174.9 20.7L177.4 13.5L176.5 5.9L172.4 1.7L169.8 -7.5L159.8 -8.8L165.2 -20.1L167.7 -34.4L173.6 -42L181.2 -47.4L186.2 -57.5L198.8 -60.9L198.4 -56.2L187 -53.7L193.3 -44.9L192.9 -34.4L184.1 -23.1L191.7 -7.5L200.1 -8.8L204.3 -23.1L198.4 -30.2L197.5 -45.3L221.9 -53.3L219.4 -62.6L226.1 -68.9L233.3 -55L247.1 -54.6L259.7 -43.6L260.6 -36.9H278.2L299.2 -39L310.6 -30.2L325.7 -27.7L336.6 -34L337 -39L361.4 -40.3L384.9 -40.7L368.1 -34.8L374.8 -25.6L390.4 -23.9L405.1 -14.2L408.4 1.7L418.5 1.3L426.1 5.9L410.5 17.7L408.8 24.9L415.6 32L410.5 35.8L398.3 39.1L398.8 48.4L393.3 53.9L405.5 69Z"/><path class="fs" d="M487.2 135L482.6 135.8L471.7 134.2L465.4 139.2L456.5 142.6L450.2 143.4L448.1 147.2L438.5 146.3L426.3 137.1L425 127.9L420 117.8L422.9 101L428.4 93.8L423.8 89.6L423.8 84.6L415.2 82.1L418.2 72.6L415 68.6L404.9 69.4L392.8 55.1L398.2 49.6L397.8 40.6L410.2 37.1L415 33.1L408.2 26.1L409.2 19.6L424.8 7.9L437.2 14L449.4 27L449.8 37.1L457.4 37.5L467.9 47.2L475.4 53.9L472.5 71.5L460.7 76.6L462 81.2L458.2 91.3L467 105.6H473.3L475.9 116.5L487.2 135Z"/><path class="fs" style="stroke-width:1" d="M526.1 125.5L515 121.3L506 123.4L498.2 121.8L496.1 127.6L499.4 131.4L497.8 135.1L487.5 133.5L476 116.3L473.5 105.4H467.4L458.8 91.2L462.4 81.2L461.2 76.6L472.7 71.6L475.6 54L498.6 57.7L500.6 54.4L516.2 53.1L536.8 58.6L526.9 75.3L528.5 88.7L535.9 100.4L532.6 108.8L531 117.6L526.1 125.5Z"/><path class="fs" d="M118.4 175.3L120.9 190L115 202.7L93.6 223.2L70.1 230.8L57.9 248L54.1 261.1L43.2 269L35.2 259L27.2 256.9L19.2 258.5L18.8 251.4L24.3 246.8L21.8 238.8L32.3 224.1L28.1 215.7L20.5 224.9L8.7 216.5L12.5 211.1L9.2 193.4L15.9 190.5L19.7 178.3L27.2 165.7L26 157.7L36.9 153.5L50.3 145.5L70.1 156.8L73.9 156.4L78.5 164.8L94.9 167.4L100.3 164.4L110 170.7L118.4 175.3Z"/><path class="f" d="M257.8 1323L250.3 1310.8V1370H271.3L283.1 1370.9L293.1 1380.5L311.6 1379.3L320.4 1365.8L293.1 1359.1L267.5 1343.2L257.8 1323Z"/><path class="f" d="M231.4 520.3L241 534.2L243.6 548.9L253.6 557.3L247.3 577.1L257.8 600.2L265.4 628.3L279.7 625.4L279.8 625.6L282.2 630.4L275.5 651.9L254.1 662L254.9 696.8L250.7 703.6L256.6 712L242.7 725L229.7 744.7L222.6 764.1L224.7 784.7L212.5 806.9L221.3 844.3L226.3 848.5V868.7L215 890.1L215.4 908.6L200.7 923.3V943.9L206.6 966.2L194.8 974.6L189.4 995.2L184.7 1018.7L188.1 1047.3L180.1 1051.9L184.7 1079.2L193.6 1088.5L187.3 1098.6L196.5 1103.2L198.6 1112.4L190.2 1117.1L192.3 1131.3L185.2 1163.7L174.7 1184.7L177.2 1197.3L170.9 1213.3L155.8 1224.2L157.4 1251.1L164.2 1260.4L177.2 1258.7L176.8 1278L184.7 1293.1L232.2 1296.5L250.3 1300.7H233.1L223.8 1307L206.2 1316.7L202.8 1341.5L194.4 1342.3L172.1 1333.5L149.9 1315L125.5 1299.9L119.2 1283.5L124.7 1268.3L115 1251.1L112.5 1207.8L120.9 1183.9L141.5 1164.5L111.7 1157.4L130.1 1135.5L136.9 1095.2L152.5 1089L164.4 1070.3L151.3 1064L149.5 1077.6L137.3 1074.2L143.6 1040.6L150.3 997.3L159.1 981.7L153.7 959.5L152 933.8L160.4 933L172.6 896.9L186 861.6L194.4 828.8L189.8 796.4L195.7 778.8L193.1 752.3L204.5 726.3L207.9 685.5L214.2 642.2L220.5 596L219.2 562.4L215 533.8L225.1 528.7L231.4 520.3ZM250.3 1310.8L250.3 1370.5H271.3L283.1 1371.3L276.8 1382.2L259.9 1390.6L250.3 1389.8L238.5 1387.7L224.2 1379.3L203.7 1375.5L178.9 1360.4L159.1 1346.1L132.2 1316.2L148.2 1321.7L175.5 1339.4L201.6 1349L211.6 1336.8L217.9 1318.8L236 1307.8L250.3 1310.8Z"/><path class="f" d="M468.2 784.1L478.4 780.5L498.1 797.3L505.3 796.4L525.4 810.3L541 822.5L551.8 836.5L552.3 837.2L543.9 847.7L547.2 857.6L541 874.2L518.7 886.4L504.4 881.7L493.9 884.3L475.9 874.6L462.4 875.4L450.6 863.2L452.3 849L456.5 843.9L456.1 822.1L461.2 799.8L468.2 784.1Z"/><path class="f" d="M547.2 857.6L543.5 846.9L551.8 836.5L551.9 836.4L540.6 821.6L525 809.5L504.8 795.6L497.7 796.4L478 779.6L468.2 784.1L507.2 759.1L523.3 737.1L543.1 730.6V711.5L543.5 694.7L533.8 682.5L524.8 686.5L524.2 686.8L528 674.6L530.5 662.4V651L523.3 647.2L516.2 650.6L509 649.8L506.5 641.8L504.8 622.9L501.1 616.6L488 611.1L480.1 615.3L459.5 611.5L460.7 583.8L454.9 572.5L461.2 568.2L459.1 556.5L464.5 547.7L467.9 531.7L463.3 519.1L452.8 513.6L450.6 505.6L453.6 493.9L416.2 493L408.7 469.5L414.5 469.1L414.1 460.2L410.3 454.4L409.5 442.6L398.2 436.7H386L378 430.8L364.5 427.1L357 419.5L335.1 416.1L313.7 398.5L315.4 385L312.9 377.5L315 362.8L289.3 366.1L278.9 373.7L261.6 381.7L257.4 387.6L247.3 388L232.6 386.3L221.7 389.7L212.9 387.6L214.2 357.3L198.2 369.1L181 368.6L173.4 358.1L160.4 356.9L164.6 348.5L153.7 336.3L145.7 318.6L150.7 314.9V306.4L162.5 300.6L160.4 290.1L165.4 283.3L166.7 274.1L188.9 260.6L204.9 256.9L207.4 253.9L225.1 254.8L233.9 201L234.3 192.6L231.4 181.2L222.6 174.1V159.8L233.5 156.4L237.3 158.5L238.1 151L226.8 148.9L226.3 136.7L264.6 137.1L270.9 130.4L276.3 136.7L280.1 148.4L283.9 145.9L294.8 156.4L309.9 155.2L313.7 149.3L328.4 144.7L336.4 141.3L338.5 132.9L352.4 127.4L351.1 123.2L334.7 121.5L331.8 109.4L332.6 96.3L323.8 91.3L327.6 89.6L342.3 92.1L357.8 97.2L363.3 92.6L377.6 89.6L399.4 82.5L406.6 74.9L404 69.4L414.1 68.6L418.7 73.2L416.2 81.6L422.9 84.6L427.5 93.8L422.1 101L419.2 117.8L424.2 127.8L425.4 137.1L437.6 146.3L447.3 147.2L449.4 143.4L455.7 142.6L464.5 139.2L470.8 134.2L481.7 135.8L486.4 135L496.9 136.7L498.5 132.9L495.2 129.1L497.3 123.2L505.3 124.9L514.5 122.8L525.9 127L534.3 131.2L540.1 125.7L544.3 126.6L546.9 132.1L556.1 130.8L563.7 123.2L569.5 108.9L581.3 90.9L588 90L593.1 101L604 135.4L614.5 138.8L614.9 152.2L600.2 168.2L606.1 174.1L636.8 179.1L641.4 196.8L656.2 185.6L679.8 192.6L695.2 198.6L704.8 205.1L719.9 213.6V224.9L742.2 223.6L777.5 233L806.9 232.1L835.9 248.5L857.2 271.6L873.8 278.6L893 276.7L900.2 283L906.9 308.2L910.2 320L906 349.3L895.9 362.3L868.2 390.1L855.6 412.3L840.9 429.6L835.9 430L827.8 442.1L821.2 481.6L824.4 512.2L822.2 525.6L815.3 533.6L811.9 561L795.5 588L789.2 605.6L776.2 617.8L771.6 630H750.2L719.5 638L705.6 647.3L683.8 653.1L660.7 669.5L644.3 690.1L641.4 705.7L644.7 717.4L640.9 738.9L636.3 749.4L622.5 761.1L600.6 799L583.4 816.2L570 826.3L561.1 846.9L547.2 857.6Z"/><path class="f" d="M232.6 387.6L247.3 389.2L257.4 388.8L261.6 382.9L278.9 374.9L289.4 367.4L315 364L312.9 378.7L315.4 386.3L313.7 399.7L335.1 417.4L357 420.7L364.5 428.3L378 432.1L386 438H398.1L409.5 443.9L410.3 455.6L414.1 461.5L414.5 470.3L408.7 470.8L416.2 494.3L453.6 495.1L450.6 506.9L452.8 514.9L463.3 520.3L467.9 532.9L464.5 548.9L459.1 557.7L461.2 569.5L454.9 573.7L454 566.1L435.9 555.6L417.9 555.2L383.9 561.1L374.6 579.2L374.2 590.1L367.3 615.1L367.1 615.7L363.7 611.1L341.4 610.3L333.9 626.7L322.5 612L296.9 606.9L280.5 625.4L279.8 625.6L266.2 628.3L258.7 600.2L248.2 577.1L254.5 557.3L244.4 548.9L241.9 534.2L232.2 520.3L244.4 498.5L236 481.7L240.6 475L237.3 467.4L244.8 457.3L245.2 440.5L246.1 426.6L250.3 419.9L232.6 387.6Z"/><path class="f" d="M225.5 256.4L207.9 255.6L205.3 258.5L189.4 262.3L167.1 275.8L165.8 285L160.8 291.7L162.9 302.2L151.1 308.1V316.5L146.1 320.3L154.1 338L165 350.2L160.8 358.6L173.8 359.8L181.4 370.3L198.6 370.7L214.6 359L213.3 389.2L222.1 391.3L233.1 388L249.9 419.9L245.7 426.6L244.8 440.5L244.4 457.3L236.8 467.4L240.2 475L235.6 481.7L244 498.5L231.8 520.3L226.8 530.8L216.7 535.9L196.9 524.1L195.2 515.7L156.6 495.6L121.3 473.7L106.2 461.5L98.2 445.1L101.6 439.2L84.8 413.2L65.4 376.6L47 337.1L39 328.3L32.7 313.6L17.6 300.6L3.7 292.6L10 283.8L0.8 264.8L6.6 251L22.2 238.8L24.7 246.8L19.2 251.4L19.7 258.5L27.6 256.9L35.6 259L43.6 269L54.5 261.1L58.3 248L70.5 230.8L94 223.2L115.4 202.7L121.3 190L118.8 175.3L123.8 173.7L136.9 182.9L143.2 192.1L152.4 197.2L163.7 217.8L178.4 220.3L189.4 215.3L196.5 218.6L208.3 216.9L223.4 226.2L210.8 246.4L216.7 246.8L225.5 256.4Z"/><path class="f" d="M455.3 572.9L461.2 584.2L459.9 612L480.5 615.7L488.5 611.5L501.5 617L505.3 623.3L506.9 642.2L509.5 650.2L516.6 651L523.8 647.7L530.9 651.5V662.8L528.4 675L524.8 686.5L524.6 687.2L521.2 705.7L503.6 721.6L488 725L466.2 721.6L446.4 715.7L465.8 683.8L462.8 674.6L442.7 666.6L418.7 651L402.8 648.1L367.3 615.1L374.2 590.1L374.6 579.2L383.9 561.1L417.9 555.2L435.9 555.6L454 566.1L455.3 572.9Z"/><path class="f" d="M460.7 799.8L468.2 784.1L478.4 780.5L498.1 797.3L505.3 796.4L525.4 810.3L541 822.5L551.8 836.5L551.9 836.4L540.6 821.6L525 809.5L504.8 795.6L497.7 796.4L478 779.6L468.2 784.1L507.2 759.1L523.3 737.1L543.1 730.6V711.5L543.5 694.7L533.8 682.5L524.8 686.5L524.6 687.2L521.2 705.7L503.6 721.6L488 725L466.2 721.6L446.4 715.7L465.8 683.8L462.8 674.6L442.7 666.6L418.7 651L402.8 648.1L367.3 615.1L367.1 615.7L363.7 611.1L341.4 610.3L333.9 626.7L322.5 612L296.9 606.9L280.5 625.4L279.8 625.6L282.2 630.4L275.5 651.9L254.1 662L254.9 696.8L250.7 703.6L256.6 712L242.7 725L229.7 744.7L222.6 764.1L224.7 784.7L212.5 806.9L221.3 844.3L226.3 848.5V868.7L215 890.1L215.4 908.6L200.7 923.3V943.9L206.6 966.2L194.8 974.6L189.4 995.2L184.7 1018.7L188.1 1047.3L180.1 1051.9L184.7 1079.2L193.6 1088.5L187.3 1098.6L196.5 1103.2L198.6 1112.4L190.2 1117.1L192.3 1131.3L185.2 1163.7L174.7 1184.7L177.2 1197.3L170.9 1213.3L155.8 1224.2L157.4 1251.1L164.2 1260.4L177.2 1258.7L176.8 1278L184.7 1293.1L232.2 1296.5L250.3 1300.7L252.4 1302.4L260.8 1303.6L247.8 1288.5L241.5 1261.6L249.4 1249.4L267.5 1239.3L280.1 1209.5L303.2 1195.2L309.9 1173L291 1167.9L271.7 1149.8L277.2 1131.3L292.7 1118.7H311.2L315.8 1105.7L318.7 1081.8L334.3 1067.1L352.4 1059.9L346.5 1047.7L336 1055.3L322.5 1048.2L319.6 1025L327.2 1018.7L346.1 1027.1L366.2 1023.8L378 1015.8L374.2 1004L378.4 986.8L374.2 973.3L395.6 975.4L434.7 970.8L463.7 958.6L482.6 929.6L483.4 918.7L471.2 909.1L473.8 893.5L449 874.6L450.6 863.2L451.9 849L456.1 843.9L455.7 822.1L460.7 799.8Z"/><path class="s" d="M524.8 686.5L533.8 682.5L543.5 694.7L543.1 711.5V730.6L523.3 737.1L507.2 759.1L468.2 784.1L460.7 799.8L455.7 822.1L456.1 843.9L451.9 849L450.6 863.2M468.2 784.1L478.4 780.5L498.1 797.3L505.3 796.4L525.4 810.3L541 822.5L551.8 836.5M468.2 784.1L461.2 799.8L456.1 822.1L456.5 843.9L452.3 849L450.6 863.2M468.2 784.1L478 779.6L497.7 796.4L504.8 795.6L525 809.5L540.6 821.6L551.9 836.4L551.8 836.5M279.8 625.6L282.2 630.4L275.5 651.9L254.1 662L254.9 696.8L250.7 703.6L256.6 712L242.7 725L229.7 744.7L222.6 764.1L224.7 784.7L212.5 806.9L221.3 844.3L226.3 848.5V868.7L215 890.1L215.4 908.6L200.7 923.3V943.9L206.6 966.2L194.8 974.6L189.4 995.2L184.7 1018.7L188.1 1047.3L180.1 1051.9L184.7 1079.2L193.6 1088.5L187.3 1098.6L196.5 1103.2L198.6 1112.4L190.2 1117.1L192.3 1131.3L185.2 1163.7L174.7 1184.7L177.2 1197.3L170.9 1213.3L155.8 1224.2L157.4 1251.1L164.2 1260.4L177.2 1258.7L176.8 1278L184.7 1293.1L232.2 1296.5L250.3 1300.7L252.4 1302.4L260.8 1303.6L247.8 1288.5L241.5 1261.6L249.4 1249.4L267.5 1239.3L280.1 1209.5L303.2 1195.2L309.9 1173L291 1167.9L271.7 1149.8L277.2 1131.3L292.7 1118.7H311.2L315.8 1105.7L318.7 1081.8L334.3 1067.1L352.4 1059.9L346.5 1047.7L336 1055.3L322.5 1048.2L319.6 1025L327.2 1018.7L346.1 1027.1L366.2 1023.8L378 1015.8L374.2 1004L378.4 986.8L374.2 973.3L395.6 975.4L434.7 970.8L463.7 958.6L482.6 929.6L483.4 918.7L471.2 909.1L473.8 893.5L449 874.6L450.6 863.2M450.6 863.2L462.4 875.4L475.9 874.6L493.9 884.3L504.4 881.7L518.7 886.4L541 874.2L547.2 857.6M250.3 1300.7H233.1L223.8 1307L206.2 1316.7L202.8 1341.5L194.4 1342.3L172.1 1333.5L149.9 1315L125.5 1299.9L119.2 1283.5L124.7 1268.3L115 1251.1L112.5 1207.8L120.9 1183.9L141.5 1164.5L111.7 1157.4L130.1 1135.5L136.9 1095.2L152.5 1089L164.4 1070.3L151.3 1064L149.5 1077.6L137.3 1074.2L143.6 1040.6L150.3 997.3L159.1 981.7L153.7 959.5L152 933.8L160.4 933L172.6 896.9L186 861.6L194.4 828.8L189.8 796.4L195.7 778.8L193.1 752.3L204.5 726.3L207.9 685.5L214.2 642.2L220.5 596L219.2 562.4L215 533.8L225.1 528.7L231.4 520.3L241 534.2L243.6 548.9L253.6 557.3L247.3 577.1L257.8 600.2L265.4 628.3L279.7 625.4L279.8 625.6M250.3 1310.8L257.8 1323L267.5 1343.2L293.1 1359.1L320.4 1365.8L311.6 1379.3L293.1 1380.5L283.1 1370.9L271.3 1370H250.3V1310.8ZM250.3 1310.8L250.3 1370.5H271.3L283.1 1371.3L276.8 1382.2L259.9 1390.6L250.3 1389.8L238.5 1387.7L224.2 1379.3L203.7 1375.5L178.9 1360.4L159.1 1346.1L132.2 1316.2L148.2 1321.7L175.5 1339.4L201.6 1349L211.6 1336.8L217.9 1318.8L236 1307.8L250.3 1310.8ZM547.2 857.6L543.9 847.7L552.3 837.2L551.8 836.5M547.2 857.6L543.5 846.9L551.8 836.5M547.2 857.6L561.1 846.9L570 826.3L583.4 816.2L600.6 799L622.5 761.1L636.3 749.4L640.9 738.9L644.7 717.4L641.4 705.7L644.3 690.1L660.7 669.5L683.8 653.1L705.6 647.3L719.5 638L750.2 630H771.6L776.2 617.8L789.2 605.6L795.5 588L811.9 561L815.3 533.6L822.2 525.6L824.4 512.2L821.2 481.6L827.8 442.1L835.9 430L840.9 429.6L855.6 412.3L868.2 390.1L895.9 362.3L906 349.3L910.2 320L906.9 308.2L900.2 283L893 276.7L873.8 278.6L857.2 271.6L835.9 248.5L806.9 232.1L777.5 233L742.2 223.6L719.9 224.9V213.6L704.8 205.1L695.2 198.6L679.8 192.6L656.2 185.6L641.4 196.8L636.8 179.1L606.1 174.1L600.2 168.2L614.9 152.2L614.5 138.8L604 135.4L593.1 101L588 90L581.3 90.9L569.5 108.9L563.7 123.2L556.1 130.8L546.9 132.1L544.3 126.6L540.1 125.7L534.3 131.2L525.9 127L514.5 122.8L505.3 124.9L497.3 123.2L495.2 129.1L498.5 132.9L496.9 136.7L486.4 135L481.7 135.8L470.8 134.2L464.5 139.2L455.7 142.6L449.4 143.4L447.3 147.2L437.6 146.3L425.4 137.1L424.2 127.8L419.2 117.8L422.1 101L427.5 93.8L422.9 84.6L416.2 81.6L418.7 73.2L414.1 68.6L404 69.4L406.6 74.9L399.4 82.5L377.6 89.6L363.3 92.6L357.8 97.2L342.3 92.1L327.6 89.6L323.8 91.3L332.6 96.3L331.8 109.4L334.7 121.5L351.1 123.2L352.4 127.4L338.5 132.9L336.4 141.3L328.4 144.7L313.7 149.3L309.9 155.2L294.8 156.4L283.9 145.9L280.1 148.4L276.3 136.7L270.9 130.4L264.6 137.1L226.3 136.7L226.8 148.9L238.1 151L237.3 158.5L233.5 156.4L222.6 159.8V174.1L231.4 181.2L234.3 192.6L233.9 201L225.1 254.8L207.4 253.9L204.9 256.9L188.9 260.6L166.7 274.1L165.4 283.3L160.4 290.1L162.5 300.6L150.7 306.4V314.9L145.7 318.6L153.7 336.3L164.6 348.5L160.4 356.9L173.4 358.1L181 368.6L198.2 369.1L214.2 357.3L212.9 387.6L221.7 389.7L232.6 386.3L247.3 388L257.4 387.6L261.6 381.7L278.9 373.7L289.3 366.1L315 362.8L312.9 377.5L315.4 385L313.7 398.5L335.1 416.1L357 419.5L364.5 427.1L378 430.8L386 436.7H398.2L409.5 442.6L410.3 454.4L414.1 460.2L414.5 469.1L408.7 469.5L416.2 493L453.6 493.9L450.6 505.6L452.8 513.6L463.3 519.1L467.9 531.7L464.5 547.7L459.1 556.5L461.2 568.2L454.9 572.5L460.7 583.8L459.5 611.5L480.1 615.3L488 611.1L501.1 616.6L504.8 622.9L506.5 641.8L509 649.8L516.2 650.6L523.3 647.2L530.5 651V662.4L528 674.6L524.2 686.8L524.8 686.5M454 566.1L454.9 573.7L461.2 569.5L459.1 557.7L464.5 548.9L467.9 532.9L463.3 520.3L452.8 514.9L450.6 506.9L453.6 495.1L416.2 494.3L408.7 470.8L414.5 470.3L414.1 461.5L410.3 455.6L409.5 443.9L398.1 438H386L378 432.1L364.5 428.3L357 420.7L335.1 417.4L313.7 399.7L315.4 386.3L312.9 378.7L315 364L289.4 367.4L278.9 374.9L261.6 382.9L257.4 388.8L247.3 389.2L232.6 387.6L250.3 419.9L246.1 426.6L245.2 440.5L244.8 457.3L237.3 467.4L240.6 475L236 481.7L244.4 498.5L232.2 520.3L241.9 534.2L244.4 548.9L254.5 557.3L248.2 577.1L258.7 600.2L266.2 628.3L279.8 625.6M524.8 686.5L528.4 675L530.9 662.8V651.5L523.8 647.7L516.6 651L509.5 650.2L506.9 642.2L505.3 623.3L501.5 617L488.5 611.5L480.5 615.7L459.9 612L461.2 584.2L455.3 572.9L454 566.1L435.9 555.6L417.9 555.2L383.9 561.1L374.6 579.2L374.2 590.1L367.3 615.1M435.9 555.6L417.9 555.2L383.9 561.1M367.3 615.1L402.8 648.1L418.7 651L442.7 666.6L462.8 674.6L465.8 683.8L446.4 715.7L466.2 721.6L488 725L503.6 721.6L521.2 705.7L524.6 687.2L524.8 686.5M367.3 615.1L367.1 615.7L363.7 611.1L341.4 610.3L333.9 626.7L322.5 612L296.9 606.9L280.5 625.4L279.8 625.6M225.5 256.4L207.9 255.6L205.3 258.5L189.4 262.3L167.1 275.8L165.8 285L160.8 291.7L162.9 302.2L151.1 308.1V316.5L146.1 320.3L154.1 338L165 350.2L160.8 358.6L173.8 359.8L181.4 370.3L198.6 370.7L214.6 359L213.3 389.2L222.1 391.3L233.1 388L249.9 419.9L245.7 426.6L244.8 440.5L244.4 457.3L236.8 467.4L240.2 475L235.6 481.7L244 498.5L231.8 520.3L226.8 530.8L216.7 535.9L196.9 524.1L195.2 515.7L156.6 495.6L121.3 473.7L106.2 461.5L98.2 445.1L101.6 439.2L84.8 413.2L65.4 376.6L47 337.1L39 328.3L32.7 313.6L17.6 300.6L3.7 292.6L10 283.8L0.8 264.8L6.6 251L22.2 238.8L24.7 246.8L19.2 251.4L19.7 258.5L27.6 256.9L35.6 259L43.6 269L54.5 261.1L58.3 248L70.5 230.8L94 223.2L115.4 202.7L121.3 190L118.8 175.3L123.8 173.7L136.9 182.9L143.2 192.1L152.4 197.2L163.7 217.8L178.4 220.3L189.4 215.3L196.5 218.6L208.3 216.9L223.4 226.2L210.8 246.4L216.7 246.8L225.5 256.4Z"/><path class="fs" d="M582.6 90.9L571.2 108.9L564.9 123.2L557.4 130.8L548.1 132.1L545.6 126.6L541 125.8L535.1 131.2L526.3 127L531.3 119L533 109.8L536.8 101.4L528.8 89.6L527.5 76.6L537.6 59.4L544.3 61.9L558.6 66.5L579.2 82.9L582.6 90.9Z"/></g>
+      <g class="regions__states" transform="translate(120 59)"><path d="M163.8 313.6L169.7 310L171.9 307.4L171.5 305.5H180.1L183.5 309.1L187 305.7L190.6 306.7L190.3 303.6L194.3 302.4L196.3 306.3L200.2 302.6L200.6 298L202.1 297.1L215.8 296.3V292L218 291.5L220 288.5L219.6 283.6L222.9 283.5L226 276.3L240.7 276.4L244.2 278.8L247.3 284.7L248.5 283.7L250.7 284.9L250.9 289.1L254 288.9L255.2 293.2L259.6 294.7L260.9 291.7L263.3 290.8L268 295.5L266.3 299L267 302.2L264.9 302.4L267.9 309.9L265.9 311.8L267.2 315.2L265.5 320.7L268.2 325.9L266.4 337.4L287.9 337.5L289.9 339.9L290.9 338.9L297.2 340.2L298.3 345.8L294.4 349.7L294.6 354.7L297.1 356.3L298.8 363L301.2 364.9L299.6 367.7L295.4 370.5L295.1 376.2L291.3 379.8L289.1 387.4L284.4 389.8L282.8 392.4L278.7 389.2L277.1 389.4L276.9 388.1L260.7 389.4L254.4 380.6L250.4 381.2L245.6 379L245.1 377.6L242.4 378.5L240.2 375.4L237.9 375L235.1 370.5L233.5 372L230.9 371.4L229.6 369.4L222.8 366.6L219.4 368.7L214 367.1L213 368.2L208.7 365.4L208.6 362.5L204.6 361.5V359.7L203.7 361.1L203.2 359.7L202.1 360.2L202.2 358.2L198.4 357.9L197.3 352.1L195.6 353L193.9 352.1L194.9 348.5L193.1 347.9L193.3 344.3L192 342.9L191.9 340.5L194.1 337.4L190.8 330L190.6 327.2L193.3 322L193.5 314.3L191.4 311.1L190.3 310.7L188.2 314.3L184.1 312L183.5 313.2L176.5 313.1L171.5 315.4L163.8 313.6Z"/><path d="M215 44.1L212.9 39.8L209.3 38.2L202.8 30.2L203 27.9L207.7 31.7L215.4 31.1L219.2 36.3L221.3 34.7L224.8 35.7L224.7 33.4L228.4 37L230.1 35.5L229.7 34.2L234.1 34.7L233.7 37L236.5 38.2V39.9L238.9 41.7L241.4 39L243.2 40.1L243 33L246.8 33.4V31.5L248.7 30.1L254.8 32.2L258.1 30.1L259 31.7L262.9 28.3L266.2 28.6L267.1 25.5L271.6 24.4L270.8 22.8L277.3 23.2L278.9 19.5L282.1 18.4L285.2 15L282.6 9L288.2 9.8L294 8.4L296.8 11.8L297 14.6L296.2 19.5L293.5 23.4L299.2 23.9L302.9 25.9L302.1 30.1L304.3 31L303.6 32.3L306.2 34.9L303.2 39.8L299.2 42.6L300.5 43.7V46.7L297.6 52.3L297.4 62.2L298.8 66.9L302.1 68.6L301.5 76.2L303.6 77.4L302.8 79.2L305.6 79.7L311.3 86.6L317.9 88.1L318.3 109.5H296L288.9 125.1L290.7 129.5L283.7 132.9L282 132.3L278.8 126L272.9 124.9L266.4 130.8L266.6 136.3L264.9 141.2L267.9 146.8L265.4 144.2L259.7 143.1L257.3 137.9L247.7 130.3L248.1 128.5L249.7 129.5L252 127.9L251.6 125.2L254 121.5L249.3 112.9L248.9 107L247.2 104.5L248.4 92.8L246.9 92L245.2 85.7L241.9 82.6L243.9 75.4L237.7 74L235.4 70.8L231 70.2L230.1 65.4L222.8 66.3L217.4 64.1L219 59.7L213.9 51.7L213.5 45.7L215 44.1Z"/><path d="M27 258.9L49.4 269.3L94.1 279.7L125 296.7L167.2 316.2L162.3 319.1L159.7 322.7L152 325L146.7 329.6L146.1 331.9L143.1 330.4L139.1 331.1L135.8 336.9L129.8 339.9L126.4 340.7L124.9 337.5L112.7 336.2L106.9 337.3L102.2 336.2L95.2 339.1L90.9 336.5L89.2 337.7V313.8L91.1 311.9L89.6 308.4L91.7 305.8L89.3 306.4L77.7 316.8L58.3 317.5L59.4 313.4L57 312.4L56.7 308.2L47.7 305.5H38.5L42.8 301.2L43.8 296.9L40.3 291.3L37.1 289.5L36.7 286.5L32.2 283.9L30.4 277.3L27.5 274.9L29.3 272.3L23.4 268.1L24.7 266.1L23.9 263.6L25.7 264.4L29 262.8L27 258.9Z"/><path d="M27 258.9L30.2 251.8L40 246.5L38 237L43.4 229.4L45.4 219L50 217.1L55 212.2L59.8 210.5L64.5 206.3L69.7 205.4L70 206.6L71.8 204.9L75.7 205.1L76.3 203.7H82.8L86.3 199.1L94.9 198.9L95.5 201.8L97.4 203.3L99.2 201.3L100.5 203L102.1 201.9L113.1 137.3L108.6 130L109.8 127.7L109 125.2L100.2 118.5L100.5 103.4L105 103.2L107.5 101.2L109 102L111.5 99.8L113.9 102.4L118.7 101.6L117.2 100L118.3 97L115.6 93.2L104.3 92.8V80L110 78.5L113.2 79.8L137.4 79.7L135.2 77.7L136.8 74.6L141.6 77.7L144.7 73.6L147.9 73.8L152.4 69.3L154.5 76.8L156.9 77.3L158.1 79.7L158.2 91.2L162.7 89.8L173.3 99.4H177.7L181.8 95.8L187.7 94.4L189.4 96.8L187.5 100.1L188.4 101.6L190.4 100.8L192.6 95.8L195.5 96.1L197.1 91.3L198.7 92.2L202.8 88.1L204.5 89.7L210.9 83.8L211.8 84.4L210.7 86.5L211.9 87.2L212.5 85.3L216.4 82.6L217.4 75.7L219.1 74.4L225.1 74L226 72.1L229.6 71.7L230.9 70L235.4 70.7L237.7 74L243.9 75.4L241.9 82.6L245.2 85.7L248.9 95L247.2 104.5L248.9 107L249.3 112.9L254 121.5L251.6 125.2L252 127.9L249.7 129.5L248.1 128.5L247.9 130.7L257.3 137.9L259.7 143.1L265.4 144.2L267.9 146.8L264.9 141.2L266.6 136.3L266.5 130.8L273 124.9L278.8 126L282 132.3L283.7 132.9L290.7 129.5L288.9 125.1L296 109.5H318.3L318.7 121.7L321.6 123.7L322 128.5L327.3 132.7L327.5 135.6L329.5 138L332.6 139.7L335.4 137.2L336.6 143.2L347.6 149.8L352.2 149.6L354.8 153.6L360.6 155.9L359.8 158.7L361.6 159.6L373 155.9L365.8 163.9L367 164.6L330.7 245.8L326.4 250.5L327.3 254.8L331.7 259.3L333.2 263.9L331.9 269.2L328.3 273.6L330.3 279.5L327.2 291.2L329.5 291.5L327.9 292.9L265.4 293.1L263.3 290.8L260.9 291.7L260.4 294.1L258 294.7L257 293.1L255.2 293.2L254 288.9L250.9 289.1L250.7 284.9L248.5 283.7L247.3 284.7L244.2 278.8L240.7 276.4L226 276.3L222.9 283.5L219.6 283.6L220 288.5L218 291.5L215.8 292L215.6 296.4L202.1 297.1L198 305.4L195.3 305.9L194.1 302.4L190.3 303.6L190.6 306.7L186.7 305.9L183.5 309.1L180.1 305.5H171.5L171.9 307.4L169.7 310L163.8 313.6L125 296.7L94.1 279.7L49.4 269.3L27 258.9Z"/><path d="M397 65.4L400.6 65.1L401.1 67.7L410.3 70.6L415 69.4L418.3 66.6L418.9 67.9L422.7 69L427 67L429.1 68.9L428 70.5H435.3L442.2 63.8L446.2 51.1L454.6 38.1L460 32.9L462.5 24.8L467.7 29.8L469.2 34.9L471.1 35.9L470.9 46.1L478.4 71.4L483.5 70.2L487.5 78.2L493.8 80.4L493.3 94.6L490.3 100.5L483.6 102.6L479.1 111.1L468.4 117.2L459.2 130.8L458.8 136.4L456.8 138.3L453.4 137.5L451.6 139.9L450.7 138L444.6 135.9L445.1 132.5L442.5 132.1L442.9 126.7H440.5L439.6 120.9L434.8 117.6L430.2 107L431.5 100.9L425.5 96L425.2 89.6L423 90.2V87.6L420.7 87.7L419.5 85.7L416.9 86.6L413.8 84L412.2 84.6L411.4 81.8L408 79.6L399.4 78.8L398.1 73L399.1 70.1L397 65.4Z"/><path d="M477.6 346.6L480.2 339.1L480.3 330.8L484 324.7L484.5 320.2L490.4 308.3L491.2 303.4L497.1 295.2L500.1 293.9L507.6 280.4L508.7 272.9L504.2 268.1L508.2 261.1L507.5 255.4L511.3 252.2L518.2 249.8L519.3 245.6L521.4 243.4L523.8 244L522.8 240L525.5 238.5L524.6 236.8L526.7 235.3L525.4 231.4L527.8 230.5L528.6 228.4L523.7 224.1L519.4 224.6L516.5 223.2L519.3 223L520.6 220.2L524.1 219.5L527.8 221.4H533.5L534.6 224L541.1 226.8L543.3 241.4L540.1 256.9L536.2 260.8L538 262.8L541.1 262.7L541.3 264.1L539.2 265.6L540.9 265.5L550 278L558.4 274.8L561.2 278.3L559.7 283.3L554.6 284.9L552.3 288.9L552.5 294.1L550.9 294.7L549.4 298.4L552.3 298.6L555.4 305.5L557.2 305.1L559.4 307L557.6 312L560.7 313.9L563.1 320.8L569.7 321L570.2 322.7L574.4 322.8L576.2 320.8L573.7 326.3L566.1 330.6L564.8 335.8L558.3 343.5L561 348.2L568.7 350.3L564.1 350.5L562.9 355.3L566.9 356.2L562.6 358.5L563.3 364.7L565.3 367.9L567.3 367.8L564.8 369.8L564.4 377.3L568.1 376.6L563.2 378.1L562.2 374.6L561.5 377.7L555.7 377.6L549 382L542.5 384.1L538.4 380.4L537.5 387.7L534.7 384.6H531.9L530.2 383L527.9 384.5L528.3 381.3L522.6 384.2L521.3 380.9L519.8 384.6L518.8 378.5L516.9 378.1L514.7 374.4L512.1 377.4L509.4 374L504.7 380.4L504.4 383.8L493.8 377.6L486.4 375L486.3 371.8L489.3 365.9L484.9 369L482.2 375.4L479.9 374.5L478.3 370.3L480 366.6L478.7 362.1L479.6 355.7L478.1 352.7L479.2 349.7L478 349.4L477.6 346.6Z"/><path class="regions__uf" data-uf="mt" d="M264.9 302.8L267 302.2L266.3 299L268 295.5L265.8 293.1L327.9 292.9L329.5 291.5L327.2 291.2L330.3 279.5L328.3 273.6L331.9 269.2L333.2 263.7L336.4 267.5L339.1 276.4L342.7 281.2L341.9 285.4L343.8 292.3L351.5 295.6L354.1 298.4L354.7 301.5L358.9 302.2L360 305.4L487.7 314.2L480.3 330.8L480.2 339.1L477.6 346.6L478 349.4L479.2 349.7L478 352.6L479.6 355.7L478.7 362.1L480 366.6L478.3 370.3L479.9 374.5L482.3 376L480.2 379.6L480.3 384.5L475.1 393.2L475.9 400L474.2 400.8L473 404.6L473.3 409.2L471 417.1L467.9 419.4L466 418.3L462.5 419.9L459.9 422.4L458.9 428.7L455.4 435.5L448.1 436.8L446.6 440.6L442.8 441.9L442.4 444.4L439.8 444.9L439.6 447.1L441.3 448.4L440.6 450.3L438.6 451L437.7 454L433.2 456.6L432.4 460.7L429.2 465.4L428.7 473.4L432.1 480.4L419.9 479.9L414.9 477.9L416.8 473.5L419.8 472.7L419.7 463.9L412.9 469.5L412.4 471.9L407.5 472.7L405.7 470.2L402.6 468.8L397.9 471.6L391.9 472.6L384.3 469.1L381.9 466.2L376 465L372.7 462.7L366.2 466L360.5 465.6L354.5 474.2L346.6 477.6L341.9 473.8L341.1 470L338.1 468.4L335.8 469.8L328.1 463.1L326.5 454.2L329.3 448.9L329.6 444.4L327.3 445.6L293.4 444.4L292.1 428.4L285.7 420.9L291.9 420.8L291.4 411L287.1 402.4L289.3 398.2L287.5 394.4L282.8 392.1L289.1 387.4L291.3 379.8L295.1 376.2L295.4 370.5L299.6 367.7L301.2 364.9L298.8 363L297.1 356.3L294.6 354.7L294.4 349.7L298.2 346.2L298.3 344.5L297.2 340.2L290.9 338.9L289.9 339.9L287.9 337.5L266.5 337.4L268.2 325.9L265.5 320.7L267.2 315.2L265.9 311.8L267.9 309.9L264.9 302.8Z"/><path class="regions__uf" data-uf="go" d="M428.8 469.5L429.2 465.4L432.4 460.7L433.2 456.6L437.7 454L438.6 451L440.6 450.3L441.3 448.4L439.6 447.1L439.8 444.9L442.4 444.4L442.8 441.9L446.6 440.5L448.1 436.8L455.4 435.5L458.9 428.7L459.9 422.4L462.5 419.9L466 418.3L467.8 419.5L471 417.1L473.3 409.2L473 404.6L474.2 400.8L475.9 400L475.1 393.2L480.3 384.5L480.2 379.6L481.9 377.8L482.8 372.4L488.3 366.3L489.3 365.9L486.3 371.8L486.4 375L493.8 377.6L504.4 383.8L504.7 380.4L509.4 374L512.1 377.4L514.7 374.4L516.9 378.1L518.8 378.5L519.8 384.6L521.3 380.9L522.6 384.2L528.3 381.3L527.9 384.5L530.2 383L531.9 384.6H534.7L537.5 387.7L538.4 380.4L542.5 384.1L549 382L555.7 377.6L561.5 377.7L562.2 374.6L563.2 378.1L568.1 376.6L564.9 378.5L563.9 383.4L564.8 385.3L569.5 383.8L565.6 386.9V389.4L567.2 390.2L564.8 394.4L566.3 398.8L565.1 400.5L572.1 405.7L570 406.9L570.1 414.7L568.5 417.5L565.9 417.6L560.4 412.8L559.2 414.4L560.3 420L558 420.7L553.5 418.9L552.2 420L551.9 423.5L553.9 425.3L551.8 430.3L553.7 431.3L554.5 436.7L548 437.6L544.5 439.7L543.3 436.7L544.6 430.8L542.7 428.9H527.3L525.8 440.1L544.8 440L541.9 449.3L545.7 452.3L548.4 459L540.3 467.2L540.9 469.9H544.2L545.6 471.6L543.5 476.2L545.2 480.7L539.2 484.2L536.2 487.9L532 489.8L526.1 486.3L525.3 487.4L520.2 486.2L515.1 487.3L512.9 485.8L510.2 488.1L507.6 487.9L503.9 492.7L501.5 489.5L496.4 492.6L491.6 491.8L490.5 493.3L486.8 493.4L482.2 498.6L481.6 501.9L479 502.6L476.2 505.7L475.7 509.9L470.9 506.1L458.9 502.3L449.5 496.7L446.5 496.3L444.4 493.5L435.2 492.6L434.3 490.6L438.2 486.7L431.5 485.9L430.7 481.2L432.1 479.2L428.7 473.4L428.8 469.5Z"/><path d="M335.2 511L340.1 500.5L341.8 500.1L340.3 497.8L344.5 484.4L346.4 484.3L344.1 482.3L339.8 470.6L341.4 470.3L341.9 473.8L346.6 477.6L354.5 474.2L360.5 465.6L366.2 466L372.7 462.7L376 465L381.9 466.2L384.3 469.1L392 472.6L397.9 471.6L402.6 468.8L405.7 470.2L407.5 472.7L412.4 471.9L412.9 469.5L419.7 463.9L419.8 472.7L416.8 473.5L415 478L419.9 479.9L432.1 480.4L430.7 481.2L431.5 485.9L438.2 486.7L434.3 490.6L435.2 492.6L439 493.7L442.6 492.9L452.7 499.5L470.9 506.1L473.8 509.1L474.1 511.8H472.9L471.7 514.6L472.6 522.1L471.3 525.2L465.8 527.3L461.2 532.9L460.5 539L455.5 543.2L455.8 547.4L451 551.7L451.5 554.9L443.6 565.1L432.4 571.5L429.6 575.5L421.7 579.9L419.3 587.3L413.8 591.2L411.9 600.4L408.4 602.5L405.5 599.4L400.8 597.3L393.3 601.1L386.2 600.4L386 595.5L383.5 590.8L384.3 584.9L382.8 584L381.5 578.5L382.3 573.5L377.8 566.4L370.7 566.3L367.3 562.1L364.8 562.8L362.5 566L361.2 565.1L358.5 566.8L355.5 565.2L350.7 565.7L344.1 564.2L343.4 562.5L339.8 563.7L336 562.5L338.1 554.4L336.5 551L338.8 546.9L337.3 546.1L338.8 544.9L339.4 540L337.2 538.4L338.6 536.9L336.9 535.4L338.5 535.2L337.4 533.6L336.1 534.4L336 529L332.5 524.9L332.8 523.1L338.6 519.5L333.2 515.3L335.2 511Z"/><path class="regions__uf" data-uf="mg" d="M471.9 515.8L472.9 511.8H474.1L473.3 509.7H476.1L475 508.5L476.2 505.7L479 502.6L481.6 501.9L482.2 498.6L486.8 493.4L490.5 493.3L491.6 491.8L496.4 492.6L501.5 489.5L503.9 492.7L507.6 487.9L510.1 488.1L512.9 485.8L515.1 487.3L520.2 486.2L525.3 487.4L526.1 486.3L532 489.8L544.9 481.1L543.5 476.2L545.6 471.6L544.2 469.9H540.9L540.3 467.2L548.4 459L546 452.7L542.7 450.7L541.9 448.6L544.4 444.1L544.9 439.3L554.5 436.7L553.7 431.3L551.8 430.3L553.9 425.3L551.9 423.5L552.2 420L553.5 418.9L558 420.7L560.3 420L559.2 414.4L560.4 412.8L564 415.1L564.7 417.3L570.2 416.8L570.8 419.6L568 422.7L568.8 424.1L571.2 421.6L575.6 421.2L578.7 417.7L581 417.9L585.8 413.6L588.2 413.7L598.8 405.2L605.1 403.2L609.6 404L613.6 405.4L611.6 411.7L618.5 415.1L625.4 411.7L630.1 412.9L641.5 420.8L645.1 420.5L646.5 422.5L652.4 420.8L661 428.8L661.5 433.9L665.2 434.4L668.7 431.9L669.9 432.8L671.6 431.9L672.5 433.2L673.9 432.3L676.5 435.1L678.5 434L680.2 435.5L683 435.1L690.2 440.9L689.2 444.8L685.7 447.6L684.5 450.8L682 451.2L680.8 455L682.5 455.4L682.1 457.4L678 457L676.4 460.6L676.9 465.1L675.3 467.5L683.4 474.6L683.1 479.2L677.4 477.4L674.7 479.9L670.3 479L672.5 482.7L670.1 481.8L667.5 482.7L665 485.8L664.4 488.4L667.6 488.9L667 492.5L669.1 493.5L669.6 496.1L663.5 495.8L663.2 496.9L667.6 499.3L666.7 500.9L669.1 502.7L669.9 506.1L668.9 509.4L667.1 509.8L667.4 511.4L664.7 513.4L664.4 517.8L662 519L660.6 523.9L653.2 524.4L651.4 526.8L652.2 533.2L648.9 539L645.5 539.8L646.9 541.2L644.4 544L643.5 550.4L641.2 552.9L643.2 554.9L628 562.4L626.2 562.9L626.4 561.3L624.1 560.8L613.8 562L604.6 566.1L600.9 565.7L596.5 568.4L588 570.4L582.2 573.9L580.6 572.7L576.7 573.9L575.8 572.4L576.4 573.9L573.8 575.3L576 576L574.5 578L572.5 578.4L572.1 577.2L567.6 579.3L567.5 578L563.6 578.9L563.7 576L561 574.8L562.7 574.1L562.3 571.6L557.2 569.1L556.2 566.9L558.6 563.5L556.2 562.1L558.3 561L556.8 557.3L560.2 552.8V549.4L558.3 549.3L557.6 547.7L550.5 548.8L548 540L546.1 538.1L548.9 533.2L548 530.9L545 529.3L545.6 523.3L542.8 521.8L541.6 519.3L538.3 521.1L536.9 519.7L534 519.9L533.2 522.6L531.5 520.9L529.4 523.1L526.5 520.7V523L515.1 523.4L513.6 529L512.3 528.1L511.9 523.4L507.1 526.2L505.6 522.2L506.7 519.4L502.7 519.7L500.9 518.2L494.2 519L485.2 517.4L483 515.7L472.6 521.8L471.9 515.8Z"/><path d="M402.2 630.4L405.6 624.7L405 622.3L408.9 608.4L407.2 604L411.9 600.4L413.8 591.2L419.3 587.3L421.7 579.9L434 572.3L439.3 573.3L441.7 572.1L443.3 573.5L448.2 573.1L448.7 574.3L450.9 571.1L458.5 574.3L467.2 574.1L474.7 576.8L477.7 580.1L479.1 578.8L487.5 580L492.8 579.1L493.8 582L498.5 584.3L500.6 589.6L499.4 591.3L501 595.2L499.9 598.5L507.8 608.2L505.6 614.7L519.8 614.8L521.4 616.2L520.1 618.3L520.2 623L523.2 621.1L524.7 622.8L526.3 621L528.2 624.4L527.5 625.5L530.7 625.9L522.6 634.7L519.4 641.4L508.3 641.8L500.9 646.6L493.3 641.9L488.8 642.2L488.5 643.3L487.2 642.3L485.6 644.5L481 641.8L478 646.7L474.3 647.5L471 646.3L467.8 648.3L466.8 650.3L468.1 654.2L464.5 656.2L462.7 653.5L455.5 653.9L449.4 650.7L441.4 650.2L438.6 648.6L431.7 649.7L428 646.7L422.7 647.7L417.2 641.1L416.1 634L414.9 634.6L413.6 632.8L412.1 634L411.9 631.5L410 632.4L410.7 633.2L406.4 633.6L405.5 635.5L402.4 633.5L402.2 630.4Z"/><path d="M349 722.3L349.6 719.3L353.5 717.6L361.2 709.8L363.3 704.9L366.7 704.1L369.1 698.4L374.8 694.4L374.7 692.5L377.2 691.8L377.4 689.6L380.8 690.9L381.3 688.9L379.3 687.2L382.5 684.6L383.6 685.6L385.7 684.2L390.6 679.3L393.8 679.4L392.7 678L395.7 677.7L398.1 672.7L400.7 673.7L402.6 671.1L403.6 672.2L405.9 670.2L408.8 670.9L410.7 667.1L412.5 668.1L416.4 664.6L421.1 666.5L423.9 666.1L423.7 664.7L426.3 663.8L427.8 664.6L427.5 666.3L432.1 665.1L433.1 663.7L434 666.5L434.3 665.3L436.4 665.4L439.6 667.7L444.6 666.3L445.1 667.9L447.3 668.5L448.1 667.1L448.7 668.7L449.8 667.6L454 669.7L453 670.2L455.2 672.5L460.4 671.9L461.5 673.8L463.1 673.3L464.1 675.3L465.3 674.7L468 677.8L471 678.9L479.9 690.2L485.3 691.7L487.3 690.9L489.1 692.4L489.7 690.9L490.2 692.1L496.8 691.6L498.2 694.8H496.1L494.4 697.4L493.6 696.8L493.7 702.1L492 704L493.3 703.7L492.9 704.9L490.2 705.8V707.3L489.2 706.6L490.9 709.4L489.9 707.7L492.9 706.5L497.8 709.2L491.3 719.1L484.9 734.1L474.9 747.9L449.4 767.6L440.1 786.9L425.8 798.9L423.1 797.5L423.4 786.7L432.1 778.3L422.1 772.4L419.4 765.4L414.5 761.6L412 761.9L405.1 756.3L402.6 752.3L397.7 752L394.3 748.4L393 749.7L389.7 748.3L387.6 743.9L383.2 739.7L377.5 744.5L374.7 744.7L374.4 738.7L359.2 724.9L354 724.5L351.1 728.7L344.6 728.4L342.7 726.7L349 722.3Z"/><path class="regions__uf" data-uf="ba" d="M558.4 343.9L564.8 335.8L566.1 330.6L573.7 326.3L576.2 322.8L575.7 320.6L578.1 319.6L582.1 326.4L581.4 330.2L585.6 334.3L591.2 336.3L598.1 330.2L602.9 328.6L606.9 330.3L609 325.6L611 326L613.8 319.5L615.9 318L615.1 315.5L616.1 314.2L613.6 312.7L612.3 308.3L619.9 302.4L623.3 305.8L626.6 304.7L629.4 305.5L629.9 307.6L633.5 309.6L634.5 307.9L638.8 307.2L642.3 303.6L651.7 302.2L653.8 297.5L657.4 296.4L660.6 291.2H665.8L667.4 293.9H669.6L671.5 298.8L674.5 300.4L672.4 306.4L675.3 307L681 304.3L682.7 298.3L685 299.4L688.3 298.2L690 295.8L689.6 293.7L693.6 293.1V290.3L699.6 287.7L701.6 288.4L702.6 291.3L711 292.9L714.1 296.9L715.9 293.6L717.5 294.4L716.4 296.1L717.8 297.6L720.4 296.9L722.7 305.6L726.7 307.2V315.8L730 317.5L731.8 324.2L729.4 325.6L730.2 331.5L726.7 333L722.5 331.8L722.1 336.1L724.5 338.1L725.2 340.9L727.2 341.7L727.1 345.7L730.2 348.2L736.1 348.9L739.5 346.9L725.7 370.9L719.9 377.3L716.8 378.5L714.6 376.9L713.7 379L708.1 383L709.3 391.3L707.2 393.3L708.5 397.3L705.8 413.7L709.9 436.3L706.8 444.1L702.9 462.7L704.5 473.2L701.8 477L695.7 481.2L694 486.7L683.1 479.2L683.4 474.6L675.3 467.5L676.9 465.1L676.4 460.6L678 457L682.1 457.4L682.5 455.4L680.8 455L682.2 450.7L684.5 450.8L690.3 441.6L689.2 439.1L684.2 437.2L683 435.1L680.2 435.5L678.5 434L676.5 435.1L671.6 431.9L670.3 432.8L668.7 431.9L665.2 434.4L661.5 433.9L661 428.8L652.4 420.8L646.5 422.5L645.1 420.5L641.5 420.8L630.1 412.9L625.4 411.7L618.5 415.1L611.6 411.7L613.5 405.3L605.1 403.2L598.5 405.3L588.2 413.7L585.8 413.6L575.6 421.2L571.2 421.6L568.5 423.9L568 422.7L570.9 418.7L569.3 415.5L570.8 409.5L570 406.9L572.1 405.7L565.1 400.5L566.3 398.8L565.1 397.4L565.2 392.2L567.2 390.2L565.6 389.4V386.9L569.5 383.8L564.8 385.3L563.9 383.4L564.9 378.5L568.1 376.6L564.4 377.3L564.8 369.8L567.3 367.8L565.3 367.9L563.3 364.7L562.6 358.5L566.9 356.2L562.9 355.3L564.1 350.5L568.7 350.3L561 348.2L558.4 343.9Z"/><path d="M571.3 322.7L574.5 306.4L572.4 304.2L570.4 295.8L574.9 289.2L580.9 270.3L591.2 266.3L593.5 264L596 264.7L599.6 260.4L603.4 259.1L608.3 252L615.1 250.5L620 253.6L629.9 250.6L632.2 243.2L627.4 237.4L627 228.6L632.3 223.2L632.9 219.8L629.9 211.8L631.8 205.5L629.7 203.7L629.3 200.2L634.3 194.1L635.1 189.5L638.7 184.6L644.5 184.5L646.3 180.8L649.7 179.4L652.5 174.8L651 173.1L652.1 170.3L656.5 173.6L661.7 174L663 177.4L659.8 183.1L662.2 185.5L660.7 187.1L661.3 189.3L663.4 190.1L662.2 192.3L663.8 194.6L663 196.6H665.6L666.3 199.3L663.2 207.4L664.6 209.4L663.1 213.4L665.5 217.1L669.5 219.8L669.9 237.4L672.3 242.6L673.2 249.6L680.4 252.6L676.8 264.7L673.6 266.3L674.9 268.8L674.4 272.1L677 274L675.8 280L669.5 286L668 285.1L663.8 290L660.6 291.2L657.4 296.4L653.8 297.5L651.7 302.2L642.3 303.6L638.8 307.2L634.5 307.9L632.7 309.8L629.4 305.5L626.6 304.7L623.3 305.8L619.9 302.4L613.9 306.2L612.4 310.2L616.1 314.2L615.1 315.5L615.9 318L613.8 319.5L611 326L609 325.6L606.8 330.3L602.9 328.6L598.1 330.2L591.2 336.3L582.8 332.3L581.4 330.2L581.5 325L578.2 319.6L574.4 322.8L571.3 322.7Z"/><path d="M659.9 182.7L663 177.4L661.6 174.6L663 173.2H671.1L677.8 171.2L688.7 172.7L702.1 180L713.8 189.4L717.2 189.8L724.3 198.9L731.2 203.9L733.7 207.7L740.6 210.9L741.1 212.9L733.7 214.6L728.8 225.8L725.1 229.7L725.7 230.9L723.5 235.3L720.7 238.1H717.9L715.4 242L714.8 244.2L716.6 244.6L714 248.1L714.6 252.5L711.7 254.8V256.5L713.5 257.6L713.3 260.5L716.2 262.7L713.8 268.1L708.2 272L707.8 273.7L705.3 274L704.5 271.3L701 270.1L700.9 267.6L694.1 262.9L682.7 265.5L681.3 264.3L676.8 264.7L680.4 252.6L673.7 250.1L672.1 247L672.3 242.6L669.9 237.4L669.5 219.8L665.5 217.1L663.1 213.4L664.6 209.4L663.2 207.4L666.3 199.3L665.6 196.6H663L663.8 194.6L662.2 192.3L663.4 190.1L661.2 189.3L660.7 187.1L662.2 185.5L659.9 182.7Z"/><path d="M715.4 242.1L717.9 238.1H720.7L723.5 235.3L725.7 230.9L725.1 229.7L728.8 225.8L733.7 214.6L741.3 212.7L743 214.7L747 214.5L752.3 217.9L766.7 217L775.7 219.3L780.1 225.8L785.8 246.2L782 247.7L772.4 245.4L766.9 246.4L764.5 244.6L760.9 245.3L759.7 242.1L758 242.4L755.3 245.4L757.2 249L755.4 248.5L755.8 252.9L751.7 256.2L751.5 253.3L749.3 251.2L747 252.4L746.2 250.8L741.6 253L740.6 250.5L736.7 250.8V247.6L738.5 246.8L739 242.9L743 239.8L742.8 237.3L732.2 240L731.4 242.2L724.4 246.9L721 246.6L717.1 244.5L717.6 243L715.4 243.4V242.1Z"/><path class="regions__uf" data-uf="al" d="M722 303.9L727.1 300.2L731.3 294.3L732.5 297.1L736.6 296.6L741.6 302L744.6 302.3L747.1 305L748.7 302.7L753.9 304.2L757.2 301.5L761.3 300.7L760.5 299.2L763.5 297.5L763.3 296.3L767.8 294.3L769.9 294.1L770.7 295.5L776.3 293.5L782.2 295.2L778.4 302.4L760.4 323L758.1 327.6L756.6 325.6L754.6 325.9L753.5 322.6L751.6 322.8L747.9 320.3L746.8 317.2L730.8 310.2L722.8 305.8L722 303.9Z"/><path d="M722 333.5L723.1 331.6L726.7 333L730.2 331.5L729.4 325.6L731.8 324.2L730 317.5L726.7 315.8L726.5 307.6L746.8 317.2L747.9 320.3L751.6 322.8L753.5 322.6L754.6 325.9L756.6 325.6L758 327.5L749.9 331.8L739.8 346.7L736.1 348.9L732.5 349.1L727.1 345.7L727.2 341.7L725.2 340.9L722 333.5Z"/><path d="M525.7 435.6L527.3 433.9V428.9H542.7L544.6 430.8L543.3 436.7L544.8 440L525.8 440.1L525.7 435.6Z"/><path d="M661 291.2L663.8 290L668 285.1L669.5 286L675.8 280L677 274L674.4 272.1L674.9 268.8L673.6 266.3L676.8 264.7L681.3 264.3L682.7 265.5L694.2 262.9L700.9 267.6L701.1 270.1L704.5 271.3L705.3 274L707.8 273.7L708.2 272L712.6 269.2L715 272L719.6 270.4L721.2 273.6L723.5 272.4L725.2 273.5L729.4 269.9L731.4 270.3L736.6 264L741.6 262.3L746.4 266.4L742.8 268.4L743.2 272.4L739.3 276.4L742.4 276.1L743 280.3L746.3 283.1L753.5 279.2L753.7 275.9L757 275.2L757.4 273.2L760.9 273.5L761.5 272.1L765.8 273.2L775.2 269.7L775.9 265.7L783.8 264.7L789 269.1L788.5 277.1L782.2 295.5L776.3 293.5L770.7 295.5L769.9 294.1L767.8 294.3L763.3 296.3L763.5 297.5L760.5 299.2L761.3 300.7L757.2 301.5L753.9 304.2L748.7 302.7L747.1 305L744.6 302.3L741.6 302L736.6 296.6L732.5 297.1L731.3 294.3L727.1 300.2L722 303.9L720.8 297.6L717.2 297.2L716.7 293.8H715.5L714.1 296.9L711 292.9L702.6 291.3L701.6 288.4L699.6 287.7L693.6 290.3V293.1L689.6 293.8L690 295.8L688.3 298.2L685 299.4L682.7 298.3L681 304.3L675.3 307L672.4 306.4L674.5 300.4L671.5 298.8L669.6 293.9H667.4L665.8 291.2H661Z"/><g><path class="nf" d="M516.5 223.2L535.4 207.7L538.8 207.1L543.5 200.9L544.4 197L549 192.9L551.9 183.1L554.5 181.9L557.6 175.2L557 173.2L559.1 172.3L557.1 169.8L562.2 166L561.9 160.2L564.8 158.4L566.3 151.9L564.3 151.4L564.1 150L567.3 148.7L566.8 144.7L568.3 141.7L567.1 140.7L570.5 136L571.3 139.9L573.4 136L573 138.1L572 139.9L573.3 139.3L573 140.8L574 138.4L574.6 140.7V139.6L575.8 139.7L577.6 139.2L578.5 140.3L578.6 142.2L579.5 140.4L578.7 142.7L580.1 140.9L579.7 143.3L581.8 140.9L580.5 146L583.6 141.5L584.2 143.6L582.1 146.6L584 145.1L581.9 149.4L582.7 148.7L583 150L583.6 147.3L585 147.6L586.8 144.4L587.8 146.2V142.4L588.3 145.6L591.3 145.3L593.5 143.5L591.7 147.3L593.3 146.7L593.7 148.4L595.7 146.3L595.1 147.6L596.1 146.4L596.8 148.2H594.7L594 150.3L595.7 150L592.8 151.9L597.8 150.2L597 151.9L597.8 150.7L597.7 152.3L597.9 152.3L599 152L597.6 153.4L599.8 154.2L599.6 158.2L601.7 159.6L602.5 162.2L601.3 163.6L603 165.5L609 163.4L607.1 164.8L610.2 165.1L609.8 167L612.2 163.2L614.3 162.8L616.9 159.8L619.3 162.8L621.5 161.9L625.3 162.8L639.1 169.8L644.1 168.8L647.5 169.2L648 170.7L652 169.9L651 173.1L652.5 174.8L649.7 179.4L646.3 180.8L644.5 184.5L638.7 184.6L635.1 189.5L634.3 194.1L629.1 200.6L629.7 203.7L631.8 205.5L629.9 211.8L632.9 219.8L632.3 223.2L627 228.6L627.4 237.4L632.2 243.2L630.5 250L628.9 251.7L620 253.6L615.1 250.5L608.3 252L603.4 259.1L599.6 260.4L596 264.7L593.5 264L591.2 266.3L580.9 270.3L574.9 289.2L570.4 295.7L572.4 304.2L574.5 306.4L571.3 322.7L569.7 321L563.1 320.8L560.7 313.9L557.6 312L559.4 307L557.2 305.1L555.4 305.5L552.3 298.6L549.4 298.4L550.9 294.7L552.5 294.1L552.3 288.9L554.6 284.9L560.4 282.4L560.7 276.5L558 274.8L550 278L540.9 265.5L539.2 265.6L541.3 264.1L541.1 262.7L538 262.8L536.2 260.8L540.1 256.9L543.3 242.1L541.1 226.8L534.6 224L532.6 221L527.8 221.4L524.1 219.5L520.6 220.2L519.3 223L516.5 223.2Z"/><path class="ns" d="M597.8 152.3L597.9 152.3M598.2 151.2L597.9 152.3M597.9 152.3L597.7 152.3L597.8 150.7L597 151.9L597.8 150.2L592.8 151.9L595.7 150L594 150.3L594.7 148.2H596.8L596.1 146.4L595.1 147.6L595.7 146.3L593.7 148.4L593.3 146.7L591.7 147.3L593.5 143.5L591.3 145.3L588.3 145.6L587.8 142.4V146.2L586.8 144.4L585 147.6L583.6 147.3L583 150L582.7 148.7L581.9 149.4L584 145.1L582.1 146.6L584.2 143.6L583.6 141.5L580.5 146L581.8 140.9L579.7 143.3L580.1 140.9L578.7 142.7L579.5 140.4L578.6 142.2L578.5 140.3L577.6 139.2L575.8 139.7L574.6 139.6V140.7L574 138.4L573 140.8L573.3 139.3L572 139.9L573 138.1L573.4 136L571.3 139.9L570.5 136L567.1 140.7L568.3 141.7L566.8 144.7L567.3 148.7L564.1 150L564.3 151.4L566.3 151.9L564.8 158.4L561.9 160.2L562.2 166L557.1 169.8L559.1 172.3L557 173.2L557.6 175.2L554.5 181.9L551.9 183.1L549 192.9L544.4 197L543.5 200.9L538.8 207.1L535.4 207.7L516.5 223.2L519.3 223L520.6 220.2L524.1 219.5L527.8 221.4L532.6 221L534.6 224L541.1 226.8L543.3 242.1L540.1 256.9L536.2 260.8L538 262.8L541.1 262.7L541.3 264.1L539.2 265.6L540.9 265.5L550 278L558 274.8L560.7 276.5L560.4 282.4L554.6 284.9L552.3 288.9L552.5 294.1L550.9 294.7L549.4 298.4L552.3 298.6L555.4 305.5L557.2 305.1L559.4 307L557.6 312L560.7 313.9L563.1 320.8L569.7 321L571.3 322.7L574.5 306.4L572.4 304.2L570.4 295.7L574.9 289.2L580.9 270.3L591.2 266.3L593.5 264L596 264.7L599.6 260.4L603.4 259.1L608.3 252L615.1 250.5L620 253.6L628.9 251.7L630.5 250L632.2 243.2L627.4 237.4L627 228.6L632.3 223.2L632.9 219.8L629.9 211.8L631.8 205.5L629.7 203.7L629.1 200.6L634.3 194.1L635.1 189.5L638.7 184.6L644.5 184.5L646.3 180.8L649.7 179.4L652.5 174.8L651 173.1L652 169.9L648 170.7L647.5 169.2L644.1 168.8L639.1 169.8L625.3 162.8L621.5 161.9L619.3 162.8L616.9 159.8L614.3 162.8L612.2 163.2L609.8 167L610.2 165.1L607.1 164.8L609 163.4L603 165.5L601.3 163.6L602.5 162.2L601.7 159.6L599.6 158.2L599.8 154.2L597.6 153.4L599 152L597.9 152.3Z"/></g><g class="regions__uf" data-uf="pa"><path class="nf" d="M318.3 89.8L319.8 91L322 88.5L326.1 89L325.9 85.2L328.3 85L329.5 82.4L335.7 84.4L336 81.2L340.2 79.7L344.6 80.5L346.8 76.1L349.4 74.4L350.8 75.6L353.6 73.7L355.1 76L359.4 77.3L360.8 75.7L366.1 75.2L375.8 77.4L376.8 73.4L372.2 68.9L373.2 66.6L374.3 67.6L375.4 63.5L380.4 66.1L386.9 65.8L388.2 63.8L394.3 62.2L399.1 70.1L398.1 73L399.4 78.8L408 79.6L411.4 81.8L412.2 84.6L413.8 84L416.9 86.6L419.5 85.7L420.7 87.7L423 87.6V90.2L425.2 89.6L425.5 96L431.5 100.9L430.2 107L434.8 117.6L439.6 120.9L440.5 126.7H442.9L442.5 132.1L445.1 132.5L444.6 135.9L450.7 138L451 139.6L453.4 137.5L456.8 138.3L458.8 136.4L459.2 130.8L468.4 117.2L479.1 111.1L483.6 102.6L488.3 100.5H490.2L491 102.2L490.9 108L498.5 107.3L503.9 114.5L513.1 119.3L523.2 120L523.5 122.3L522 124.9L531.2 129.1L533.2 126L534.4 128.5L534.8 126.1L535.8 127.7L536.9 125.6L538.5 128.9L539.9 126.7L541.6 130.3L541.5 126.9L542.9 128.1L544.5 126.8L546.6 127.7L546 129.1L547.7 128.4L547.4 130.5L548.6 128.4L549.6 131.1L551.5 129.1L552.1 132.5L553.4 129.7L553.7 132.3L554.3 131.6L554.9 133.1L555.4 131.3L555.8 133.5L557.8 130.8L558.6 132.1L557.1 134.5H559L559.5 133.1L559.8 134.7L560.3 132.7L562 132.1L560.6 134.5L561.9 136.4L562.2 134.9L562.9 136.1L563.6 134.9L564.3 136.8L565.1 133.3L566.5 132.9L564.9 138.5L566.9 134.9V138.1L568.9 135.5L567.1 140.7L568.3 141.7L566.8 144.7L567.3 148.7L564 150.6L566.3 151.9L564.8 158.4L561.9 160.2L562.2 166L557.1 169.8L559.1 172.3L557 173.2L557.6 175.2L554.5 181.9L551.9 183.1L549 192.9L544.4 197L543.5 200.9L538.8 207.1L535.4 207.7L516.5 223.2L519.4 224.6L523.7 224.1L528.6 228.4L527.8 230.5L525.4 231.4L526.7 235.3L524.6 236.8L525.5 238.5L522.8 240L523.8 244L521.4 243.4L519.3 245.6L518.2 249.8L511.3 252.2L507.5 255.4L508.2 261.1L504.2 268.1L508.7 272.9L507.6 280.4L500.1 293.9L497.1 295.2L491.2 303.4L487.7 314.2L360 305.4L358.9 302.2L354.7 301.5L354.1 298.4L351.5 295.6L343.8 292.3L341.9 285.3L342.7 281.2L339.1 276.4L337.8 270.4L332.5 263.1L331.7 259.3L327.3 254.8L326.4 250.5L330.7 245.7L367 164.6L365.8 163.9L373 155.9L361.6 159.6L359.8 158.7L360.6 155.9L354.8 153.6L352.2 149.6L347.6 149.8L336.6 143.2L335.4 137.2L332.6 139.7L327.5 135.6L327.3 132.7L322 128.5L321.6 123.7L318.7 121.7L318.3 89.8Z"/><path class="ns" d="M562.6 134L561.8 134.8M318.3 89.8L319.8 91L322 88.5L326.1 89L325.9 85.2L328.3 85L329.5 82.4L335.7 84.4L336 81.2L340.2 79.7L344.6 80.5L346.8 76.1L349.4 74.4L350.8 75.6L353.6 73.7L355.1 76L359.4 77.3L360.8 75.7L366.1 75.2L375.8 77.4L376.8 73.4L372.2 68.9L373.2 66.6L374.3 67.6L375.4 63.5L380.4 66.1L386.9 65.8L388.2 63.8L394.3 62.2L399.1 70.1L398.1 73L399.4 78.8L408 79.6L411.4 81.8L412.2 84.6L413.8 84L416.9 86.6L419.5 85.7L420.7 87.7L423 87.6V90.2L425.2 89.6L425.5 96L431.5 100.9L430.2 107L434.8 117.6L439.6 120.9L440.5 126.7H442.9L442.5 132.1L445.1 132.5L444.6 135.9L450.7 138L451 139.6L453.4 137.5L456.8 138.3L458.8 136.4L459.2 130.8L468.4 117.2L479.1 111.1L483.6 102.6L488.3 100.5H490.2L491 102.2L490.9 108L498.5 107.3L503.9 114.5L513.1 119.3L523.2 120L523.5 122.3L522 124.9L531.2 129.1L533.2 126L534.4 128.5L534.8 126.1L535.8 127.7L536.9 125.6L538.5 128.9L539.9 126.7L541.6 130.3L541.5 126.9L542.9 128.1L544.5 126.8L546.6 127.7L546 129.1L547.7 128.4L547.4 130.5L548.6 128.4L549.6 131.1L551.5 129.1L552.1 132.5L553.4 129.7L553.7 132.3L554.3 131.6L554.9 133.1L555.4 131.3L555.8 133.5L557.8 130.8L558.6 132.1L557.1 134.5H559L559.5 133.1L559.8 134.7L560.3 132.7L562 132.1L560.6 134.5L561.9 136.4L562.2 134.9L562.9 136.1L563.6 134.9L564.3 136.8L565.1 133.3L566.5 132.9L564.9 138.5L566.9 134.9V138.1L568.9 135.5L567.1 140.7L568.3 141.7L566.8 144.7L567.3 148.7L564 150.6L566.3 151.9L564.8 158.4L561.9 160.2L562.2 166L557.1 169.8L559.1 172.3L557 173.2L557.6 175.2L554.5 181.9L551.9 183.1L549 192.9L544.4 197L543.5 200.9L538.8 207.1L535.4 207.7L516.5 223.2L519.4 224.6L523.7 224.1L528.6 228.4L527.8 230.5L525.4 231.4L526.7 235.3L524.6 236.8L525.5 238.5L522.8 240L523.8 244L521.4 243.4L519.3 245.6L518.2 249.8L511.3 252.2L507.5 255.4L508.2 261.1L504.2 268.1L508.7 272.9L507.6 280.4L500.1 293.9L497.1 295.2L491.2 303.4L487.7 314.2L360 305.4L358.9 302.2L354.7 301.5L354.1 298.4L351.5 295.6L343.8 292.3L341.9 285.3L342.7 281.2L339.1 276.4L337.8 270.4L332.5 263.1L331.7 259.3L327.3 254.8L326.4 250.5L330.7 245.7L367 164.6L365.8 163.9L373 155.9L361.6 159.6L359.8 158.7L360.6 155.9L354.8 153.6L352.2 149.6L347.6 149.8L336.6 143.2L335.4 137.2L332.6 139.7L327.5 135.6L327.3 132.7L322 128.5L321.6 123.7L318.7 121.7L318.3 89.8Z"/></g><g class="regions__uf" data-uf="sp"><path class="nf" d="M431.5 573.2L445.1 563.6L452 554L451.5 550.8L453.6 550.5L455.8 547.4L455.5 543.2L460.4 539.3L460.3 534.8L465.7 527.4L470.1 526.1L473.3 520.7L483 515.7L485.2 517.4L494.2 519L500.9 518.2L502.7 519.7L506.7 519.4L505.6 522.2L507.1 526.2L511.9 523.4L512.3 528.1L513.6 529L515.1 523.4L526.5 523V520.7L529.4 523.1L531.5 520.9L533.2 522.6L534 519.9L536.9 519.7L538.3 521.1L541.6 519.3L542.1 521.1L545.6 523.3L545 529.3L548 530.9L548.9 533.2L546.1 538.1L548 540L550.5 548.8L557.6 547.7L558.3 549.3L560.2 549.4V552.8L556.8 557.3L558.3 561L556.2 562.1L558.6 563.5L556.2 566.9L557.2 569.1L562.3 571.6L562.7 574.1L561 574.8L563.7 576L563.2 578.8L567.5 578L567.6 579.3L572.1 577.2L572.5 578.4L574.5 578L576 576L573.8 575.3L576.4 573.9L575.8 572.4L576.7 573.9L580.5 572.7L582.2 573.9L593.6 568.9L597 573.1L599.6 573.6L601.8 572.3L605.4 573.1L606.2 574.5L603.8 577.6L599.6 577.9L593.9 580.5L592 585.5L595.2 588.4L591.6 587.7L588.6 589.6L589.5 590.3L588.3 591.5L586.4 590.9L585.8 592.7L581.7 593.7L581.4 597.7L572.2 596.4L567.7 598L566.8 601L564.7 602.2L562.8 600.5L562.6 601.9L554.9 605L550.7 607.9L550.6 609.6L535.6 619.6L533 622.6V624.8L529.3 627.8L530.7 625.9L527.5 625.5L528.2 624.4L526.3 621L524.7 622.8L523.2 621.1L520.9 623.5L519.8 622.4L521.4 616.3L519.8 614.8L505.6 614.7L507.8 608.2L499.9 598.5L501 595.2L499.4 591.3L500.6 589.6L498.5 584.3L493.8 582L492.4 578.8L488.5 580L479.1 578.8L477.6 580.1L474.7 576.8L467.2 574.1L458.5 574.3L451 571.1L448.7 574.3L448.2 573.1L443.3 573.5L441.7 572.1L439.3 573.3L434.9 572.1L431.5 573.2ZM592.8 589.1H592.7H592.8ZM584.4 598.3L585 600.5L584.2 599.4L580.9 599.5L583.4 595.5L585.4 596.7L584.4 598.3Z"/><path class="ns" d="M592.8 589.1H592.7M586.7 597.2L587.6 597.3M431.5 573.2L445.1 563.6L452 554L451.5 550.8L453.6 550.5L455.8 547.4L455.5 543.2L460.4 539.3L460.3 534.8L465.7 527.4L470.1 526.1L473.3 520.7L483 515.7L485.2 517.4L494.2 519L500.9 518.2L502.7 519.7L506.7 519.4L505.6 522.2L507.1 526.2L511.9 523.4L512.3 528.1L513.6 529L515.1 523.4L526.5 523V520.7L529.4 523.1L531.5 520.9L533.2 522.6L534 519.9L536.9 519.7L538.3 521.1L541.6 519.3L542.1 521.1L545.6 523.3L545 529.3L548 530.9L548.9 533.2L546.1 538.1L548 540L550.5 548.8L557.6 547.7L558.3 549.3L560.2 549.4V552.8L556.8 557.3L558.3 561L556.2 562.1L558.6 563.5L556.2 566.9L557.2 569.1L562.3 571.6L562.7 574.1L561 574.8L563.7 576L563.2 578.8L567.5 578L567.6 579.3L572.1 577.2L572.5 578.4L574.5 578L576 576L573.8 575.3L576.4 573.9L575.8 572.4L576.7 573.9L580.5 572.7L582.2 573.9L593.6 568.9L597 573.1L599.6 573.6L601.8 572.3L605.4 573.1L606.2 574.5L603.8 577.6L599.6 577.9L593.9 580.5L592 585.5L595.2 588.4L591.6 587.7L588.6 589.6L589.5 590.3L588.3 591.5L586.4 590.9L585.8 592.7L581.7 593.7L581.4 597.7L572.2 596.4L567.7 598L566.8 601L564.7 602.2L562.8 600.5L562.6 601.9L554.9 605L550.7 607.9L550.6 609.6L535.6 619.6L533 622.6V624.8L529.3 627.8L530.7 625.9L527.5 625.5L528.2 624.4L526.3 621L524.7 622.8L523.2 621.1L520.9 623.5L519.8 622.4L521.4 616.3L519.8 614.8L505.6 614.7L507.8 608.2L499.9 598.5L501 595.2L499.4 591.3L500.6 589.6L498.5 584.3L493.8 582L492.4 578.8L488.5 580L479.1 578.8L477.6 580.1L474.7 576.8L467.2 574.1L458.5 574.3L451 571.1L448.7 574.3L448.2 573.1L443.3 573.5L441.7 572.1L439.3 573.3L434.9 572.1L431.5 573.2ZM584.4 598.3L585 600.5L584.2 599.4L580.9 599.5L583.4 595.5L585.4 596.7L584.4 598.3Z"/></g><path class="regions__uf" data-uf="rj" d="M592.1 585.1L593.9 580.5L599.6 577.9L603.8 577.6L606.2 574.5L605.4 573.1L601.8 572.3L599.6 573.6L597 573.1L593.9 568.5L600.9 565.7L604.6 566.1L613.8 562L624.1 560.8L626.4 561.3L626.2 562.9L643.2 554.9L641.2 552.9L643.5 550.4L644.4 544L646.9 541.2L645.5 539.8L648.9 539L649.8 536.2L653.6 536.8L654 542.9L662.6 545.3L666.2 544.8L668.8 546.5L666.6 550.8L668.2 560.9L654.5 566.8L649.3 571.5L648.8 575.2L651.2 576L647.9 578.9L648.3 580.9L641.4 579.6L628 580.5L626.2 579.7L628.4 575.7L627.3 574.4L623.3 576.9L624.2 578.1L623.7 577.1L625.8 576.4L624.2 577.6L625.8 578.9L625.4 580.7L609.4 582.9L611.6 582.3L611.1 581.3L617.9 582.3L614 579.5L612.2 578.9L608.5 580.7V579.7L604.7 582.1L604.5 580.8L602.5 581.6L603.5 580L602.2 579.3L601 581.3L595.7 582.9L595.5 585.6L596.6 584.7L595.9 586L597.4 585.6L596.5 586.9L598.5 585.3L598 586.3L599.6 586.8L597.8 588.3L595.2 588.4L592.1 585.1ZM604.5 585.1L602 584.4L604.7 582.7L607.7 584.3L604.5 585.1Z"/><path class="regions__uf" data-uf="es" d="M650.9 535.7L652.2 533.2L651.4 526.8L653.2 524.4L660.6 523.9L662 519L664.4 517.8L664.7 513.4L669.1 509.1L669.9 506.1L669.1 502.7L666.7 500.9L667.6 499.3L663.2 496.9L663.5 495.8L669.6 496.1L669.1 493.5L667 492.5L667.6 488.9L664.4 488.4L666.2 483.5L669.9 481.8L672.5 482.7L669.9 479.4L671.7 478.6L674.7 479.9L677.4 477.4L681.8 478.4L693.9 486.2L692.4 495.5L693.6 506.1L691.4 513L686.6 516.2L679.3 533L675.3 537.2L675.1 536L672.7 537.7L668.8 546.5L666.2 544.8L662.6 545.3L654 542.9L654.1 537.8L650.9 535.7Z"/><path d="M417.3 665.4L417.8 662.9L420.5 660.9L418.7 654.7L421 646.9L423.8 647.8L428 646.7L431.7 649.7L438.6 648.6L441.4 650.2L449.4 650.7L455.5 653.9L462.7 653.5L464.5 656.2L468.1 654.2L466.8 650.3L467.8 648.3L471 646.3L474.3 647.5L478 646.7L481 641.8L485.6 644.5L487.2 642.3L488.5 643.3L488.8 642.2L493.3 641.9L500.9 646.6L508.3 641.8L518.6 640.9L519.8 645.1L521.6 646.1L517.8 655.3L518 657L519.8 657.5L518.6 659.9L520.1 662.2L519.4 664.5L522.1 664.9L519.2 667.1L521 668.7L518.6 671.8L520.1 674.1L518.6 674.9L520 680.1L516.8 692.5L504.3 701.6L497.8 709.2L493.2 706.5L489.9 707.7L491.4 709.6L488.9 707.6L492.9 704.9L493.3 703.7L492 704L493.7 702.1L493.6 696.8L494.4 697.4L496.1 694.8H498.2L496.8 691.6L490.2 692.1L489.7 690.9L489.1 692.4L487.3 690.9L485.3 691.7L479.9 690.2L471 678.9L468 677.8L465.3 674.7L464.1 675.3L463.1 673.3L461.5 673.8L460.4 671.9L455.2 672.5L453 670.2L454 669.7L449.8 667.5L448.7 668.7L448.1 667.1L447.3 668.5L445.1 667.9L444.6 666.3L439.6 667.7L436.4 665.4L434.3 665.3L434 666.5L433.1 663.7L432.1 665.1L427.5 666.3L427.8 664.6L426.3 663.8L423.7 664.7L423.9 666.1L417.3 665.4ZM520.1 676.2L521.3 673.1L520.5 671.3L523.2 669.7L524.2 671L522 677.6L520.2 679L520.1 676.2Z"/><path d="M711.7 254.8L714.6 252.5L713.5 250.5L716.6 244.6L714.9 244.2L716 243.3L717.6 243L717.1 244.5L721 246.6L724.4 246.9L731.4 242.2L732.2 240L737.3 239.3L741.4 236.9L742.8 237.3L743.1 239.4L739 242.9L736.7 250.8L740.6 250.5L741.6 253L746.2 250.8L747 252.4L749.3 251.2L751.5 253.3L751.7 256.2L755.8 252.9L755.4 248.5L757.2 249L755.3 245.4L758 242.4L759.7 242.1L760.9 245.3L764.5 244.6L766.9 246.4L772.4 245.4L782 247.7L785.8 246.2L789.3 259.6L789.1 266.3L788.6 267.7L786.1 267.6L783.8 264.7L780.5 264.3L775.5 265.9L775.2 269.7L765.8 273.2L761.5 272.1L760.9 273.5L757.4 273.2L757 275.2L753.7 275.9L753.5 279.2L746.3 283.1L743 280.3L742.4 276.1L739.3 276.4L743.1 272.7L742.3 269.3L746.4 266.4L745.6 264.5L739.7 262.5L732.4 267.9L731.4 270.3L729.4 269.9L725.2 273.5L723.5 272.4L721.2 273.6L719.6 270.4L715 272L712.6 269.1L716.2 262.7L713.3 260.5L713.8 258.4L711.7 254.8Z"/></g>
+      <g class="regions__pins"><g class="regions__pin" data-uf="pa" transform="translate(538.4 205.8)" tabindex="0" role="button" aria-label="Pará"><g class="regions__pin-shape"><path class="regions__pin-body" d="M24 4.4C33 4.4 40.5 12.2 40.5 21.6C40.5 24.6 39.5 27.7 38.1 30.4C36.6 33.1 34.8 35.7 32.9 37.9C31 40 29.2 41.9 27.7 43.2C27 43.8 26.3 44.4 25.8 44.7C25.6 44.9 25.4 45.1 25.2 45.2C25.1 45.3 24.9 45.3 24.8 45.4C24.8 45.4 24.7 45.5 24.6 45.5C24.5 45.5 24.3 45.6 24 45.6C23.7 45.6 23.5 45.5 23.4 45.5C23.3 45.5 23.2 45.4 23.2 45.4C23 45.3 22.9 45.3 22.8 45.2C22.6 45.1 22.4 44.9 22.2 44.7C21.7 44.3 21 43.8 20.3 43.2C18.8 41.9 16.9 40 15.1 37.8C13.2 35.6 11.4 33.1 9.9 30.3C8.5 27.6 7.5 24.6 7.5 21.6C7.5 12.2 15 4.4 24 4.4ZM24 26.7C21.3 26.7 19.1 24.4 19.1 21.6C19.1 18.8 21.3 16.5 24 16.5C26.7 16.5 28.9 18.8 28.9 21.6C28.9 24.4 26.7 26.7 24 26.7Z"/><path class="regions__pin-dot" d="M24 26.7C21.3 26.7 19.1 24.4 19.1 21.6C19.1 18.8 21.3 16.5 24 16.5C26.7 16.5 28.9 18.8 28.9 21.6C28.9 24.4 26.7 26.7 24 26.7Z"/></g></g><g class="regions__pin" data-uf="al" transform="translate(854.0 325.0)" tabindex="0" role="button" aria-label="Alagoas"><g class="regions__pin-shape"><path class="regions__pin-body" d="M24 4.4C33 4.4 40.5 12.2 40.5 21.6C40.5 24.6 39.5 27.7 38.1 30.4C36.6 33.1 34.8 35.7 32.9 37.9C31 40 29.2 41.9 27.7 43.2C27 43.8 26.3 44.4 25.8 44.7C25.6 44.9 25.4 45.1 25.2 45.2C25.1 45.3 24.9 45.3 24.8 45.4C24.8 45.4 24.7 45.5 24.6 45.5C24.5 45.5 24.3 45.6 24 45.6C23.7 45.6 23.5 45.5 23.4 45.5C23.3 45.5 23.2 45.4 23.2 45.4C23 45.3 22.9 45.3 22.8 45.2C22.6 45.1 22.4 44.9 22.2 44.7C21.7 44.3 21 43.8 20.3 43.2C18.8 41.9 16.9 40 15.1 37.8C13.2 35.6 11.4 33.1 9.9 30.3C8.5 27.6 7.5 24.6 7.5 21.6C7.5 12.2 15 4.4 24 4.4ZM24 26.7C21.3 26.7 19.1 24.4 19.1 21.6C19.1 18.8 21.3 16.5 24 16.5C26.7 16.5 28.9 18.8 28.9 21.6C28.9 24.4 26.7 26.7 24 26.7Z"/><path class="regions__pin-dot" d="M24 26.7C21.3 26.7 19.1 24.4 19.1 21.6C19.1 18.8 21.3 16.5 24 16.5C26.7 16.5 28.9 18.8 28.9 21.6C28.9 24.4 26.7 26.7 24 26.7Z"/></g></g><g class="regions__pin" data-uf="ba" transform="translate(764.8 381.1)" tabindex="0" role="button" aria-label="Bahia"><g class="regions__pin-shape"><path class="regions__pin-body" d="M24 4.4C33 4.4 40.5 12.2 40.5 21.6C40.5 24.6 39.5 27.7 38.1 30.4C36.6 33.1 34.8 35.7 32.9 37.9C31 40 29.2 41.9 27.7 43.2C27 43.8 26.3 44.4 25.8 44.7C25.6 44.9 25.4 45.1 25.2 45.2C25.1 45.3 24.9 45.3 24.8 45.4C24.8 45.4 24.7 45.5 24.6 45.5C24.5 45.5 24.3 45.6 24 45.6C23.7 45.6 23.5 45.5 23.4 45.5C23.3 45.5 23.2 45.4 23.2 45.4C23 45.3 22.9 45.3 22.8 45.2C22.6 45.1 22.4 44.9 22.2 44.7C21.7 44.3 21 43.8 20.3 43.2C18.8 41.9 16.9 40 15.1 37.8C13.2 35.6 11.4 33.1 9.9 30.3C8.5 27.6 7.5 24.6 7.5 21.6C7.5 12.2 15 4.4 24 4.4ZM24 26.7C21.3 26.7 19.1 24.4 19.1 21.6C19.1 18.8 21.3 16.5 24 16.5C26.7 16.5 28.9 18.8 28.9 21.6C28.9 24.4 26.7 26.7 24 26.7Z"/><path class="regions__pin-dot" d="M24 26.7C21.3 26.7 19.1 24.4 19.1 21.6C19.1 18.8 21.3 16.5 24 16.5C26.7 16.5 28.9 18.8 28.9 21.6C28.9 24.4 26.7 26.7 24 26.7Z"/></g></g><g class="regions__pin" data-uf="mg" transform="translate(697.4 496.9)" tabindex="0" role="button" aria-label="Minas Gerais"><g class="regions__pin-shape"><path class="regions__pin-body" d="M24 4.4C33 4.4 40.5 12.2 40.5 21.6C40.5 24.6 39.5 27.7 38.1 30.4C36.6 33.1 34.8 35.7 32.9 37.9C31 40 29.2 41.9 27.7 43.2C27 43.8 26.3 44.4 25.8 44.7C25.6 44.9 25.4 45.1 25.2 45.2C25.1 45.3 24.9 45.3 24.8 45.4C24.8 45.4 24.7 45.5 24.6 45.5C24.5 45.5 24.3 45.6 24 45.6C23.7 45.6 23.5 45.5 23.4 45.5C23.3 45.5 23.2 45.4 23.2 45.4C23 45.3 22.9 45.3 22.8 45.2C22.6 45.1 22.4 44.9 22.2 44.7C21.7 44.3 21 43.8 20.3 43.2C18.8 41.9 16.9 40 15.1 37.8C13.2 35.6 11.4 33.1 9.9 30.3C8.5 27.6 7.5 24.6 7.5 21.6C7.5 12.2 15 4.4 24 4.4ZM24 26.7C21.3 26.7 19.1 24.4 19.1 21.6C19.1 18.8 21.3 16.5 24 16.5C26.7 16.5 28.9 18.8 28.9 21.6C28.9 24.4 26.7 26.7 24 26.7Z"/><path class="regions__pin-dot" d="M24 26.7C21.3 26.7 19.1 24.4 19.1 21.6C19.1 18.8 21.3 16.5 24 16.5C26.7 16.5 28.9 18.8 28.9 21.6C28.9 24.4 26.7 26.7 24 26.7Z"/></g></g><g class="regions__pin" data-uf="es" transform="translate(776.4 525.2)" tabindex="0" role="button" aria-label="Espírito Santo"><g class="regions__pin-shape"><path class="regions__pin-body" d="M24 4.4C33 4.4 40.5 12.2 40.5 21.6C40.5 24.6 39.5 27.7 38.1 30.4C36.6 33.1 34.8 35.7 32.9 37.9C31 40 29.2 41.9 27.7 43.2C27 43.8 26.3 44.4 25.8 44.7C25.6 44.9 25.4 45.1 25.2 45.2C25.1 45.3 24.9 45.3 24.8 45.4C24.8 45.4 24.7 45.5 24.6 45.5C24.5 45.5 24.3 45.6 24 45.6C23.7 45.6 23.5 45.5 23.4 45.5C23.3 45.5 23.2 45.4 23.2 45.4C23 45.3 22.9 45.3 22.8 45.2C22.6 45.1 22.4 44.9 22.2 44.7C21.7 44.3 21 43.8 20.3 43.2C18.8 41.9 16.9 40 15.1 37.8C13.2 35.6 11.4 33.1 9.9 30.3C8.5 27.6 7.5 24.6 7.5 21.6C7.5 12.2 15 4.4 24 4.4ZM24 26.7C21.3 26.7 19.1 24.4 19.1 21.6C19.1 18.8 21.3 16.5 24 16.5C26.7 16.5 28.9 18.8 28.9 21.6C28.9 24.4 26.7 26.7 24 26.7Z"/><path class="regions__pin-dot" d="M24 26.7C21.3 26.7 19.1 24.4 19.1 21.6C19.1 18.8 21.3 16.5 24 16.5C26.7 16.5 28.9 18.8 28.9 21.6C28.9 24.4 26.7 26.7 24 26.7Z"/></g></g><g class="regions__pin" data-uf="rj" transform="translate(737.9 580.1)" tabindex="0" role="button" aria-label="Rio de Janeiro"><g class="regions__pin-shape"><path class="regions__pin-body" d="M24 4.4C33 4.4 40.5 12.2 40.5 21.6C40.5 24.6 39.5 27.7 38.1 30.4C36.6 33.1 34.8 35.7 32.9 37.9C31 40 29.2 41.9 27.7 43.2C27 43.8 26.3 44.4 25.8 44.7C25.6 44.9 25.4 45.1 25.2 45.2C25.1 45.3 24.9 45.3 24.8 45.4C24.8 45.4 24.7 45.5 24.6 45.5C24.5 45.5 24.3 45.6 24 45.6C23.7 45.6 23.5 45.5 23.4 45.5C23.3 45.5 23.2 45.4 23.2 45.4C23 45.3 22.9 45.3 22.8 45.2C22.6 45.1 22.4 44.9 22.2 44.7C21.7 44.3 21 43.8 20.3 43.2C18.8 41.9 16.9 40 15.1 37.8C13.2 35.6 11.4 33.1 9.9 30.3C8.5 27.6 7.5 24.6 7.5 21.6C7.5 12.2 15 4.4 24 4.4ZM24 26.7C21.3 26.7 19.1 24.4 19.1 21.6C19.1 18.8 21.3 16.5 24 16.5C26.7 16.5 28.9 18.8 28.9 21.6C28.9 24.4 26.7 26.7 24 26.7Z"/><path class="regions__pin-dot" d="M24 26.7C21.3 26.7 19.1 24.4 19.1 21.6C19.1 18.8 21.3 16.5 24 16.5C26.7 16.5 28.9 18.8 28.9 21.6C28.9 24.4 26.7 26.7 24 26.7Z"/></g></g><g class="regions__pin" data-uf="sp" transform="translate(614.8 591.6)" tabindex="0" role="button" aria-label="São Paulo"><g class="regions__pin-shape"><path class="regions__pin-body" d="M24 4.4C33 4.4 40.5 12.2 40.5 21.6C40.5 24.6 39.5 27.7 38.1 30.4C36.6 33.1 34.8 35.7 32.9 37.9C31 40 29.2 41.9 27.7 43.2C27 43.8 26.3 44.4 25.8 44.7C25.6 44.9 25.4 45.1 25.2 45.2C25.1 45.3 24.9 45.3 24.8 45.4C24.8 45.4 24.7 45.5 24.6 45.5C24.5 45.5 24.3 45.6 24 45.6C23.7 45.6 23.5 45.5 23.4 45.5C23.3 45.5 23.2 45.4 23.2 45.4C23 45.3 22.9 45.3 22.8 45.2C22.6 45.1 22.4 44.9 22.2 44.7C21.7 44.3 21 43.8 20.3 43.2C18.8 41.9 16.9 40 15.1 37.8C13.2 35.6 11.4 33.1 9.9 30.3C8.5 27.6 7.5 24.6 7.5 21.6C7.5 12.2 15 4.4 24 4.4ZM24 26.7C21.3 26.7 19.1 24.4 19.1 21.6C19.1 18.8 21.3 16.5 24 16.5C26.7 16.5 28.9 18.8 28.9 21.6C28.9 24.4 26.7 26.7 24 26.7Z"/><path class="regions__pin-dot" d="M24 26.7C21.3 26.7 19.1 24.4 19.1 21.6C19.1 18.8 21.3 16.5 24 16.5C26.7 16.5 28.9 18.8 28.9 21.6C28.9 24.4 26.7 26.7 24 26.7Z"/></g></g><g class="regions__pin" data-uf="go" transform="translate(598.9 453.2)" tabindex="0" role="button" aria-label="Goiás"><g class="regions__pin-shape"><path class="regions__pin-body" d="M24 4.4C33 4.4 40.5 12.2 40.5 21.6C40.5 24.6 39.5 27.7 38.1 30.4C36.6 33.1 34.8 35.7 32.9 37.9C31 40 29.2 41.9 27.7 43.2C27 43.8 26.3 44.4 25.8 44.7C25.6 44.9 25.4 45.1 25.2 45.2C25.1 45.3 24.9 45.3 24.8 45.4C24.8 45.4 24.7 45.5 24.6 45.5C24.5 45.5 24.3 45.6 24 45.6C23.7 45.6 23.5 45.5 23.4 45.5C23.3 45.5 23.2 45.4 23.2 45.4C23 45.3 22.9 45.3 22.8 45.2C22.6 45.1 22.4 44.9 22.2 44.7C21.7 44.3 21 43.8 20.3 43.2C18.8 41.9 16.9 40 15.1 37.8C13.2 35.6 11.4 33.1 9.9 30.3C8.5 27.6 7.5 24.6 7.5 21.6C7.5 12.2 15 4.4 24 4.4ZM24 26.7C21.3 26.7 19.1 24.4 19.1 21.6C19.1 18.8 21.3 16.5 24 16.5C26.7 16.5 28.9 18.8 28.9 21.6C28.9 24.4 26.7 26.7 24 26.7Z"/><path class="regions__pin-dot" d="M24 26.7C21.3 26.7 19.1 24.4 19.1 21.6C19.1 18.8 21.3 16.5 24 16.5C26.7 16.5 28.9 18.8 28.9 21.6C28.9 24.4 26.7 26.7 24 26.7Z"/></g></g><g class="regions__pin" data-uf="mt" transform="translate(482.0 396.7)" tabindex="0" role="button" aria-label="Mato Grosso"><g class="regions__pin-shape"><path class="regions__pin-body" d="M24 4.4C33 4.4 40.5 12.2 40.5 21.6C40.5 24.6 39.5 27.7 38.1 30.4C36.6 33.1 34.8 35.7 32.9 37.9C31 40 29.2 41.9 27.7 43.2C27 43.8 26.3 44.4 25.8 44.7C25.6 44.9 25.4 45.1 25.2 45.2C25.1 45.3 24.9 45.3 24.8 45.4C24.8 45.4 24.7 45.5 24.6 45.5C24.5 45.5 24.3 45.6 24 45.6C23.7 45.6 23.5 45.5 23.4 45.5C23.3 45.5 23.2 45.4 23.2 45.4C23 45.3 22.9 45.3 22.8 45.2C22.6 45.1 22.4 44.9 22.2 44.7C21.7 44.3 21 43.8 20.3 43.2C18.8 41.9 16.9 40 15.1 37.8C13.2 35.6 11.4 33.1 9.9 30.3C8.5 27.6 7.5 24.6 7.5 21.6C7.5 12.2 15 4.4 24 4.4ZM24 26.7C21.3 26.7 19.1 24.4 19.1 21.6C19.1 18.8 21.3 16.5 24 16.5C26.7 16.5 28.9 18.8 28.9 21.6C28.9 24.4 26.7 26.7 24 26.7Z"/><path class="regions__pin-dot" d="M24 26.7C21.3 26.7 19.1 24.4 19.1 21.6C19.1 18.8 21.3 16.5 24 16.5C26.7 16.5 28.9 18.8 28.9 21.6C28.9 24.4 26.7 26.7 24 26.7Z"/></g></g></g>
+    </svg>
+    <div class="regions__card">
+      <p class="eyebrow">Regiões que atuamos</p>
+      <h2 class="h4 regions__title" id="regions-title">Planejamos para transformar em diferentes regiões</h2>
+      <div class="regions__detail" id="regions-detail">
+        <div class="regions__sub">
+          <div class="regions__sub-head">
+            <h3 class="regions__uf-name"></h3>
+            <div class="regions__cities"></div>
+          </div>
+          <img class="regions__img" src="assets/regiao-pa.jpg" width="1400" height="532" alt="" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="careers" id="carreira" aria-labelledby="careers-title">
+  <div class="careers__inner">
+    <div>
+      <p class="eyebrow">Trabalhe conosco</p>
+      <h2 class="h2 careers__title" id="careers-title">Pessoas que planejam para transformar resultados em realidade</h2>
+    </div>
+    <div class="career-card">
+      <div class="career-card__body">
+        <div class="career-card__text">
+          <h3 class="h3 on-dark career-card__title">Conecte seu <em>talento</em> aos nossos próximos projetos</h3>
+          <p class="para on-dark">Cadastre-se em nosso banco de talentos, desenvolva suas habilidades e construa experiências em projetos de diferentes setores e regiões.</p>
+        </div>
+        <a class="btn btn--light" href="#banco-de-talentos">
+          Quero fazer parte
+          <svg viewBox="0 0 11.3 11.3" fill="none" aria-hidden="true"><path d="M0 5.65h11.3M5.65 0l5.65 5.65-5.65 5.65" stroke="currentColor"/></svg>
+        </a>
+      </div>
+      <div class="career-card__media">
+        <img src="assets/carreira-equipe-auditorio-2.jpg" alt="Equipe da TSX Engineering reunida em um auditório, diante de um telão com o logo da empresa" width="1280" height="860" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="news" aria-labelledby="news-title">
+  <div class="news__inner">
+    <div class="news__head">
+      <div class="news__intro">
+        <p class="eyebrow on-dark">Notícias</p>
+        <h2 class="h2 on-dark news__title" id="news-title">Novidades na TSX Engineering</h2>
+      </div>
+      <div class="news__side">
+        <p class="para on-dark">Acompanhe as novidades, iniciativas e acontecimentos que movimentam o nosso dia a dia.</p>
+        <a class="btn btn--light" href="#noticias">
+          Veja todas as notícias
+          <svg viewBox="0 0 11.3 11.3" fill="none" aria-hidden="true"><path d="M0 5.65h11.3M5.65 0l5.65 5.65-5.65 5.65" stroke="currentColor"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="news__list">
+      <article class="news-card news-card--featured">
+        <div class="news-card__media"><img src="assets/noticia-porto-sul.jpg" alt="Equipe da TSX Engineering reunida em sala de reunião segurando certificados de reconhecimento" width="640" height="429" loading="lazy"><span class="chip">TSX Engineering</span></div>
+        <div class="news-card__body">
+          <div class="news-card__text">
+            <h3 class="h4" id="news-1">Equipe da TSX Engineering é reconhecida pela Vale por atuação no projeto Porto Sul</h3>
+            <p class="para">A equipe da TSX Engineering que atua no Planejamento de Obras de Integridade Estrutural no Porto Sul, da Vale, foi reconhecida pelo cliente pelo trabalho desenvolvido ao longo de sua atuação no projeto.</p>
+          </div>
+          <div class="news-card__foot">
+            <time class="news-date" datetime="2023-01-19">19/01/2023</time>
+            <a class="btn btn--ghost" href="#noticia-1" aria-describedby="news-1">
+              Ler matéria
+              <svg viewBox="0 0 11.3 11.3" fill="none" aria-hidden="true"><path d="M0 5.65h11.3M5.65 0l5.65 5.65-5.65 5.65" stroke="currentColor"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <ul class="news__grid">
+        <li>
+          <article class="news-card">
+            <div class="news-card__media"><img src="assets/noticia-run-ipiau.jpg" alt="Participantes da Run Ipiaú com camisetas amarelas e medalhas" width="310" height="207" loading="lazy"><span class="chip">TSX Engineering</span></div>
+            <div class="news-card__body">
+              <h3 class="news-card__title" id="news-2">TSX Engineering apoia a Run Ipiaú, evento que reuniu esporte e conscientização pelo Setembro Amarelo na Bahia</h3>
+              <div class="news-card__foot">
+                <time class="news-date" datetime="2023-01-19">19/01/2023</time>
+                <a class="btn btn--ghost" href="#noticia-2" aria-describedby="news-2">
+                  Ler matéria
+                  <svg viewBox="0 0 11.3 11.3" fill="none" aria-hidden="true"><path d="M0 5.65h11.3M5.65 0l5.65 5.65-5.65 5.65" stroke="currentColor"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="news-card">
+            <div class="news-card__media"><img src="assets/noticia-engenheiro-vale.jpg" alt="Engenheiro da TSX Engineering recebendo certificado de reconhecimento ao lado de colegas" width="310" height="207" loading="lazy"><span class="chip">TSX Engineering</span></div>
+            <div class="news-card__body">
+              <h3 class="news-card__title" id="news-3">Engenheiro da TSX Engineering é reconhecido pelo protagonismo em sua atuação junto à Vale</h3>
+              <div class="news-card__foot">
+                <time class="news-date" datetime="2023-01-19">19/01/2023</time>
+                <a class="btn btn--ghost" href="#noticia-3" aria-describedby="news-3">
+                  Ler matéria
+                  <svg viewBox="0 0 11.3 11.3" fill="none" aria-hidden="true"><path d="M0 5.65h11.3M5.65 0l5.65 5.65-5.65 5.65" stroke="currentColor"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="news-card">
+            <div class="news-card__media"><img src="assets/noticia-exposibram.jpg" alt="Painel de boas-vindas da EXPOSIBRAM 2026" width="310" height="207" loading="lazy"><span class="chip">TSX Engineering</span></div>
+            <div class="news-card__body">
+              <h3 class="news-card__title" id="news-4">TSX Engineering acompanha as principais discussões do setor mineral na EXPOSIBRAM 2026</h3>
+              <div class="news-card__foot">
+                <time class="news-date" datetime="2023-01-19">19/01/2023</time>
+                <a class="btn btn--ghost" href="#noticia-4" aria-describedby="news-4">
+                  Ler matéria
+                  <svg viewBox="0 0 11.3 11.3" fill="none" aria-hidden="true"><path d="M0 5.65h11.3M5.65 0l5.65 5.65-5.65 5.65" stroke="currentColor"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </li>
+        <li>
+          <!-- The EXPOSIBRAM headline repeats here with a different photo -->
+          <article class="news-card">
+            <div class="news-card__media"><img src="assets/noticia-exposibram-reuniao.jpg" alt="Grupo de profissionais reunido em sala de reunião com vista para a cidade" width="310" height="207" loading="lazy"><span class="chip">TSX Engineering</span></div>
+            <div class="news-card__body">
+              <h3 class="news-card__title" id="news-5">TSX Engineering acompanha as principais discussões do setor mineral na EXPOSIBRAM 2026</h3>
+              <div class="news-card__foot">
+                <time class="news-date" datetime="2023-01-19">19/01/2023</time>
+                <a class="btn btn--ghost" href="#noticia-5" aria-describedby="news-5">
+                  Ler matéria
+                  <svg viewBox="0 0 11.3 11.3" fill="none" aria-hidden="true"><path d="M0 5.65h11.3M5.65 0l5.65 5.65-5.65 5.65" stroke="currentColor"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="cta" aria-labelledby="cta-title">
+  <div class="cta__inner">
+    <h2 class="h2 on-dark cta__title" id="cta-title">Saiba como a TSX Engineering pode contribuir para o sucesso do seu projeto</h2>
+    <a class="btn btn--light" href="#contato">
+      Fale conosco
+      <svg viewBox="0 0 11.3 11.3" fill="none" aria-hidden="true"><path d="M0 5.65h11.3M5.65 0l5.65 5.65-5.65 5.65" stroke="currentColor"/></svg>
+    </a>
+  </div>
+</section>
+
+<footer class="footer" id="contato">
+  <div class="footer__inner">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <div class="footer__mark">
+          <img class="footer__logo" src="assets/tsx-logo-engineering-inverse.svg" alt="TSX Engineering" width="186.8" height="70.6" loading="lazy">
+          <p class="h3 on-dark footer__tagline">Planejar para <em>transformar</em></p>
+        </div>
+        <!-- Social URLs not in Figma yet -->
+        <ul class="footer__social" aria-label="Redes sociais">
+          <li><a href="#" aria-label="Instagram"><svg viewBox="0 0 26.057 26.0571" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M5.58365 0C2.49989 0 0 2.49989 0 5.58367V20.4734C0 23.5571 2.49989 26.0571 5.58365 26.0571H20.4735C23.5572 26.0571 26.057 23.5571 26.057 20.4734V5.58367C26.057 2.49989 23.5572 0 20.4735 0H5.58365ZM22.0807 5.59175C22.0807 6.48001 21.3606 7.20009 20.4724 7.20009C19.5841 7.20009 18.864 6.48001 18.864 5.59175C18.864 4.70348 19.5841 3.98342 20.4724 3.98342C21.3606 3.98342 22.0807 4.70348 22.0807 5.59175ZM13.0288 8.56784C10.5653 8.56784 8.56823 10.5649 8.56823 13.0284C8.56823 15.4919 10.5653 17.489 13.0288 17.489C15.4923 17.489 17.4894 15.4919 17.4894 13.0284C17.4894 10.5649 15.4923 8.56784 13.0288 8.56784ZM6.42378 13.0284C6.42378 9.38056 9.38095 6.42339 13.0288 6.42339C16.6767 6.42339 19.6338 9.38056 19.6338 13.0284C19.6338 16.6763 16.6767 19.6334 13.0288 19.6334C9.38095 19.6334 6.42378 16.6763 6.42378 13.0284Z"/></svg></a></li>
+          <li><a href="#" aria-label="Facebook"><svg viewBox="0 0 26.0572 26.0573" aria-hidden="true"><path fill="currentColor" d="M2.2285e-05 24.053V2.00458C2.2285e-05 1.47299 0.211199 0.963164 0.587095 0.587265C0.962994 0.211369 1.47282 0.000192371 2.00441 0.000192371H24.0528C24.5844 0.000192371 25.0942 0.211369 25.4701 0.587265C25.8459 0.963164 26.0572 1.47299 26.0572 2.00458V24.053C26.0572 24.5845 25.8459 25.0943 25.4701 25.4703C25.0942 25.8461 24.5844 26.0573 24.0528 26.0573H18.0396V16.5565H19.4627C19.7871 16.5565 20.0979 16.4277 20.3272 16.1984C20.5565 15.9691 20.6853 15.6581 20.6853 15.3338V13.7904C20.6853 13.6299 20.6538 13.4709 20.5922 13.3225C20.5308 13.1742 20.4407 13.0394 20.3272 12.9259C20.2137 12.8123 20.0789 12.7223 19.9306 12.6608C19.7822 12.5994 19.6233 12.5678 19.4627 12.5678H18.1198V10.6836C18.1198 8.99992 18.8814 8.99992 19.643 8.99992H20.6252C20.7865 9.00656 20.9474 8.9777 21.0963 8.91536C21.2452 8.85301 21.3786 8.75872 21.4871 8.63914C21.6036 8.52825 21.6958 8.39439 21.7579 8.24603C21.8201 8.09767 21.8506 7.93805 21.848 7.77724V6.294C21.8532 6.13077 21.8264 5.9681 21.7689 5.81527C21.7112 5.66245 21.6241 5.52246 21.5124 5.40333C21.4008 5.28419 21.2667 5.18824 21.1178 5.12094C20.9691 5.05366 20.8085 5.01636 20.6453 5.01119H18.3402C17.6677 4.98589 16.9976 5.10691 16.3764 5.36588C15.7551 5.62483 15.1975 6.01556 14.742 6.51107C14.2865 7.00659 13.944 7.59507 13.7382 8.23587C13.5323 8.87669 13.468 9.55453 13.5497 10.2226V12.5678H12.2669C12.1047 12.5651 11.9435 12.5948 11.7929 12.655C11.6422 12.7153 11.505 12.8049 11.3894 12.9187C11.2737 13.0325 11.1818 13.1682 11.1191 13.3178C11.0565 13.4675 11.0242 13.6282 11.0242 13.7904V15.3338C11.0242 15.4961 11.0565 15.6567 11.1191 15.8064C11.1818 15.9561 11.2737 16.0917 11.3894 16.2056C11.505 16.3194 11.6422 16.409 11.7929 16.4693C11.9435 16.5295 12.1047 16.5592 12.2669 16.5565H13.5497V26.0573H2.00441C1.47282 26.0573 0.962994 25.8461 0.587095 25.4703C0.211199 25.0943 2.2285e-05 24.5845 2.2285e-05 24.053Z"/></svg></a></li>
+          <li><a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24.0811 26.0453" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M4.4315 4.39541C4.91387 3.89817 5.18128 3.23112 5.17588 2.53836C5.15077 1.86634 4.86989 1.2293 4.3907 0.757481C3.91151 0.285659 3.27019 0.0146996 2.59786 0C1.92356 0.0144302 1.27998 0.284719 0.79757 0.756074C0.315169 1.22743 0.0300439 1.86457 0 2.53836C0.00970443 3.22993 0.284719 3.89132 0.768206 4.38588C1.25169 4.88045 1.90669 5.17035 2.59786 5.19572C3.29046 5.1801 3.94911 4.89264 4.4315 4.39541ZM2.11508 8.61933C1.02347 8.5946 0.277633 8.57771 0.277633 9.91549V24.7887C0.277633 26.0988 0.988848 26.0717 2.01373 26.0328C2.19898 26.0257 2.39446 26.0182 2.59786 26.0182C2.80163 26.0182 2.99698 26.0257 3.18174 26.0328C4.20171 26.0717 4.89826 26.0983 4.89826 24.7887V9.91549C4.89826 8.57799 4.16795 8.5946 3.08049 8.61931C2.92644 8.62281 2.7652 8.62648 2.59786 8.62648C2.43078 8.62648 2.26946 8.62283 2.11508 8.61933ZM9.71715 8.64634C9.22138 8.74549 8.9041 9.06279 8.9041 9.91551V24.7887C8.9041 26.0975 9.58564 26.0718 10.6123 26.0328C10.799 26.0257 10.997 26.0182 11.2045 26.0182C11.4116 26.0182 11.6097 26.0257 11.7969 26.0328C12.8285 26.0718 13.5247 26.0981 13.5247 24.7887V16.8563C13.4853 16.451 13.5323 16.0419 13.6629 15.6561C13.7934 15.2704 14.0044 14.9167 14.2819 14.6186C14.5594 14.3205 14.897 14.0848 15.2724 13.9269C15.6479 13.7692 16.0526 13.6929 16.4597 13.7032C16.8687 13.679 17.2782 13.743 17.6603 13.891C18.0424 14.0391 18.388 14.2676 18.6741 14.561C18.96 14.8545 19.1794 15.2061 19.3175 15.5919C19.4554 15.9776 19.5089 16.3886 19.474 16.7969V24.7292C19.474 26.0382 20.1556 26.0123 21.1823 25.9734C21.369 25.9663 21.567 25.9587 21.7743 25.9587C21.9819 25.9587 22.1799 25.9663 22.3666 25.9734C23.3932 26.0123 24.0748 26.0382 24.0748 24.7292V14.5758C24.1126 13.7421 23.9745 12.9099 23.6694 12.1331C23.3646 11.3563 22.8996 10.6523 22.305 10.0669C21.7101 9.48153 20.999 9.0278 20.2174 8.73523C19.4359 8.44266 18.6015 8.31778 17.7686 8.3687C16.9203 8.29157 16.0665 8.43339 15.2887 8.78061C14.5109 9.12782 13.8353 9.6688 13.3264 10.3518C13.3462 9.61805 13.1083 8.64634 12.5133 8.64634C12.3427 8.64634 12.0808 8.63819 11.7823 8.62888C11.0398 8.60576 10.0708 8.57561 9.71715 8.64634Z"/></svg></a></li>
+          <li><a href="#" aria-label="YouTube"><svg viewBox="0 0 26.0571 26.0571" aria-hidden="true"><path fill="currentColor" d="M25.5077 6.75693C25.3594 6.20605 25.069 5.70377 24.6656 5.30037C24.2622 4.89697 23.76 4.6066 23.2091 4.45832C21.1803 3.90926 13.0282 3.90926 13.0282 3.90926C13.0282 3.90926 4.876 3.90926 2.84727 4.45832C2.29638 4.6066 1.79411 4.89697 1.39071 5.30037C0.987307 5.70377 0.696936 6.20605 0.548655 6.75693C0.169845 8.82593 -0.0139811 10.9259 -0.000406357 13.0293C-0.0139811 15.1326 0.169845 17.2326 0.548655 19.3016C0.696936 19.8525 0.987307 20.3548 1.39071 20.7582C1.79411 21.1616 2.29638 21.4519 2.84727 21.6002C4.876 22.1493 13.0282 22.1493 13.0282 22.1493C13.0282 22.1493 21.1803 22.1493 23.2091 21.6002C23.76 21.4519 24.2622 21.1616 24.6656 20.7582C25.069 20.3548 25.3594 19.8525 25.5077 19.3016C25.8865 17.2326 26.0703 15.1326 26.0567 13.0293C26.0703 10.9259 25.8865 8.82593 25.5077 6.75693ZM10.4225 16.9378V9.12069L17.188 13.0293L10.4225 16.9378Z"/></svg></a></li>
+        </ul>
+      </div>
+      <span class="footer__divider" aria-hidden="true"></span>
+      <nav class="footer__nav" aria-label="Rodapé">
+        <div class="footer__col">
+          <h2 class="footer__heading">A TSX Engineering</h2>
+          <ul class="footer__links">
+            <li><a href="#about-title">Sobre nós</a></li>
+            <li><a href="#projects-title">Projetos</a></li>
+            <li><a href="#carreira">Trabalhe conosco</a></li>
+            <li><a href="#cta-title">Fale conosco</a></li>
+          </ul>
+        </div>
+        <div class="footer__col footer__col--services">
+          <h2 class="footer__heading">Serviços</h2>
+          <ul class="footer__links">
+            <li><a href="#services-title">Custos</a></li>
+            <li><a href="#services-title">Planejamento</a></li>
+            <li><a href="#services-title">Suprimentos</a></li>
+            <li><a href="#services-title">Gerenciamento</a></li>
+            <li><a href="#services-title">Prevenção e Defesa de Pleitos</a></li>
+            <li><a href="#services-title">Business Intelligence</a></li>
+            <li><a href="#services-title">Coordenação de BIM</a></li>
+            <li><a href="#services-title">Análise de Riscos</a></li>
+            <li><a href="#services-title">Avaliação de Maturidade</a></li>
+          </ul>
+        </div>
+        <div class="footer__col footer__col--contents">
+          <h2 class="footer__heading">Conteúdos</h2>
+          <ul class="footer__links">
+            <li><a href="#news-title">Notícias</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+        </div>
+        <div class="footer__col footer__col--group">
+          <h2 class="footer__heading">Unidades de Negócio</h2>
+          <ul class="footer__units">
+            <li><a class="footer__unit" style="--unit:#005073" href="#"><span class="footer__unit-name">TSX Group<svg viewBox="0.35 0.5 12 12" fill="none" aria-hidden="true"><path d="M0.353553 12.4894L12.343 0.5M0.342972 0.500004L12.343 0.5L12.343 12.5" stroke="currentColor"/></svg></span><span class="footer__unit-desc">O hub institucional das quatro frentes.</span></a></li>
+            <li><a class="footer__unit" style="--unit:#BA965C" href="#"><span class="footer__unit-name">TSX Engineering<svg viewBox="0.35 0.5 12 12" fill="none" aria-hidden="true"><path d="M0.353553 12.4894L12.343 0.5M0.342972 0.500004L12.343 0.5L12.343 12.5" stroke="currentColor"/></svg></span><span class="footer__unit-desc">Gestão integrada de projetos de CapEx, do planejamento à implantação.</span></a></li>
+            <li><a class="footer__unit" style="--unit:#268E6B" href="#"><span class="footer__unit-name">TSX Invest<svg viewBox="0.35 0.5 12 12" fill="none" aria-hidden="true"><path d="M0.353553 12.4894L12.343 0.5M0.342972 0.500004L12.343 0.5L12.343 12.5" stroke="currentColor"/></svg></span><span class="footer__unit-desc">Atração de investimentos e inteligência territorial para municípios e empresas.</span></a></li>
+            <li><a class="footer__unit" style="--unit:#5A7E92" href="#"><span class="footer__unit-name">TSX Partners<svg viewBox="0.35 0.5 12 12" fill="none" aria-hidden="true"><path d="M0.353553 12.4894L12.343 0.5M0.342972 0.500004L12.343 0.5L12.343 12.5" stroke="currentColor"/></svg></span><span class="footer__unit-desc">Estruturação de oportunidades de alta complexidade e governança de projetos.</span></a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <hr class="footer__rule">
+    <div class="footer__bottom">
+      <p class="footer__copy">© 2026 – TSX Engineering – Direitos reservados</p>
+      <p>Rua Paraíba, 550 – 19º andar · Belo Horizonte/MG · +55 31 3232-4252</p>
+      <p class="footer__legal"><a href="#">Termos de uso</a> <a href="#">Política de Privacidade</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script>
+(() => {
+  const section = document.querySelector('.about');
+  const row = document.getElementById('stats');
+  const title = document.getElementById('about-title');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ---------- Parameters ---------- */
+  // Trigger "enter": % of the section that has come in from below (100% = fully shown).
+  // Trigger "exit":  % of the section that has scrolled past the top after being fully shown.
+  // Trigger "center": 0% when the stats row comes in from below, 100% when the section's centre
+  //                   reaches the centre of the screen (the boxes settle as the section gets centred).
+  const P = {
+    titleTrigger: 'enter',  titleStart: 0, titleEnd: 100,
+    boxTrigger: 'center',   boxStart: 56,  boxEnd: 100,
+    step: 25.76,
+    smoothing: 0.07,
+    smoothScroll: 'on', scrollLerp: 0.08,
+  };
+
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const easeInOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const range = (m, start, end) => end <= start ? (m >= start ? 1 : 0) : clamp((m - start) / (end - start), 0, 1);
+
+  /* ---------- Title words ---------- */
+  const words = title.textContent.trim().split(/\s+/);
+  title.setAttribute('aria-label', words.join(' '));
+  title.innerHTML = words.map(w => '<span class="w" aria-hidden="true">' + w + '</span>').join(' ');
+  const spans = [...title.children];
+  const FROM = [0xBB, 0xB8, 0xB3], TO = [0x2F, 0x2D, 0x28];
+  const mix = t => 'rgb(' + FROM.map((c, k) => Math.round(c + (TO[k] - c) * t)).join(',') + ')';
+
+  /* ---------- Scroll tracking ---------- */
+  const target = { enter: 0, exit: 0, center: 0 }, current = { enter: 0, exit: 0, center: 0 };
+  let raf = null;
+
+  function measure() {
+    const r = section.getBoundingClientRect();
+    const vh = window.innerHeight;
+    // A section taller than the screen counts as fully shown once it fills the screen.
+    target.enter = clamp((vh - r.top) / Math.min(r.height, vh), 0, 1) * 100;
+    const leaveAt = Math.min(0, vh - r.height);
+    target.exit = clamp((leaveAt - r.top) / r.height, 0, 1) * 100;
+    // Section top when the stats row starts to show, and when the section is centred on screen
+    const rowOffset = row.getBoundingClientRect().top - r.top;
+    const from = vh - rowOffset, to = (vh - r.height) / 2;
+    target.center = from > to ? clamp((from - r.top) / (from - to), 0, 1) * 100 : (r.top <= to ? 100 : 0);
+  }
+
+  function apply(m) {
+    const tp = reduce.matches ? 1 : range(m[P.titleTrigger], P.titleStart, P.titleEnd);
+    const t = tp * (spans.length - 1);
+    spans.forEach((s, i) => { s.style.color = i === 0 ? mix(1) : mix(clamp(t - (i - 1), 0, 1)); });
+
+    const bp = reduce.matches ? 1 : range(m[P.boxTrigger], P.boxStart, P.boxEnd);
+    row.style.setProperty('--p', easeInOut(bp).toFixed(4));
+  }
+
+  function tick() {
+    let done = true;
+    for (const k in current) {
+      current[k] += (target[k] - current[k]) * P.smoothing;
+      if (Math.abs(target[k] - current[k]) < 0.05) current[k] = target[k];
+      else done = false;
+    }
+    apply(current);
+    raf = done ? null : requestAnimationFrame(tick);
+  }
+
+  function onScroll() {
+    measure();
+    if (!raf) raf = requestAnimationFrame(tick);
+  }
+
+  /* ---------- Warm group: the first hover of a group animates; going straight to a neighbour is instant.
+     Leaving the group (pointer or focus) cools it down. ---------- */
+  function warmGroup(el, sel) {
+    let last = null;
+    const enter = e => {
+      const it = e.target.closest(sel);
+      if (!it || !el.contains(it)) return;
+      if (last && it !== last) el.classList.add('is-warm');
+      last = it;
+    };
+    const cool = () => { el.classList.remove('is-warm'); last = null; };
+    el.addEventListener('pointerover', enter);
+    el.addEventListener('focusin', enter);
+    el.addEventListener('pointerleave', cool);
+    el.addEventListener('focusout', e => { if (!el.contains(e.relatedTarget)) cool(); });
+  }
+
+  /* ---------- Sectors: hover/focus/tap switches item state and image ---------- */
+  const sectorList = document.querySelector('.sectors__list');
+  const sectorBtns = [...sectorList.querySelectorAll('.sector')];
+  function selectSector(btn) {
+    sectorBtns.forEach(b => {
+      const on = b === btn;
+      b.setAttribute('aria-selected', String(on));
+      b.tabIndex = on ? 0 : -1;
+      document.getElementById(b.dataset.img).classList.toggle('is-active', on);
+    });
+    document.getElementById('sectors-media').setAttribute('aria-labelledby', btn.id);
+  }
+  warmGroup(sectorList, '.sector');   // before the listeners below: is-warm must be set when the state changes
+  sectorList.addEventListener('pointerover', e => { const b = e.target.closest('.sector'); if (b && e.pointerType !== 'touch') selectSector(b); });
+  sectorList.addEventListener('focusin', e => { const b = e.target.closest('.sector'); if (b) selectSector(b); });
+  sectorList.addEventListener('click', e => { const b = e.target.closest('.sector'); if (b) selectSector(b); });
+  sectorList.addEventListener('keydown', e => {
+    const i = sectorBtns.indexOf(document.activeElement), n = sectorBtns.length;
+    const to = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: n - 1 }[e.key];
+    if (i < 0 || to === undefined) return;
+    e.preventDefault();
+    sectorBtns[(to + n) % n].focus();
+  });
+  selectSector(sectorBtns[0]);
+
+  /* ---------- Brand strip: endless loop to the left, 40px/s ---------- */
+  const BRANDS_SPEED = 40;  // px per second
+  const brands = document.querySelector('.brands');
+  const brandsViewport = brands.querySelector('.brands__viewport');
+  const brandsTrack = brands.querySelector('.brands__track');
+  const brandsSet = brands.querySelector('.brands__set');
+  function fitBrands() {
+    // Enough copies that the strip stays covered while it slides one set's width
+    const setW = brandsSet.offsetWidth;
+    const want = reduce.matches ? 1 : Math.ceil(brandsViewport.clientWidth / setW) + 1;
+    const sets = brandsTrack.children;
+    while (sets.length < want) {
+      const copy = brandsSet.cloneNode(true);
+      copy.setAttribute('aria-hidden', 'true');
+      copy.querySelectorAll('img').forEach(i => i.alt = '');
+      brandsTrack.appendChild(copy);
+    }
+    while (sets.length > want) sets[sets.length - 1].remove();
+    brandsTrack.style.setProperty('--shift', setW + 'px');
+    brandsTrack.style.setProperty('--dur', (setW / BRANDS_SPEED).toFixed(2) + 's');
+  }
+  fitBrands();
+  window.addEventListener('resize', fitBrands);
+  window.addEventListener('load', fitBrands);   // logo widths are fixed, but fonts/images can nudge layout
+  reduce.addEventListener?.('change', fitBrands);
+
+  /* ---------- Projects: endless carousel; the active card lines up with the column ----------
+     The real slides sit between two inert copies. Whenever the scroll settles on a copy,
+     the track jumps (without animation) to the same card in the real set. */
+  const projTrack = document.getElementById('projects-track');
+  const projPrev = document.getElementById('projects-prev');
+  const projNext = document.getElementById('projects-next');
+  const projReal = [...projTrack.children];
+  const projCount = projReal.length;
+  const projClone = () => projReal.map(li => {
+    const c = li.cloneNode(true);
+    c.setAttribute('aria-hidden', 'true');
+    c.inert = true;
+    c.querySelectorAll('img').forEach(i => i.removeAttribute('loading'));
+    return c;
+  });
+  projTrack.prepend(...projClone());
+  projTrack.append(...projClone());
+  const projCards = [...projTrack.children];
+
+  let projAt = projCount;   // first project of the real set
+  const projInner = document.querySelector('.projects__inner');
+  const projGutter = () => projInner.getBoundingClientRect().left;   // the track runs edge to edge; the column starts here
+  const projOffset = card => card.offsetLeft - projGutter();
+  function projCurrent() {
+    const at = projTrack.scrollLeft + projGutter();
+    let best = 0, dist = Infinity;
+    projCards.forEach((c, i) => {
+      const d = Math.abs(c.offsetLeft - at);
+      if (d < dist) { dist = d; best = i; }
+    });
+    return best;
+  }
+  const projPast = i => projCards.forEach((c, k) => c.classList.toggle('is-past', k < i));   // hides cards left of the active one
+  function projGo(i, smooth) {
+    projTrack.style.setProperty('scroll-padding-inline-start', projGutter() + 'px');
+    if (!smooth) {
+      projTrack.classList.add('is-jumping');
+      projPast(i);
+      requestAnimationFrame(() => requestAnimationFrame(() => projTrack.classList.remove('is-jumping')));
+    }
+    projTrack.scrollTo({ left: projOffset(projCards[i]), behavior: smooth && !reduce.matches ? 'smooth' : 'auto' });
+  }
+  function projWrap() {                           // copy → same card in the real set
+    const i = projCurrent();
+    if (i < projCount) projGo(i + projCount, false);
+    else if (i >= 2 * projCount) projGo(i - projCount, false);
+    return projAt = projCurrent();
+  }
+  const moveProj = dir => projGo(projWrap() + dir, true);
+
+  projPrev.addEventListener('click', () => moveProj(-1));
+  projNext.addEventListener('click', () => moveProj(1));
+  projTrack.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); moveProj(e.key === 'ArrowLeft' ? -1 : 1); }
+  });
+  let projIdle;
+  projTrack.addEventListener('scroll', () => {   // 'scrollend' isn't everywhere yet, so debounce
+    projPast(projCurrent());
+    clearTimeout(projIdle);
+    projIdle = setTimeout(projWrap, 140);
+  }, { passive: true });
+  window.addEventListener('resize', () => projGo(projAt, false));
+  projGo(projAt, false);
+
+  /* ---------- Smooth scroll ---------- */
+  let lenis = null;
+  function setupLenis() {
+    lenis?.destroy();
+    lenis = null;
+    if (P.smoothScroll !== 'on' || reduce.matches || typeof Lenis === 'undefined') return;
+    lenis = new Lenis({ lerp: P.scrollLerp, autoRaf: true });
+  }
+
+  /* ---------- Hero: background video plays only when motion is welcome ---------- */
+  const heroVideo = document.getElementById('hero-video');
+  const heroMedia = heroVideo.parentElement;
+  heroVideo.addEventListener('playing', () => heroMedia.classList.add('is-playing'), { once: true });
+  function syncHeroVideo() {
+    if (!heroVideo.getAttribute('src')) return;   // no video file yet: the still image stays
+    if (reduce.matches) heroVideo.pause();
+    else heroVideo.play().catch(() => {});
+  }
+  syncHeroVideo();
+  reduce.addEventListener?.('change', syncHeroVideo);
+
+  /* ---------- Regiões: states take turns on a loop; hover/focus on a state takes over ---------- */
+  {
+    const regions = document.querySelector('.regions');
+    const REGIONS = {
+      // Photos from the Figma cards (section 11810:91373), cropped to the subcard's 455:173.
+      // SP and MT have no project photo yet: generic Freepik stock stands in.
+      pa: { name: 'Pará', cities: ['Tucumã', 'Canaã dos Carajás'], alt: 'Planta industrial em obra, vista de cima' },
+      al: { name: 'Alagoas', cities: ['Craíbas'], alt: 'Barragem e reservatório vistos de cima' },
+      ba: { name: 'Bahia', cities: ['Caetité', 'Itagibá', 'Jaguari', 'Itagimirim'], alt: 'Reservatório de mineração visto de cima' },
+      mg: { name: 'Minas Gerais', cities: ['Belo Horizonte', 'Araçuaí', 'Nova Lima', 'Mariana', 'Paraopeba', 'Itabira', 'Congonhas', 'Rio Piracicaba', 'Ponte Nova', 'Barão de Cocais'], alt: 'Estrada em obra no meio da mata, vista de cima' },
+      rj: { name: 'Rio de Janeiro', cities: ['Mangaratiba'], alt: 'Terminal portuário numa ilha, visto de cima' },
+      es: { name: 'Espírito Santo', cities: ['Vitória'], alt: 'Usina industrial no litoral, vista de cima' },
+      sp: { name: 'São Paulo', cities: ['São Paulo'], alt: 'Rio Pinheiros e prédios de São Paulo vistos de cima' },
+      go: { name: 'Goiás', cities: ['Goiânia', 'Alto Horizonte'], alt: 'Edifício comercial recém-construído' },
+      mt: { name: 'Mato Grosso', cities: ['Lucas do Rio Verde'], alt: 'Obra de silo de grãos em terra vermelha, vista de cima' },
+    };
+    const photo = uf => 'assets/regiao-' + uf + '.jpg';
+    const ORDER = Object.keys(REGIONS);
+    // Timings from the Lottie: 0.64s in, 2s hold, 0.64s out
+    const HOLD = 2640;   // ms from a state opening to it closing
+    const GAP = 1300;    // ms from closing to the next state opening (0.64s exit + a beat with no subcard)
+    const SWAP = 640;    // ms the subcard takes to close before reopening with another state (matches the CSS)
+    const map = regions.querySelector('.regions__map');
+    const detail = regions.querySelector('.regions__detail');
+    const ufName = detail.querySelector('.regions__uf-name');
+    const ufCities = detail.querySelector('.regions__cities');
+    const ufImg = detail.querySelector('.regions__img');
+    const sub = detail.querySelector('.regions__sub');
+    // offsetHeight ignores the zoom transform, so this is the subcard's real height
+    const fit = () => { detail.style.height = sub.offsetHeight + 'px'; };
+    let current = null, index = 0, timer = 0, hovering = false, inView = false;
+    let manual = false;   // hover/focus is in charge: short tempo, no bounce, content swaps with the card open
+    let shown = null, hiddenAt = 0, swap = 0;   // shown = state whose data the subcard holds while open
+    // Very light bounce on the white card's bottom edge as it settles (open: stretches past, close: dips past)
+    const card = regions.querySelector('.regions__card');
+    let bounceT = 0;
+    function bounce(dir) {
+      clearTimeout(bounceT);
+      if (reduce.matches || manual) return;
+      bounceT = setTimeout(() => {
+        const pb = parseFloat(getComputedStyle(card).paddingBottom);
+        card.animate({ paddingBottom: [pb, pb + 6 * dir, pb - 2 * dir, pb].map(v => v + 'px'), offset: [0, .35, .7, 1] },
+          { duration: 520, easing: 'ease-out' });
+      }, 430);   // as the 0.64s height change is about to settle
+    }
+
+    for (const pin of map.querySelectorAll('.regions__pin')) {
+      const r = REGIONS[pin.dataset.uf];
+      pin.setAttribute('aria-label', r.name);
+      pin.setAttribute('aria-controls', 'regions-detail');
+    }
+
+    const shapes = uf => map.querySelectorAll('[data-uf="' + uf + '"]');
+    // Map look: state colour + raised pin
+    function mark(uf) {
+      if (current) shapes(current).forEach(el => el.classList.remove('is-active'));
+      if (uf) shapes(uf).forEach(el => el.classList.add('is-active'));
+      current = uf;
+      if (uf) index = ORDER.indexOf(uf);
+    }
+    function show(uf) {
+      const r = REGIONS[uf];
+      ufName.textContent = r.name;
+      // more than 3 cities → two columns (Figma: Bahia and Minas Gerais)
+      const cols = r.cities.length > 3 ? [r.cities.slice(0, Math.ceil(r.cities.length / 2)), r.cities.slice(Math.ceil(r.cities.length / 2))] : [r.cities];
+      ufCities.replaceChildren(...cols.map(col => {
+        const ul = document.createElement('ul');
+        ul.append(...col.map(c => Object.assign(document.createElement('li'), { textContent: c })));
+        return ul;
+      }));
+      ufImg.src = photo(uf);
+      ufImg.alt = r.alt;
+      shown = uf;
+      regions.classList.add('is-open');
+      fit();
+      bounce(1);
+    }
+    function hide() {
+      if (!shown) return;
+      shown = null;
+      hiddenAt = performance.now();
+      regions.classList.remove('is-open');
+      detail.style.height = '0px';
+      bounce(-1);
+    }
+    // Loop: the open subcard closes first, then reopens with the new data. Hover: it swaps while open.
+    function open(uf) {
+      clearTimeout(swap);
+      mark(uf);
+      if (shown === uf) return;
+      if (manual) { show(uf); return; }
+      hide();
+      const wait = SWAP - (performance.now() - hiddenAt);
+      if (wait > 0 && !reduce.matches) swap = setTimeout(() => show(uf), wait);
+      else show(uf);
+    }
+    function close() {
+      clearTimeout(swap);
+      mark(null);
+      hide();
+    }
+    function setManual(on) {
+      manual = on;
+      regions.classList.toggle('is-manual', on);
+      if (!on) regions.classList.remove('is-warm');
+    }
+    function advance() {
+      setManual(false);   // the loop takes over again, at the Lottie's tempo
+      close();
+      timer = setTimeout(() => { index = (index + 1) % ORDER.length; step(); }, GAP);
+    }
+    function step() {
+      setManual(false);
+      open(ORDER[index]);
+      timer = setTimeout(advance, HOLD);
+    }
+    // Picks the loop up again from wherever it stopped (the last hovered state keeps its turn)
+    function resume() {
+      clearTimeout(timer);
+      if (hovering || !inView || reduce.matches) return;
+      if (current) timer = setTimeout(advance, HOLD);
+      else step();
+    }
+    function take(uf) {
+      if (hovering && uf !== current) regions.classList.add('is-warm');   // straight from one state to another
+      hovering = true;
+      clearTimeout(timer);
+      clearTimeout(bounceT);
+      setManual(true);
+      if (uf !== current || uf !== shown) open(uf);
+    }
+    function leave() {
+      hovering = false;
+      regions.classList.remove('is-warm');
+      resume();
+    }
+    const ufOf = el => el?.closest?.('[data-uf]')?.dataset.uf;
+    map.addEventListener('pointerover', e => { const uf = ufOf(e.target); if (uf) take(uf); });
+    map.addEventListener('pointerout', e => {
+      if (ufOf(e.target) && !ufOf(e.relatedTarget)) leave();
+    });
+    map.addEventListener('focusin', e => { const uf = ufOf(e.target); if (uf) take(uf); });
+    map.addEventListener('focusout', e => { if (!ufOf(e.relatedTarget)) leave(); });
+    map.addEventListener('keydown', e => {
+      if ((e.key === 'Enter' || e.key === ' ') && ufOf(e.target)) { e.preventDefault(); take(ufOf(e.target)); }
+    });
+    window.addEventListener('resize', () => { if (shown) fit(); });
+
+    // Fetch the nine photos once the section is near, so a state never opens on the previous photo
+    let preloaded = false;
+    function preload() {
+      if (preloaded) return;
+      preloaded = true;
+      ORDER.forEach(uf => { const i = new Image(); i.decoding = 'async'; i.src = photo(uf); });
+    }
+    new IntersectionObserver(([entry]) => { if (entry.isIntersecting) preload(); }, { rootMargin: '600px 0px' }).observe(regions);
+
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      if (inView) resume();
+      else clearTimeout(timer);
+    }, { threshold: 0.3 }).observe(regions);
+
+    // Reduced motion: no autoplay, one state stays open and hover still switches it
+    function syncRegions() {
+      if (reduce.matches) { clearTimeout(timer); if (!current) open(ORDER[index]); }
+      else resume();
+    }
+    reduce.addEventListener?.('change', syncRegions);
+    if (reduce.matches) open(ORDER[0]);
+  }
+
+  /* ---------- Navbar: dropdowns (click, keyboard, hover) and the compact menu sheet ---------- */
+  const nav = document.getElementById('nav');
+  const navMenu = document.getElementById('nav-menu');
+  const navToggle = nav.querySelector('.nav__toggle');
+  const dropBtns = [...nav.querySelectorAll('.nav__item > button.nav__link')];
+  const compact = window.matchMedia('(max-width: 1279px)');
+  const canHover = window.matchMedia('(hover: hover)');
+
+  const DROP_EASE = 'cubic-bezier(.2, 0, 0, 1)';
+  const dropAnims = new WeakMap();
+  function setDrop(btn, on) {
+    if ((btn.getAttribute('aria-expanded') === 'true') === on) return;
+    btn.setAttribute('aria-expanded', String(on));
+    const sub = document.getElementById(btn.getAttribute('aria-controls'));
+    const running = dropAnims.get(sub);
+    if (running && running.playState === 'running') {   // changed its mind mid-way: play back from where it is
+      running.onfinish = on ? null : () => { sub.hidden = true; };
+      running.reverse();
+      return;
+    }
+    sub.hidden = false;
+    if (reduce.matches) { sub.hidden = !on; return; }
+    // Under the panel it fades and slides down; inside the compact sheet it grows in place
+    const inline = getComputedStyle(sub).position === 'static';
+    const pad = getComputedStyle(sub);
+    const shown = inline
+      ? { opacity: 1, height: sub.scrollHeight + 'px', paddingTop: pad.paddingTop, paddingBottom: pad.paddingBottom }
+      : { opacity: 1, transform: 'translateY(0)' };
+    const gone = inline
+      ? { opacity: 0, height: '0px', paddingTop: '0px', paddingBottom: '0px' }
+      : { opacity: 0, transform: 'translateY(-4px)' };
+    if (inline) sub.style.overflow = 'hidden';
+    const anim = sub.animate(on ? [gone, shown] : [shown, gone], { duration: inline ? 200 : on ? 150 : 100, easing: on || inline ? DROP_EASE : 'ease-in' });
+    if (!on) anim.onfinish = () => { sub.hidden = true; };
+    anim.finished.then(() => { sub.style.overflow = ''; }, () => {});
+    dropAnims.set(sub, anim);
+  }
+  const closeDrops = except => dropBtns.forEach(b => { if (b !== except) setDrop(b, false); });
+  function setSheet(on) {
+    navMenu.classList.toggle('is-open', on);
+    navToggle.setAttribute('aria-expanded', String(on));
+    navToggle.setAttribute('aria-label', on ? 'Fechar menu' : 'Menu');
+    if (!on) closeDrops();
+  }
+  const closeAll = () => { closeDrops(); setSheet(false); };
+
+  dropBtns.forEach(btn => {
+    const item = btn.parentElement;
+    const inSheet = () => compact.matches && navMenu.contains(item);
+    btn.addEventListener('click', () => {
+      const on = btn.getAttribute('aria-expanded') !== 'true';
+      closeDrops(btn);
+      setDrop(btn, on);
+    });
+    item.addEventListener('mouseenter', () => { if (canHover.matches && !inSheet()) { closeDrops(btn); setDrop(btn, true); } });
+    item.addEventListener('mouseleave', () => { if (canHover.matches && !inSheet()) setDrop(btn, false); });
+  });
+  warmGroup(nav.querySelector('.nav__panel'), '.nav__panel > .nav__item > .nav__link, .nav__menu > .nav__item > .nav__link');
+  nav.querySelectorAll('.nav-mega__list').forEach(list => warmGroup(list, '.nav-mega__link'));
+  navToggle.addEventListener('click', () => setSheet(!navMenu.classList.contains('is-open')));
+  nav.addEventListener('click', e => { if (e.target.closest('a')) closeAll(); });
+  document.addEventListener('click', e => { if (!nav.contains(e.target)) closeAll(); });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    const drop = dropBtns.find(b => b.getAttribute('aria-expanded') === 'true');
+    if (drop) { setDrop(drop, false); drop.focus(); }          // one level at a time
+    else if (navMenu.classList.contains('is-open')) { setSheet(false); navToggle.focus(); }
+  });
+  compact.addEventListener?.('change', closeAll);
+
+  /* ---------- Start ---------- */
+  row.style.setProperty('--step', P.step + 'px');
+  setupLenis();
+  measure();
+  Object.assign(current, target);
+  apply(current);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  reduce.addEventListener?.('change', () => { setupLenis(); apply(current); });
+})();
+</script>
